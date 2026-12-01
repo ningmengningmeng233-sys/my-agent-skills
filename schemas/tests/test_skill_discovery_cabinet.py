@@ -60,6 +60,13 @@ def test_sync_local_backs_up_outside_and_preserves_runtime_data(tmp_path):
     (old_dir / "state" / "logs").mkdir(parents=True)
     (old_dir / "state" / "logs" / "run.log").write_text("ok", encoding="utf-8")
 
+    # 模拟 Windows 遗留空英文目录里的只读 .git/objects 文件
+    ro_obj = skills_dir / "douyin-auto-transcript" / ".git" / "objects" / "01" / "abcdef"
+    ro_obj.parent.mkdir(parents=True)
+    ro_obj.write_bytes(b"readonly-git-obj")
+    import os, stat  # noqa: E401, E402
+    os.chmod(ro_obj, stat.S_IREAD)
+
     # 第三方无关技能绝不得被误删
     third_party = skills_dir / "my-other-skill"
     third_party.mkdir(parents=True)

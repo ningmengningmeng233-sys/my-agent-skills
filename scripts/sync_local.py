@@ -21,7 +21,9 @@ from __future__ import annotations
 import argparse
 import datetime
 import json
+import os
 import shutil
+import stat
 import sys
 from pathlib import Path
 
@@ -115,9 +117,22 @@ def build_plan(
     return {"target": target_dir, "items": plan_items}
 
 
+def _on_rmtree_error(func, path, _exc) -> None:
+    """Windows 下清理只读文件（如遗留 .git/objects/*）时先去只读属性再删。"""
+    try:
+        os.chmod(path, stat.S_IWRITE | stat.S_IREAD)
+        func(path)
+    except Exception:
+        raise
+
+
+def _rmtree_force(path: Path) -> None:
+    shutil.rmtree(path, onexc=_on_rmtree_error)
+
+
 def _copy_skill_clean(src: Path, dst: Path, folder_rel: str) -> int:
     if dst.exists():
-        shutil.rmtree(dst)
+        _rmtree_force(dst)
     dst.mkdir(parents=True, exist_ok=True)
     copied = 0
     for path in sorted(src.rglob("*")):
@@ -189,7 +204,7 @@ def apply_plan(plan: dict, *, backup_root: Path | None = None) -> dict:
                 if b is not None:
                     item_backups.append(b)
                     backed_up.append(old_dir.name)
-                shutil.rmtree(old_dir)
+                _rmtree_force(old_dir)
                 removed.append(old_dir.name)
 
         if item["dst"].exists():
