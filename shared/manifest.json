@@ -1,0 +1,27 @@
+{
+  "version": "1.0.0",
+  "policy": "单源多发：只改 shared/ 下的源文件，运行 python scripts/cabinet_tools.py sync-shared 同步副本；CI 强制逐字节一致。",
+  "entries": [
+    {
+      "source": "shared/indexcore/_logging.py",
+      "targets": [
+        "skills/knowledge-index/scripts/_logging.py",
+        "skills/novel-index/scripts/_logging.py"
+      ]
+    },
+    {
+      "source": "shared/indexcore/chapter_patterns.py",
+      "targets": [
+        "skills/knowledge-index/scripts/chapter_patterns.py",
+        "skills/novel-index/scripts/chapter_patterns.py"
+      ]
+    },
+    {
+      "source": "shared/indexcore/tags.py",
+      "targets": [
+        "skills/knowledge-index/scripts/tags.py",
+        "skills/novel-index/scripts/tags.py"
+      ]
+    }
+  ]
+}

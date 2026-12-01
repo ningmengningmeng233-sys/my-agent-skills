@@ -70,3 +70,18 @@ uv run --with requests --with python-dotenv python "<技能目录>/scripts/脚�
 - 检索、授权、全文搜索、跨书、创作、文风：`references/索引内容.md`；先执行授权决策，再执行读取层级。
 - LLM 输出：`templates/直调任务模板.md`；子代理输出：`templates/子代理任务模板.md`。
 - 章节索引：`templates/章节索引模板.md`；小说导航：`templates/小说索引模板.md`；标签：`templates/包含元素标签词汇表.md`。
+
+## 5. 跨技能契约指针（机器可读，勿手删）
+
+本仓与 `skills/knowledge-index` 共用 18 份同名 `scripts/*.py`（其中 `_logging.py`、`chapter_patterns.py`、`tags.py` 由 `shared/indexcore/` 单源多发），分叉状态登记在 `schemas/twin-kernel.json`。
+
+<!-- pipeline-contract:begin
+id: novel-index-twin-kernel
+namespace: twin-kernel
+schema: schemas/twin-kernel.json
+version: "1.0.0"
+skill_version: "4.6.3"
+twin_of: "skills/knowledge-index"
+twin_role: customization
+twin_reason: "与 knowledge-index 主干共享 18 份同名索引脚本（3 份已纳入 shared/indexcore/ 单源多发），其余分叉按 schemas/twin-kernel.json 登记受控，由 schemas/contract_check.py 拦住静默漂移。"
+pipeline-contract:end -->

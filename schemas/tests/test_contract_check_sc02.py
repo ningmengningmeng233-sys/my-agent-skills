@@ -27,6 +27,7 @@ EXPECTED_CONTRACT_IDS = {
     "asset-ledger-producer",
     "h3-shot-table",
     "knowledge-index-twin-kernel",
+    "novel-index-twin-kernel",
     # adult-index-twin-kernel：定制侧「成人文学索引」未随公开仓发布，公开树内不再有该契约
 }
 
@@ -136,16 +137,18 @@ def test_h3_unknown_derivation_still_drifts(tmp_path):
 def test_twin_registry_names_resolve_to_real_dirs():
     doc = json.loads((SCHEMAS_DIR / "twin-kernel.json").read_text(encoding="utf-8"))
     assert doc["pairs"], "登记簿没有配对，twin 门实际空转"
+    checked = 0
     for pair in doc["pairs"]:
         if not (CABINET_ROOT / pair["customization"]).is_dir():
-            pytest.skip(f"双胞胎定制侧 {pair['customization']} 未随公开仓发布（仅存于作者本机），"
-                        "登记簿目录核对只能在完整工作区执行")
+            continue
+        checked += 1
         for side in ("trunk", "customization"):
             d = CABINET_ROOT / pair[side] / pair.get(f"{side}_scripts", "scripts")
             assert d.is_dir(), f"登记簿{side}目录不存在：{pair[side]}（改名后未同步即烂门）"
         for ref in pair["declared_by"]:
             f = ref.split("#")[0]
             assert (CABINET_ROOT / f).is_file(), f"declared_by 悬空：{ref}"
+    assert checked >= 1, "公开仓内至少应有 1 对真实双胞胎配对被完整核对（不得全部跳过）"
 
 
 def test_h3_optional_external_authority_works_without_local_file(tmp_path):

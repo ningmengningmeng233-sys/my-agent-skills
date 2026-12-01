@@ -456,6 +456,450 @@
           }
         }
       ]
+    },
+    {
+      "trunk": "skills/knowledge-index",
+      "trunk_scripts": "scripts",
+      "trunk_head": "d809045e2dad12f4a4be446b838c6719ba308b45",
+      "customization": "skills/novel-index",
+      "customization_scripts": "scripts",
+      "customization_head": "d809045e2dad12f4a4be446b838c6719ba308b45",
+      "declared_by": [
+        "skills/knowledge-index/SKILL.md#knowledge-index-twin-kernel",
+        "skills/novel-index/SKILL.md#novel-index-twin-kernel"
+      ],
+      "same_named_files": 18,
+      "status_counts": {
+        "identical": 3,
+        "trunk-ahead": 8,
+        "customized": 7,
+        "pending-rebase": 0
+      },
+      "files": [
+        {
+          "file": "_common.py",
+          "status": "customized",
+          "reason": "真双向分叉（主干 123 行 vs 小说侧 190 行）：小说侧保留章节导航、文风蒸馏（_is_book_key_segment, _split_key_segments, path_has_book_key）等小说专属逻辑，禁止无脑覆盖。",
+          "evidence": {
+            "trunk_sha256": "b187536e7905a2cc8be1e23bb0f6e749e743fc28bcc3a2c3491dc265dd834288",
+            "customization_sha256": "33f1ccb45bfd902bac44b2ce59e38599ae3e39e4d0f40ebbff6e45bab03813f0",
+            "byte_identical": false,
+            "trunk_bytes": 4984,
+            "customization_bytes": 8168,
+            "trunk_lines": 123,
+            "customization_lines": 190,
+            "changed_diff_lines": 133,
+            "trunk_only_defs": [
+              "book_key",
+              "norm_name"
+            ],
+            "customization_only_defs": [
+              "_is_book_key_segment",
+              "_split_key_segments",
+              "path_has_book_key",
+              "path_replace_book_key",
+              "validate_book_key_component"
+            ]
+          }
+        },
+        {
+          "file": "_logging.py",
+          "status": "identical",
+          "reason": "已纳入 shared/indexcore/ 单源多发，两侧逐字节一致；修改只能改 shared/indexcore/ 后同步。",
+          "evidence": {
+            "trunk_sha256": "8bd43b780b62036fca777723c6a984cdad917e73cf929262acf29b52c96c79cc",
+            "customization_sha256": "8bd43b780b62036fca777723c6a984cdad917e73cf929262acf29b52c96c79cc",
+            "byte_identical": true,
+            "trunk_bytes": 1745,
+            "customization_bytes": 1745,
+            "trunk_lines": 55,
+            "customization_lines": 55,
+            "changed_diff_lines": 0,
+            "trunk_only_defs": [],
+            "customization_only_defs": []
+          }
+        },
+        {
+          "file": "_功能测试.py",
+          "status": "trunk-ahead",
+          "reason": "主干（knowledge-index，794 行）为超集，小说侧（736 行）落后于主干演进（含多节点 api_pool / 跨平台路径修复等），后续可按单文件快照验证安全回填。",
+          "evidence": {
+            "trunk_sha256": "eed50a61277fb88648a79517a32a435ca945420049a06ea2a6f1de25a89a85fe",
+            "customization_sha256": "bfef829730071fb459ac632a432d3bf4321cdca30fb5722752081b09e6804eda",
+            "byte_identical": false,
+            "trunk_bytes": 42882,
+            "customization_bytes": 40454,
+            "trunk_lines": 794,
+            "customization_lines": 736,
+            "changed_diff_lines": 212,
+            "trunk_only_defs": [],
+            "customization_only_defs": []
+          }
+        },
+        {
+          "file": "_验证批次.py",
+          "status": "trunk-ahead",
+          "reason": "主干（knowledge-index，183 行）为超集，小说侧（185 行）落后于主干演进（含多节点 api_pool / 跨平台路径修复等），后续可按单文件快照验证安全回填。",
+          "evidence": {
+            "trunk_sha256": "aa08cae3bc8f28e2b4dd8ee5b3714a6d68e4a560ec1f5f94d376feccb0dedbfa",
+            "customization_sha256": "96a4b7499baefd37828cb4a757b738469c97b48a2c10447250085567bbdd3f85",
+            "byte_identical": false,
+            "trunk_bytes": 8589,
+            "customization_bytes": 8988,
+            "trunk_lines": 183,
+            "customization_lines": 185,
+            "changed_diff_lines": 50,
+            "trunk_only_defs": [],
+            "customization_only_defs": []
+          }
+        },
+        {
+          "file": "build_novel_index.py",
+          "status": "customized",
+          "reason": "真双向分叉（主干 265 行 vs 小说侧 327 行）：小说侧保留章节导航、文风蒸馏（input_fingerprint, nav_state_path, read_nav_state）等小说专属逻辑，禁止无脑覆盖。",
+          "evidence": {
+            "trunk_sha256": "e2bcc5364fc48c7e46a29e7f4c1e93bc1cf7425d0bfa299ae30f858d81ad0bce",
+            "customization_sha256": "b50d60cf13a7d4c22a9b485366e5f041fb60a0576b6ffbbdecae7460d60b239a",
+            "byte_identical": false,
+            "trunk_bytes": 11451,
+            "customization_bytes": 14145,
+            "trunk_lines": 265,
+            "customization_lines": 327,
+            "changed_diff_lines": 128,
+            "trunk_only_defs": [],
+            "customization_only_defs": [
+              "input_fingerprint",
+              "nav_state_path",
+              "read_nav_state",
+              "write_nav_state"
+            ]
+          }
+        },
+        {
+          "file": "build_segment_index.py",
+          "status": "trunk-ahead",
+          "reason": "主干（knowledge-index，563 行）为超集，小说侧（409 行）落后于主干演进（含多节点 api_pool / 跨平台路径修复等），后续可按单文件快照验证安全回填。",
+          "evidence": {
+            "trunk_sha256": "f315c66c1d9033d8299a286285a4de77b4c04caaaad19672055679bf62844218",
+            "customization_sha256": "8fd2c5894395c244bd88ddbe6dea73ea000988310f813a8d1f3a77cb87b8eb32",
+            "byte_identical": false,
+            "trunk_bytes": 25062,
+            "customization_bytes": 19712,
+            "trunk_lines": 563,
+            "customization_lines": 409,
+            "changed_diff_lines": 390,
+            "trunk_only_defs": [
+              "_ensure_api_key",
+              "autofix_source_path",
+              "configure_pool_log",
+              "expand_merged_sections",
+              "get_pool",
+              "pool_summary",
+              "strip_code_fence"
+            ],
+            "customization_only_defs": []
+          }
+        },
+        {
+          "file": "chapter_patterns.py",
+          "status": "identical",
+          "reason": "已纳入 shared/indexcore/ 单源多发，两侧逐字节一致；修改只能改 shared/indexcore/ 后同步。",
+          "evidence": {
+            "trunk_sha256": "b74acc8fd06da2d53f673919acf835f224987652992a55579bad2724292dadc6",
+            "customization_sha256": "b74acc8fd06da2d53f673919acf835f224987652992a55579bad2724292dadc6",
+            "byte_identical": true,
+            "trunk_bytes": 7314,
+            "customization_bytes": 7314,
+            "trunk_lines": 135,
+            "customization_lines": 135,
+            "changed_diff_lines": 0,
+            "trunk_only_defs": [],
+            "customization_only_defs": []
+          }
+        },
+        {
+          "file": "check_line_refs.py",
+          "status": "trunk-ahead",
+          "reason": "主干（knowledge-index，241 行）为超集，小说侧（178 行）落后于主干演进（含多节点 api_pool / 跨平台路径修复等），后续可按单文件快照验证安全回填。",
+          "evidence": {
+            "trunk_sha256": "cadc6617e19fa95bf3936698908ed15f1ef9f1a0fe61b1190e478de4be747799",
+            "customization_sha256": "ec0db8d08be4c5956273a0e4c9b0cae0375a0c7f613c4544469defe8cd37f6f4",
+            "byte_identical": false,
+            "trunk_bytes": 10066,
+            "customization_bytes": 7772,
+            "trunk_lines": 241,
+            "customization_lines": 178,
+            "changed_diff_lines": 85,
+            "trunk_only_defs": [
+              "find_own_range",
+              "parse_ch_ranges_with_pos"
+            ],
+            "customization_only_defs": []
+          }
+        },
+        {
+          "file": "delete_novel.py",
+          "status": "trunk-ahead",
+          "reason": "主干（knowledge-index，191 行）为超集，小说侧（127 行）落后于主干演进（含多节点 api_pool / 跨平台路径修复等），后续可按单文件快照验证安全回填。",
+          "evidence": {
+            "trunk_sha256": "babd958722e22e65294a95c84ea13d28159e0a1f1d449fd979b9b9ef8234060e",
+            "customization_sha256": "b8bf1f7aeb2df955913c99fbab99192fae7e65643da2dc3e0caea1c17d5366be",
+            "byte_identical": false,
+            "trunk_bytes": 7309,
+            "customization_bytes": 4868,
+            "trunk_lines": 191,
+            "customization_lines": 127,
+            "changed_diff_lines": 174,
+            "trunk_only_defs": [
+              "_prefixed_files",
+              "_prune_semantic_manifest"
+            ],
+            "customization_only_defs": []
+          }
+        },
+        {
+          "file": "index_db.py",
+          "status": "trunk-ahead",
+          "reason": "主干（knowledge-index，313 行）为超集，小说侧（249 行）落后于主干演进（含多节点 api_pool / 跨平台路径修复等），后续可按单文件快照验证安全回填。",
+          "evidence": {
+            "trunk_sha256": "8c728fb6e02fd5288892d0d6eec934e1bf2c84fde5b6ada39075da34b85bbb9f",
+            "customization_sha256": "fb5756b9eac4709ec1ac71b9fd323d3ddef64937eb0e816f6aaef06d02af6260",
+            "byte_identical": false,
+            "trunk_bytes": 13936,
+            "customization_bytes": 11693,
+            "trunk_lines": 313,
+            "customization_lines": 249,
+            "changed_diff_lines": 170,
+            "trunk_only_defs": [
+              "_path_has_book_prefix",
+              "_rename_book_prefix",
+              "delete_by_prefix",
+              "rename_prefix"
+            ],
+            "customization_only_defs": []
+          }
+        },
+        {
+          "file": "migrate_library.py",
+          "status": "trunk-ahead",
+          "reason": "主干（knowledge-index，133 行）为超集，小说侧（90 行）落后于主干演进（含多节点 api_pool / 跨平台路径修复等），后续可按单文件快照验证安全回填。",
+          "evidence": {
+            "trunk_sha256": "082f85ba0fefd1b8b9cb88242ed72da1f4a4a1eb87a2f20c630d0df74eb3bcb6",
+            "customization_sha256": "23a929968c46d683cfaa50bb58f2267ff062ca26f2833c660305d668675a1823",
+            "byte_identical": false,
+            "trunk_bytes": 5125,
+            "customization_bytes": 3393,
+            "trunk_lines": 133,
+            "customization_lines": 90,
+            "changed_diff_lines": 47,
+            "trunk_only_defs": [],
+            "customization_only_defs": []
+          }
+        },
+        {
+          "file": "orchestrate.py",
+          "status": "customized",
+          "reason": "真双向分叉（主干 486 行 vs 小说侧 481 行）：小说侧保留章节导航、文风蒸馏（cmd_style）等小说专属逻辑，禁止无脑覆盖。",
+          "evidence": {
+            "trunk_sha256": "50fe581eaf688543d4455db319bb288df7fab7a9c44c1e4bf443b049ef1ecaaf",
+            "customization_sha256": "82325a17dffdc824280d5cba3e6b95265ed7b8dfc76e0c3c34959269aef3aa25",
+            "byte_identical": false,
+            "trunk_bytes": 17883,
+            "customization_bytes": 18087,
+            "trunk_lines": 486,
+            "customization_lines": 481,
+            "changed_diff_lines": 91,
+            "trunk_only_defs": [
+              "_book_from_segment_path"
+            ],
+            "customization_only_defs": [
+              "cmd_style"
+            ]
+          }
+        },
+        {
+          "file": "rename_novel.py",
+          "status": "customized",
+          "reason": "真双向分叉（主干 258 行 vs 小说侧 252 行）：小说侧保留章节导航、文风蒸馏（_collect_targets, _precheck_targets, _rollback_completed）等小说专属逻辑，禁止无脑覆盖。",
+          "evidence": {
+            "trunk_sha256": "d4d42aad1a610bdc05652bd10991eb9574e1f6ea6daa54a4d684af866b45b0f1",
+            "customization_sha256": "3af93875a4691a7fb66283f10b7ccbe48c0d4dc4c7a4d3dd47cce5244fcc7d53",
+            "byte_identical": false,
+            "trunk_bytes": 10199,
+            "customization_bytes": 10600,
+            "trunk_lines": 258,
+            "customization_lines": 252,
+            "changed_diff_lines": 334,
+            "trunk_only_defs": [
+              "_prefixed_files",
+              "_prune_semantic",
+              "_update_frontmatter"
+            ],
+            "customization_only_defs": [
+              "_collect_targets",
+              "_precheck_targets",
+              "_rollback_completed",
+              "_update_frontmatter_text"
+            ]
+          }
+        },
+        {
+          "file": "semantic_index.py",
+          "status": "customized",
+          "reason": "真双向分叉（主干 1016 行 vs 小说侧 432 行）：小说侧保留章节导航、文风蒸馏（MissingDependencyError, _extract_summary, _friendly_missing_message）等小说专属逻辑，禁止无脑覆盖。",
+          "evidence": {
+            "trunk_sha256": "f1f8d780926e290f929a5f92b45949aaaaa8fa793199b7fdb64e05e826ea46ae",
+            "customization_sha256": "2890ecb718f763fcdbf63f2b98f5958c71857d1f63bf4c82a3106a884699b7d1",
+            "byte_identical": false,
+            "trunk_bytes": 46249,
+            "customization_bytes": 15210,
+            "trunk_lines": 1016,
+            "customization_lines": 432,
+            "changed_diff_lines": 1312,
+            "trunk_only_defs": [
+              "OllamaEmbedder",
+              "TfidfEmbedder",
+              "__init__",
+              "_acquire_lock",
+              "_alive",
+              "_build_inner",
+              "_engine_metadata",
+              "_extract_line_range",
+              "_gc_snapshots",
+              "_load_old_state",
+              "_ollama_is_local",
+              "_post_batch",
+              "_post_embedding",
+              "_post_once",
+              "_probe_dimension",
+              "_publish_empty_index",
+              "_release_lock",
+              "_split_long_text",
+              "_text_hash",
+              "encode",
+              "ensure_ollama_ready",
+              "load_embedding_engine",
+              "parse_knowledge_blocks",
+              "verify_block_text"
+            ],
+            "customization_only_defs": [
+              "MissingDependencyError",
+              "_extract_summary",
+              "_friendly_missing_message",
+              "_is_up_to_date",
+              "_load_manifest",
+              "_npz_path_for",
+              "_npz_str"
+            ]
+          }
+        },
+        {
+          "file": "semantic_search.py",
+          "status": "customized",
+          "reason": "真双向分叉（主干 691 行 vs 小说侧 273 行）：小说侧保留章节导航、文风蒸馏（MissingDependencyError, _friendly_missing_message）等小说专属逻辑，禁止无脑覆盖。",
+          "evidence": {
+            "trunk_sha256": "10413084b0eeb9146afb9ee3227440ac7ab51a3a4ab8e67f1fcf570405ddd4ce",
+            "customization_sha256": "ae9021b7988b465fc38a6f044373955a3986db3c893143a54a0f53b9ecd8afed",
+            "byte_identical": false,
+            "trunk_bytes": 29972,
+            "customization_bytes": 8785,
+            "trunk_lines": 691,
+            "customization_lines": 273,
+            "changed_diff_lines": 746,
+            "trunk_only_defs": [
+              "LexicalIndex",
+              "__init__",
+              "_char_ngrams",
+              "_clean_title",
+              "_document_text",
+              "_keyword_bonus",
+              "_tfidf_scores",
+              "build_scored_result",
+              "chunk_contains_term",
+              "clean_query",
+              "definition_core_terms",
+              "from_snapshot",
+              "get_lexical_index",
+              "is_definition_query",
+              "keyword_terms",
+              "lexical_snapshot_name",
+              "load_file",
+              "save_lexical_snapshot",
+              "score",
+              "search_hybrid",
+              "to_snapshot",
+              "vector_snapshot_name"
+            ],
+            "customization_only_defs": [
+              "MissingDependencyError",
+              "_friendly_missing_message"
+            ]
+          }
+        },
+        {
+          "file": "split_segments.py",
+          "status": "customized",
+          "reason": "真双向分叉（主干 519 行 vs 小说侧 584 行）：小说侧保留章节导航、文风蒸馏（Stager, __init__, _index_of）等小说专属逻辑，禁止无脑覆盖。",
+          "evidence": {
+            "trunk_sha256": "65987ed7e75af123830707f05e0481e9bd061e33678045f608a9007a7835143a",
+            "customization_sha256": "c7798f71a1e2941382d74cdedbe6c9440bae0a6149c80a052dc45f875a9f10d0",
+            "byte_identical": false,
+            "trunk_bytes": 24896,
+            "customization_bytes": 28948,
+            "trunk_lines": 519,
+            "customization_lines": 584,
+            "changed_diff_lines": 275,
+            "trunk_only_defs": [
+              "split_single_doc"
+            ],
+            "customization_only_defs": [
+              "Stager",
+              "__init__",
+              "_index_of",
+              "abort",
+              "commit",
+              "final_names",
+              "norm_name",
+              "unowned_files",
+              "write"
+            ]
+          }
+        },
+        {
+          "file": "tags.py",
+          "status": "identical",
+          "reason": "已纳入 shared/indexcore/ 单源多发，两侧逐字节一致；修改只能改 shared/indexcore/ 后同步。",
+          "evidence": {
+            "trunk_sha256": "1b21818ca55ce47fb2cddfd2142b7046f01270aeb229cb23ecad47094695c8d4",
+            "customization_sha256": "1b21818ca55ce47fb2cddfd2142b7046f01270aeb229cb23ecad47094695c8d4",
+            "byte_identical": true,
+            "trunk_bytes": 4541,
+            "customization_bytes": 4541,
+            "trunk_lines": 133,
+            "customization_lines": 133,
+            "changed_diff_lines": 0,
+            "trunk_only_defs": [],
+            "customization_only_defs": []
+          }
+        },
+        {
+          "file": "verify_and_fix_lines.py",
+          "status": "trunk-ahead",
+          "reason": "主干（knowledge-index，311 行）为超集，小说侧（301 行）落后于主干演进（含多节点 api_pool / 跨平台路径修复等），后续可按单文件快照验证安全回填。",
+          "evidence": {
+            "trunk_sha256": "2be4e44dc49670cb64924231b0c1b19f689a9d4cfb4352aa208d231833fffed6",
+            "customization_sha256": "ae777777b7402865f31a181c6e1e0de2466b26123e6018c44301f5d718909478",
+            "byte_identical": false,
+            "trunk_bytes": 14815,
+            "customization_bytes": 14471,
+            "trunk_lines": 311,
+            "customization_lines": 301,
+            "changed_diff_lines": 42,
+            "trunk_only_defs": [],
+            "customization_only_defs": []
+          }
+        }
+      ]
     }
   ]
 }

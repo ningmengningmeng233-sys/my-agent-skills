@@ -306,6 +306,29 @@ def cmd_check(_args: argparse.Namespace) -> int:
     if total_desc_chars > MAX_TOTAL_DESC_CHARS:
         errors.append(f"全仓 16 套 description 总字数 {total_desc_chars} 超过预算上限 {MAX_TOTAL_DESC_CHARS}")
 
+    # 单源多发共享内核字节一致性校验（shared/manifest.json）
+    shared_manifest = ROOT / "shared" / "manifest.json"
+    if shared_manifest.is_file():
+        try:
+            sm_doc = json.loads(shared_manifest.read_text(encoding="utf-8"))
+            for entry in sm_doc.get("entries", []):
+                src = ROOT / entry["source"]
+                if not src.is_file():
+                    errors.append(f"[shared] 源文件缺失：{entry['source']}")
+                    continue
+                src_bytes = src.read_bytes()
+                for tgt_rel in entry.get("targets", []):
+                    tgt = ROOT / tgt_rel
+                    if not tgt.is_file():
+                        errors.append(f"[shared] 目标副本缺失：{tgt_rel}")
+                    elif tgt.read_bytes() != src_bytes:
+                        errors.append(
+                            f"[shared] 副本偏离单源：{tgt_rel} != {entry['source']}"
+                            f"（请改 shared/ 源文件后运行 python scripts/cabinet_tools.py sync-shared）"
+                        )
+        except Exception as exc:
+            errors.append(f"[shared/manifest.json] 解析失败：{exc}")
+
     # 入口文档声明的 Python/Node 下限不得低于 CI 实际实测下限
     errors.extend(find_version_floor_violations(ROOT, ci_text))
 
@@ -439,12 +462,37 @@ def cmd_pack(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_sync_shared(_args: argparse.Namespace) -> int:
+    """将 shared/manifest.json 声明的单源共享内核逐字节同步至各技能包副本。"""
+    manifest_path = ROOT / "shared" / "manifest.json"
+    if not manifest_path.is_file():
+        print("未找到 shared/manifest.json", file=sys.stderr)
+        return 2
+    doc = json.loads(manifest_path.read_text(encoding="utf-8"))
+    copied = 0
+    for entry in doc.get("entries", []):
+        src = ROOT / entry["source"]
+        if not src.is_file():
+            print(f"缺失源文件：{entry['source']}", file=sys.stderr)
+            return 2
+        raw = src.read_bytes()
+        for tgt_rel in entry.get("targets", []):
+            tgt = ROOT / tgt_rel
+            tgt.parent.mkdir(parents=True, exist_ok=True)
+            tgt.write_bytes(raw)
+            copied += 1
+            print(f"  SYNC {entry['source']} -> {tgt_rel}")
+    print(f"完成：已同步 {copied} 份共享内核副本。")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="自制 Agent 技能柜根级校验与分发打包工具")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     sub.add_parser("check", help="全仓元数据、许可、CI 矩阵与跨技能契约体检")
     sub.add_parser("status", help="输出全部公开技能状态总览")
+    sub.add_parser("sync-shared", help="同步 shared/ 单源共享内核到各技能副本")
 
     p_pack = sub.add_parser("pack", help="生成干净可分发 ZIP 压缩包与 SHA256SUMS")
     p_pack.add_argument("--all", action="store_true", help="打包全部公开技能")
@@ -456,6 +504,8 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_check(args)
     if args.cmd == "status":
         return cmd_status(args)
+    if args.cmd == "sync-shared":
+        return cmd_sync_shared(args)
     if args.cmd == "pack":
         return cmd_pack(args)
     return 2

@@ -39,10 +39,14 @@ def ledger_path():
 
 
 def rtk_binary():
-    return shutil.which('rtk') or shutil.which('rtk.exe')
+    for name in ('rtk', 'rtk.exe', 'RTK', 'RTK.EXE'):
+        found = shutil.which(name)
+        if found:
+            return found
+    return None
 
 
-# 命令形态 -> rtk 内置过滤器名（兼容 rtk 0.49.0 ~ v1.2.1 `rtk pipe -f` 清单）
+# 命令形态 -> rtk 内置过滤器名（兼容 rtk 0.49.0 ~ v1.3.0 `rtk pipe -f` 清单）
 FILTER_RULES = [
     (r'^\s*(?:rtk\s+)?(?:git\s+(?:log|whatchanged|shortlog))\b', 'git-log'),
     (r'^\s*(?:rtk\s+)?git\s+diff\b', 'git-diff'),
@@ -67,6 +71,11 @@ FILTER_RULES = [
     (r'^\s*(?:rtk\s+)?(?:phpstan|vendor/bin/phpstan)\b', 'phpstan'),
     (r'^\s*(?:rtk\s+)?(?:pint|vendor/bin/pint)\b', 'pint'),
     (r'^\s*(?:rtk\s+)?(?:ecs|vendor/bin/ecs)\b', 'ecs'),
+    # rtk v1.3.0 新增基础设施过滤器（旧版不认识时由 rtk_pipe 自动降级）
+    (r'^\s*(?:rtk\s+)?terraform\b', 'terraform'),
+    (r'^\s*(?:rtk\s+)?(?:tofu|opentofu)\b', 'opentofu'),
+    (r'^\s*(?:rtk\s+)?ansible(?:-playbook)?\b', 'ansible'),
+    (r'^\s*(?:rtk\s+)?nix\b', 'nix'),
 ]
 
 # 输出必须逐字进上下文的命令：永不压缩（引用行号 / 补丁 / 摘要 / 编码内容）
@@ -188,10 +197,14 @@ def rtk_pipe(text, filt):
     candidates = [filt]
     if filt not in ('find', 'log'):
         candidates.append(_diversity_fallback_filter(text))
+    # 安全隔离（对齐 rtk v1.3.0 / CVE-2026-45792）：
+    # 在受控的 rtk home 目录运行子进程，绝不自动信任未知项目目录下的 .rtk 本地过滤器。
+    safe_cwd = home()
     for cand in candidates:
         try:
             p = subprocess.run([rtk, 'pipe', '-f', cand],
                                input=payload,
+                               cwd=safe_cwd,
                                stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
                                timeout=timeout)
         except subprocess.TimeoutExpired:

@@ -251,3 +251,33 @@ def test_learn_rules_writes_schema_version_v1_header(monkeypatch, tmp_path):
     txt = Path(common.rules_path()).read_text('utf-8')
     assert txt.startswith('schema_version = 1\n')
     assert '[filters."go-build|go build"]' in txt
+
+
+@pytest.mark.parametrize('cmd,expected', [
+    ('terraform plan', 'terraform'),
+    ('tofu apply -auto-approve', 'opentofu'),
+    ('ansible-playbook site.yml', 'ansible'),
+    ('nix build .#pkg', 'nix'),
+])
+def test_v13_infra_filter_rules_mapped(cmd, expected):
+    assert common.pick_filter(cmd) == expected
+
+
+def test_rtk_pipe_isolates_cwd_to_home_against_untrusted_project_filters(monkeypatch, tmp_path):
+    """防 CVE-2026-45792：子进程在受控 rtk home 运行，不自动加载未知项目目录的本地规则。"""
+    safe_home = tmp_path / 'rtk_safe_home'
+    monkeypatch.setenv('RTK_REDUCER_HOME', str(safe_home))
+    monkeypatch.setattr(common, 'rtk_binary', lambda: u'/fake/rtk')
+    seen_cwd = []
+
+    class FakeProc:
+        returncode = 0
+        stdout = b'OK\n'
+
+    def fake_run(cmd, **kwargs):
+        seen_cwd.append(kwargs.get('cwd'))
+        return FakeProc()
+
+    monkeypatch.setattr(common.subprocess, 'run', fake_run)
+    assert common.rtk_pipe(_long_text(20), 'terraform') == 'OK\n'
+    assert seen_cwd == [str(safe_home)]
