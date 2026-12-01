@@ -2,7 +2,7 @@
 
 # RTK 压缩器
 
-> 开发工具 · 输出压缩 · **92cc75f-r3** · [原始技能入口](../../skills/rtk-token-reducer/SKILL.md)
+> 开发工具 · 输出压缩 · **92cc75f-r4** · [原始技能入口](../../skills/rtk-token-reducer/SKILL.md)
 
 为 Qoder CLI 的工具输出提供压缩钩子，减少可压缩文本占用；保留原文回读与用量记录。适合日志、构建和测试输出较多的工作流。
 

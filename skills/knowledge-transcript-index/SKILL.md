@@ -6,7 +6,7 @@ compatibility: Python >= 3.12；面向本地 B 站转录 TXT 目录与本地句�
 metadata:
   display_name: 知识转录索引
   author: 柠檬才不萌
-  version: "1.5.1"
+  version: "1.5.2"
 ---
 
 # 转录索引

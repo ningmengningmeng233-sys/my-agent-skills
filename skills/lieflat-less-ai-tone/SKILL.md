@@ -6,7 +6,7 @@ compatibility: Python >= 3.12；结构校验需 Node.js >= 24，文本与文件�
 metadata:
   display_name: 去 AI 味
   author: 柠檬才不萌
-  version: "2.0.3"
+  version: "2.1.0"
 ---
 
 # lieflat-less-ai-tone 中文去 AI 味

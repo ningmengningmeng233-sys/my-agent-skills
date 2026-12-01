@@ -2,7 +2,7 @@
 
 # 知识转录索引
 
-> 转录资料 · 离线已核验 · **1.5.1** · [原始技能入口](../../skills/knowledge-transcript-index/SKILL.md)
+> 转录资料 · 离线已核验 · **1.5.2** · [原始技能入口](../../skills/knowledge-transcript-index/SKILL.md)
 
 为已有的本地 B 站转录文本构建索引、校对资料和检索视图。离线核心测试与导入安全保护已闭合，真实本地目录与模型仍建议先隔离试用。
 

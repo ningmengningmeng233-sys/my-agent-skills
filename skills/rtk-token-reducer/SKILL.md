@@ -6,7 +6,7 @@ compatibility: Python >= 3.12，PATH 中需有 rtk CLI（面向 Qoder CLI 钩子
 metadata:
   display_name: RTK Token Reducer
   author: 柠檬才不萌
-  version: "92cc75f-r3"
+  version: "92cc75f-r4"
 ---
 
 # RTK Token Reducer

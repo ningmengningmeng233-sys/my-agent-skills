@@ -41,3 +41,44 @@ def test_all_skills_have_valid_evals_and_offline_routing_beats_floor():
     s = report["summary"]
     assert s["recall"] >= 0.90, f"全仓命中率跌破 90%：{s}"
     assert s["false_trigger_rate"] <= 0.10, f"全仓误触率高于 10%：{s}"
+
+
+def test_sync_local_backs_up_outside_and_preserves_runtime_data(tmp_path):
+    """sync_local --apply 必须在 skills/ 外部备份旧目录，并无损迁入 .env/.db/state。"""
+    import sync_local as sl  # noqa: E402
+
+    skills_dir = tmp_path / "config" / "skills"
+    old_dir = skills_dir / "抖音转录_v2.0.7"
+    old_dir.mkdir(parents=True)
+    (old_dir / "SKILL.md").write_text(
+        "---\nname: douyin-auto-transcript\ndescription: legacy\n---\n",
+        encoding="utf-8",
+    )
+    (old_dir / ".env").write_text("SECRET_DEMO=keep_me\n", encoding="utf-8")
+    (old_dir / ".db").mkdir()
+    (old_dir / ".db" / "transcripts.db").write_bytes(b"SQLITE_DEMO_BYTES")
+    (old_dir / "state" / "logs").mkdir(parents=True)
+    (old_dir / "state" / "logs" / "run.log").write_text("ok", encoding="utf-8")
+
+    # 第三方无关技能绝不得被误删
+    third_party = skills_dir / "my-other-skill"
+    third_party.mkdir(parents=True)
+    (third_party / "SKILL.md").write_text("---\nname: my-other-skill\n---\n", encoding="utf-8")
+
+    catalog = ct.load_catalog()
+    plan = sl.build_plan(skills_dir, catalog["products"], only_skills={"douyin-auto-transcript"})
+    assert plan["items"][0]["preserve_runtime"] == [".env", ".db/", "state/"]
+
+    res = sl.apply_plan(plan)
+    assert not old_dir.exists()
+    assert third_party.is_dir()
+    assert res["duplicates"] == {}
+    backup_dir = Path(res["backup_dir"])
+    assert backup_dir.is_dir()
+    assert skills_dir not in backup_dir.parents
+    assert (backup_dir / "抖音转录_v2.0.7" / ".db" / "transcripts.db").read_bytes() == b"SQLITE_DEMO_BYTES"
+
+    new_dir = skills_dir / "douyin-auto-transcript"
+    assert (new_dir / ".env").read_text(encoding="utf-8") == "SECRET_DEMO=keep_me\n"
+    assert (new_dir / ".db" / "transcripts.db").read_bytes() == b"SQLITE_DEMO_BYTES"
+    assert (new_dir / "state" / "logs" / "run.log").read_text(encoding="utf-8") == "ok"

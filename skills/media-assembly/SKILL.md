@@ -6,7 +6,7 @@ compatibility: Python >= 3.12；离线对账与演练零外部依赖，真实渲
 metadata:
   display_name: 成片合成
   author: 柠檬才不萌
-  version: "0.1.5"
+  version: "0.2.0"
   user_invocable: 'true'
 ---
 

@@ -38,8 +38,9 @@
     },
     {
       "path": "SKILL.md",
-      "sha256": "98a567bdf68aed0c72b3e42060993047c4e6553e04cef7802087b2509ea0ffc7",
-      "size": 4918
+      "sha256": "52c20b2f39e7250e604f42e099c93a54bbdc806c68a77c133cf75c64682c14bd",
+      "size": 4918,
+      "bytes": 4918
     },
     {
       "path": "evals/evals.json",

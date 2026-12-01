@@ -6,7 +6,7 @@ compatibility: Python >= 3.12；本地原文切段与行号溯源，建语义索
 metadata:
   display_name: 小说索引
   author: 柠檬才不萌
-  version: "4.6.3"
+  version: "4.6.4"
   contact: ningmeng2233@qq.com
 ---
 
@@ -80,7 +80,7 @@ id: novel-index-twin-kernel
 namespace: twin-kernel
 schema: schemas/twin-kernel.json
 version: "1.0.0"
-skill_version: "4.6.3"
+skill_version: "4.6.4"
 twin_of: "skills/knowledge-index"
 twin_role: customization
 twin_reason: "与 knowledge-index 主干共享 18 份同名索引脚本（3 份已纳入 shared/indexcore/ 单源多发），其余分叉按 schemas/twin-kernel.json 登记受控，由 schemas/contract_check.py 拦住静默漂移。"

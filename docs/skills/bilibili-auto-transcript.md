@@ -2,7 +2,7 @@
 
 # B 站转录
 
-> 音视频 · 字幕与识别 · **5.5.6** · [原始技能入口](../../skills/bilibili-transcript/SKILL.md)
+> 音视频 · 字幕与识别 · **5.6.0** · [原始技能入口](../../skills/bilibili-transcript/SKILL.md)
 
 将 B 站视频整理为可归档转录，优先使用可用字幕，再按配置回退语音识别。支持分 P、收藏夹批次与摘要补齐。
 

@@ -104,9 +104,9 @@
 
 | 技能与中文指南 | 版本 | 一句话解决什么问题 | 技能入口 |
 | :--- | :--- | :--- | :--- |
-| [B 站转录](docs/skills/bilibili-auto-transcript.md) | `5.5.6` | 把 B 站单个视频、多 P 课程或整个收藏夹变成干净文稿 | [SKILL.md](skills/bilibili-transcript/SKILL.md) |
-| [抖音转录](docs/skills/douyin-auto-transcript.md) | `2.0.7` | 批量把抖音分享链接转成带时间戳的文字稿，支持中途续跑 | [SKILL.md](skills/douyin-auto-transcript/SKILL.md) |
-| [Telegram 归档](docs/skills/tg-transcript.md) | `1.0.3` | 按范围导出或整理 TG 群聊、频道消息与附件，方便长期回看 | [SKILL.md](skills/tg-transcript/SKILL.md) |
+| [B 站转录](docs/skills/bilibili-auto-transcript.md) | `5.6.0` | 把 B 站单个视频、多 P 课程或整个收藏夹变成干净文稿 | [SKILL.md](skills/bilibili-transcript/SKILL.md) |
+| [抖音转录](docs/skills/douyin-auto-transcript.md) | `2.1.0` | 批量把抖音分享链接转成带时间戳的文字稿，支持中途续跑 | [SKILL.md](skills/douyin-auto-transcript/SKILL.md) |
+| [Telegram 归档](docs/skills/tg-transcript.md) | `1.0.4` | 按范围导出或整理 TG 群聊、频道消息与附件，方便长期回看 | [SKILL.md](skills/tg-transcript/SKILL.md) |
 
 #### B 站转录 · `bilibili-transcript`
 - **为什么需要它（裸干会踩什么坑）**：手工扒 B 站长课字幕极耗时间；普通下载工具一旦遇到“没官方字幕的视频”或“几百个视频的收藏夹中途断网”，要么直接报错卡死，要么下次全部重头下、白白重复转语音。
@@ -137,9 +137,9 @@
 
 | 技能与中文指南 | 版本 | 一句话解决什么问题 | 技能入口 |
 | :--- | :--- | :--- | :--- |
-| [知识库转录](docs/skills/knowledge-index.md) | `5.4.9` | 针对几十万字书籍、手册、课程笔记做带精确行号出处的本地问答 | [SKILL.md](skills/knowledge-index/SKILL.md) |
-| [小说索引](docs/skills/novel-index.md) | `4.6.3` | 针对百万字长篇小说与连载追更，秒查伏笔、人物出场与原句 | [SKILL.md](skills/novel-index/SKILL.md) |
-| [知识转录索引](docs/skills/transcript-index.md) | `1.5.1` | 专接 B 站本地转录文件夹，只读建索引、出校对稿与语义检索 | [SKILL.md](skills/knowledge-transcript-index/SKILL.md) |
+| [知识库转录](docs/skills/knowledge-index.md) | `5.4.10` | 针对几十万字书籍、手册、课程笔记做带精确行号出处的本地问答 | [SKILL.md](skills/knowledge-index/SKILL.md) |
+| [小说索引](docs/skills/novel-index.md) | `4.6.4` | 针对百万字长篇小说与连载追更，秒查伏笔、人物出场与原句 | [SKILL.md](skills/novel-index/SKILL.md) |
+| [知识转录索引](docs/skills/transcript-index.md) | `1.5.2` | 专接 B 站本地转录文件夹，只读建索引、出校对稿与语义检索 | [SKILL.md](skills/knowledge-transcript-index/SKILL.md) |
 
 #### 知识库转录 · `knowledge-index`
 - **为什么需要它（裸干会踩什么坑）**：把一本 50 万字的专业书或几十份研报直接丢给普通 AI，它装不下全书，只能凭模糊碎片猜答案——经常把第三章和第十章张冠李戴，甚至自己编一句“书里说过的话”，你根本没法核对真假。
@@ -170,9 +170,9 @@
 
 | 技能与中文指南 | 版本 | 一句话解决什么问题 | 技能入口 |
 | :--- | :--- | :--- | :--- |
-| [去 AI 味](docs/skills/lieflat-less-ai-tone.md) | `2.0.3` | 去掉稿件里假大空的机械 AI 腔，同时绝不乱改事实与你的说话风格 | [SKILL.md](skills/lieflat-less-ai-tone/SKILL.md) |
+| [去 AI 味](docs/skills/lieflat-less-ai-tone.md) | `2.1.0` | 去掉稿件里假大空的机械 AI 腔，同时绝不乱改事实与你的说话风格 | [SKILL.md](skills/lieflat-less-ai-tone/SKILL.md) |
 | [日系小说本地化](docs/skills/jp-novel-localization.md) | `4.5.7` | 把日式翻译腔初稿逐章精修成读着顺口的中文网文连载 | [SKILL.md](skills/jp-novel-localization/SKILL.md) |
-| [小说转短剧](docs/skills/dramacraft.md) | `1.5.6` | 用 5 道专业工序把小说从大纲、人设、美术一路拆成可拍短剧剧本与分镜 | [SKILL.md](skills/dramacraft/SKILL.md) |
+| [小说转短剧](docs/skills/dramacraft.md) | `1.5.7` | 用 5 道专业工序把小说从大纲、人设、美术一路拆成可拍短剧剧本与分镜 | [SKILL.md](skills/dramacraft/SKILL.md) |
 
 #### 去 AI 味 · `lieflat-less-ai-tone`
 - **为什么需要它（裸干会踩什么坑）**：直接对普通 AI 说“帮我润色得像人写的”，它常常干两件坏事——要么换汤不换药，依然满篇“不仅如此、综上所述、赋能升华”；要么为了文采擅自编造数据、改掉你的立场、把你原本接地气的口语磨平。
@@ -205,7 +205,7 @@
 | :--- | :--- | :--- | :--- |
 | [MiniMax H3 提示词](docs/skills/minimax-h3-craft.md) | `7.4.6` | 按型号能力编写并严格审计 H3 视频提示词，提交前拦住废片 | [SKILL.md](skills/minimax-h3-craft/SKILL.md) |
 | [资产提取](docs/skills/asset-extract.md) | `2.17.0` | 跨章节提取人物外貌、服饰与场景固定档案，防换场变脸穿帮 | [SKILL.md](skills/asset-extract/SKILL.md) |
-| [成片合成](docs/skills/media-assembly.md) | `0.1.5` | 先核对分镜、配音与资产三本账，再离线演练并分阶段组装成片 | [SKILL.md](skills/media-assembly/SKILL.md) |
+| [成片合成](docs/skills/media-assembly.md) | `0.2.0` | 先核对分镜、配音与资产三本账，再离线演练并分阶段组装成片 | [SKILL.md](skills/media-assembly/SKILL.md) |
 
 #### MiniMax H3 提示词 · `minimax-h3-craft`
 - **为什么需要它（裸干会踩什么坑）**：AI 视频生成很贵，很多废片不是模型不行，而是提示词本身踩了雷——比如给不支持长镜头的模式写了 15 秒复杂运镜、台词字数超了口型极限、或者不同型号（H3 / H3-Max / H3-Max-Turbo）的能力混为一谈，结果反复抽卡白烧钱。
@@ -237,9 +237,9 @@
 | 技能与中文指南 | 版本 | 一句话解决什么问题 | 技能入口 |
 | :--- | :--- | :--- | :--- |
 | [柠檬思考](docs/skills/lemon-thinking.md) | `1.2.0` | 当 AI 写代码的“总包监理”，按真实文件证据严管从需求到验收全流程 | [SKILL.md](skills/lemon-thinking/SKILL.md) |
-| [技能优化](docs/skills/skill-optimization.md) | `1.1.0` | 给越写越臃肿的代码库做“有证据、先审批、后复测”的安全瘦身 | [SKILL.md](skills/skill-optimization/SKILL.md) |
-| [全局记忆 UMH](docs/skills/universal-memory-hub.md) | `1.0.3` | 让一台电脑上的多个 AI 客户端共用同一份本地记忆，换工具不断线 | [SKILL.md](skills/universal-memory-hub/SKILL.md) |
-| [RTK 压缩器](docs/skills/rtk-token-reducer.md) | `92cc75f-r3` | 自动折叠命令行几千行刷屏日志省 Token，同时保留完整原文随时回查 | [SKILL.md](skills/rtk-token-reducer/SKILL.md) |
+| [技能优化](docs/skills/skill-optimization.md) | `1.2.0` | 给越写越臃肿的代码库做“有证据、先审批、后复测”的安全瘦身 | [SKILL.md](skills/skill-optimization/SKILL.md) |
+| [全局记忆 UMH](docs/skills/universal-memory-hub.md) | `1.1.0` | 让一台电脑上的多个 AI 客户端共用同一份本地记忆，换工具不断线 | [SKILL.md](skills/universal-memory-hub/SKILL.md) |
+| [RTK 压缩器](docs/skills/rtk-token-reducer.md) | `92cc75f-r4` | 自动折叠命令行几千行刷屏日志省 Token，同时保留完整原文随时回查 | [SKILL.md](skills/rtk-token-reducer/SKILL.md) |
 
 #### 柠檬思考 · `lemon-thinking`
 - **为什么需要它（裸干会踩什么坑）**：让 AI 帮你做新功能或修 Bug 时，最容易遇到“你才说了一句，它没问清楚就一口气乱改 10 个文件”“跳过验证直接说修好了，结果一跑全报错”“聊到后面忘了前面定好的方案”。
@@ -334,21 +334,21 @@ python scripts/cabinet_tools.py pack --id lemon-thinking
 | 技能（目录名） | 版本 | 自动化用例数 | 核心分支覆盖率（实测口径） | 最近真实业务验收 |
 | :--- | :--- | ---: | :--- | :--- |
 | 素材提取器（`asset-extract`） | `2.17.0` | 1827 Py | 离线文本核心 1,925 项通过（2.17.0 text-only 公开版，包内瘦身 47%） | 文本离线 2026-12-01 绿灯（公开版不含私有视觉参考图） |
-| B站转录（`bilibili-transcript`） | `5.5.6` | 456 Py | 455 项通过（含 transcore 共享核 / v1 旧库迁移 / 可选 ASR / ?t=Ns 跳转） | 2026-12-01（离线与 FFmpeg CI 绿灯；10 视频 ASR 实测待本机跑 benchmark_asr.py） |
-| 抖音转录（`douyin-auto-transcript`） | `2.0.7` | 745 Py | 746 项通过（含 transcore 共享核 / v1 旧库迁移 / 可选 ASR / f2 备用通道） | 2026-12-01（离线与签名失效自动切换回归全绿；真实账号风控按本机核验） |
-| 小说转短剧（`dramacraft`） | `1.5.6` | 445 Py | 剧本质量门与并发账本锁离线套件通过 | 离线门禁 2026-12-01 绿灯（已修 Windows 并发锁竞态） |
+| B站转录（`bilibili-transcript`） | `5.6.0` | 456 Py | 455 项通过（含 transcore 共享核 / v1 旧库迁移 / 可选 ASR / ?t=Ns 跳转） | 2026-12-01（离线与 FFmpeg CI 绿灯；10 视频 ASR 实测待本机跑 benchmark_asr.py） |
+| 抖音转录（`douyin-auto-transcript`） | `2.1.0` | 745 Py | 746 项通过（含 transcore 共享核 / v1 旧库迁移 / 可选 ASR / f2 备用通道） | 2026-12-01（离线与签名失效自动切换回归全绿；真实账号风控按本机核验） |
+| 小说转短剧（`dramacraft`） | `1.5.7` | 445 Py | 剧本质量门与并发账本锁离线套件通过 | 离线门禁 2026-12-01 绿灯（已修 Windows 并发锁竞态） |
 | 日系小说本地化（`jp-novel-localization`） | `4.5.7` | 85 Py | 章节流水线与确定性质量门套件通过 | 离线质量门 2026-12-01 绿灯（长篇改写按单章核验） |
-| 知识库转录（`knowledge-index`） | `5.4.9` | 39 Py | 索引溯源 + indexcore 共享核 39 项行为快照通过 | 2026-12-01（跨平台路径与共享核对账通过） |
+| 知识库转录（`knowledge-index`） | `5.4.10` | 39 Py | 索引溯源 + indexcore 共享核 39 项行为快照通过 | 2026-12-01（跨平台路径与共享核对账通过） |
 | 柠檬思考（`lemon-thinking`） | `1.2.0` | 7 Py | 阶段判定协议与脚本单测通过 | 2026-12-01（仓库研发协议自检通过） |
-| 去 AI 味（`lieflat-less-ai-tone`） | `2.0.3` | 69 Py | file_commit 82%（变异漏检 22.2%，含 ≤3000 字轻量档 20 篇回归） | 2026-12-01（离线提交门 + 轻量档路由 + PyPI transitions==0.9.3 验通） |
-| 成片合成（`media-assembly`） | `0.1.5` | 123 Py | 125 项单测全绿（含 5 元预览门/海螺防重扣/FFmpeg 1080×1920+-14LUFS/ffprobe） | 2026-12-01（本机 Edge-TTS 7.4.2 + FFmpeg 8.1 3 镜头零费真 MP4 实测 -14.81 LUFS 通过；真实付费海螺出片待用户授权后实测） |
+| 去 AI 味（`lieflat-less-ai-tone`） | `2.1.0` | 69 Py | file_commit 82%（变异漏检 22.2%，含 ≤3000 字轻量档 20 篇回归） | 2026-12-01（离线提交门 + 轻量档路由 + PyPI transitions==0.9.3 验通） |
+| 成片合成（`media-assembly`） | `0.2.0` | 123 Py | 125 项单测全绿（含 5 元预览门/海螺防重扣/FFmpeg 1080×1920+-14LUFS/ffprobe） | 2026-12-01（本机 Edge-TTS 7.4.2 + FFmpeg 8.1 3 镜头零费真 MP4 实测 -14.81 LUFS 通过；真实付费海螺出片待用户授权后实测） |
 | MiniMax H3制作（`minimax-h3-craft`） | `7.4.6` | 614 Py | 离线规则套件覆盖（未单测分支率） | 待实片验收（离线 614 项静态规则 2026-12-01 绿灯） |
-| 小说索引（`novel-index`） | `4.6.3` | 80 Py | 章节切分、追更 + indexcore 共享核行为快照与双胞胎契约通过 | 2026-12-01（离线与双胞胎契约门禁通过） |
-| RTK Token Reducer（`rtk-token-reducer`） | `92cc75f-r3` | 19 Py | 离线单测覆盖（含 CVE 隔离守卫） | 2026-12-01（本机 Hook 规则与安全绕过实测） |
-| 技能优化（`skill-optimization`） | `1.1.0` | 3 Py | 规则文档型技能（结构契约单测通过） | 2026-12-01（结构契约与保护条款核验） |
-| tg转录（`tg-transcript`） | `1.0.3` | 101 Py | state 88% / sharing 89% / updating 89%（2026-12-01 实测） | 离线 101 项回归全绿（真实账号导出需本机核验） |
-| 知识转录索引（`knowledge-transcript-index`） | `1.5.1` | 59 Py | common 87% / 切条目 88% / 行号检查 87%（2026-12-01 实测） | 离线 59 项回归全绿（真实 Obsidian 目录需 --dry-run 核验） |
-| 全局记忆UMH（`universal-memory-hub`） | `1.0.3` | 52 Py + 6 Node | crypto 99%（变异漏检 16.7%）/ fsutil 92% / coldverify 91% | 2026-12-01（本机 init→start→status→stop 冒烟通过；Claude 原生 UNVERIFIED） |
+| 小说索引（`novel-index`） | `4.6.4` | 80 Py | 章节切分、追更 + indexcore 共享核行为快照与双胞胎契约通过 | 2026-12-01（离线与双胞胎契约门禁通过） |
+| RTK Token Reducer（`rtk-token-reducer`） | `92cc75f-r4` | 19 Py | 离线单测覆盖（含 CVE 隔离守卫） | 2026-12-01（本机 Hook 规则与安全绕过实测） |
+| 技能优化（`skill-optimization`） | `1.2.0` | 3 Py | 规则文档型技能（结构契约单测通过） | 2026-12-01（结构契约与保护条款核验） |
+| tg转录（`tg-transcript`） | `1.0.4` | 101 Py | state 88% / sharing 89% / updating 89%（2026-12-01 实测） | 离线 101 项回归全绿（真实账号导出需本机核验） |
+| 知识转录索引（`knowledge-transcript-index`） | `1.5.2` | 59 Py | common 87% / 切条目 88% / 行号检查 87%（2026-12-01 实测） | 离线 59 项回归全绿（真实 Obsidian 目录需 --dry-run 核验） |
+| 全局记忆UMH（`universal-memory-hub`） | `1.1.0` | 52 Py + 6 Node | crypto 99%（变异漏检 16.7%）/ fsutil 92% / coldverify 91% | 2026-12-01（本机 init→start→status→stop 冒烟通过；Claude 原生 UNVERIFIED） |
 
 > 注：上表由 `python scripts/metrics.py --sync-readme` 结合 `docs/verification-ledger.json` 自动生成，测试数统计被 Git 追踪的真实测试函数，绝不把未实测的外部业务场景计为通过。
 <!-- AUTO-METRICS:END -->

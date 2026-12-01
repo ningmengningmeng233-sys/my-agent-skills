@@ -6,7 +6,7 @@ compatibility: Python >= 3.12，FFmpeg，Playwright Chromium（按需登录态�
 metadata:
   display_name: 抖音转录
   author: 柠檬才不萌
-  version: "2.0.7"
+  version: "2.1.0"
 ---
 
 # 抖音视频转录 Skill v2.0.7

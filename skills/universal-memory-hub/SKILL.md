@@ -6,7 +6,7 @@ compatibility: Node.js >= 24.2，Python >= 3.12；已内置离线单文件运行
 metadata:
   display_name: 全局记忆UMH
   author: 柠檬才不萌
-  version: "1.0.3"
+  version: "1.1.0"
   distribution: portable
 ---
 

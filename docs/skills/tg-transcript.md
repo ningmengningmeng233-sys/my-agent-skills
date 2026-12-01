@@ -2,7 +2,7 @@
 
 # Telegram 归档
 
-> 消息归档 · 附件整理 · **1.0.3** · [原始技能入口](../../skills/tg-transcript/SKILL.md)
+> 消息归档 · 附件整理 · **1.0.4** · [原始技能入口](../../skills/tg-transcript/SKILL.md)
 
 导出、导入和整理 Telegram 消息及附件，生成可检索、可阅读或可分享的归档。支持任务状态、断点恢复、增量更新与预设。
 

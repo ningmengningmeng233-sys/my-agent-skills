@@ -1,4 +1,4 @@
-# 📼 Bilibili Auto Transcript v5.5.6
+# 📼 Bilibili Auto Transcript v5.6.0
 
 B站视频转录与收藏夹批量处理：CC字幕 → AI字幕 → Whisper 三级降级，自动写 SQLite 与 AI 摘要，支持多P（`?p=N`）。
 
@@ -65,7 +65,7 @@ scripts/
 
 ```bash
 mkdir -p dist
-git archive --format=zip -o dist/bilibili-auto-transcript-5.5.6.zip HEAD \
+git archive --format=zip -o dist/bilibili-auto-transcript-5.6.0.zip HEAD \
   -- SKILL.md README.md requirements.lock .env.example .gitattributes .gitignore \
      scripts references tests
 ```

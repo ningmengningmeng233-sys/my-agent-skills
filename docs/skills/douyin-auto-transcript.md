@@ -2,7 +2,7 @@
 
 # 抖音转录
 
-> 音视频 · 批次与恢复 · **2.0.7** · [原始技能入口](../../skills/douyin-auto-transcript/SKILL.md)
+> 音视频 · 批次与恢复 · **2.1.0** · [原始技能入口](../../skills/douyin-auto-transcript/SKILL.md)
 
 将抖音链接、分享文案或清单整理为转录文本、摘要与时间戳，保存原始记录、数据库状态和重试信息。
 

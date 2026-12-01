@@ -6,7 +6,7 @@ compatibility: 无额外运行时依赖，兼容 Claude Code / Codex / Antigravi
 metadata:
   display_name: 技能优化
   author: 柠檬才不萌
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # 技能优化

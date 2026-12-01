@@ -1,12 +1,11 @@
 {
-  "cabinet_revision": "2026.12.01.1",
+  "cabinet_revision": "2026.12.01.2",
   "state": "LOCAL_CANDIDATE",
   "notes": [
     "邮箱按用户要求保留",
-    "2026-11-24 全量升级：同步上游原版（superpowers v7.0.2 / ponytail v5.3.3+ / rtk v1.2.1 过滤器 / humanizer v4.0.0+ 择优规则）、收口检索内核与跨平台兼容修复、统一 16 套公开技能 SKILL.md 英文名与元数据、补齐缺失 LICENSE 与抖音 requirements.lock、裁决 B 站分层许可并接入全 16 包根 CI",
-    "资产提取公开档按 CAPABILITIES.md 排除 32 张受限风格参考图（保持 -rc.8 预发布号），SHA256SUMS.txt 已重算闭合，离线文本核心测试全绿",
-    "知识转录索引 1.5.1 已修复导入崩溃与零依赖 JSON 容错并补齐 9 项离线核心回归测试，保持 LOCAL_CANDIDATE（真实本地 Obsidian 数据与模型仍需接收机验证）",
-    "跨系统、多宿主及真实账号/付费模型验收仍按接收者本机环境实测为准，见 docs/verification.md"
+    "2026-12-01 v2.0.0 深度升级：16 套技能迁至开放标准 skills/<英文名> 并接入 npx skills 与插件市场、描述瘦身 46% + 260 题触发门禁、抽出 shared/indexcore 与 shared/transcore 单源共享核、4 套薄弱核心分支覆盖拉升至 82%~99%、打通成片合成 5 元预览门 + Edge-TTS + 海螺防重扣 + FFmpeg/ffprobe 真出片链路、去 AI 味新增 ≤3000 字零依赖轻模式、资产提取转正 2.17.0 (text-only) 瘦身 47%、B站/抖音新增可选 ASR 引擎 / f2 备用通道 / ?t=Ns 时间戳跳转、全仓 65/65 双平台 CI 全绿。",
+    "资产提取公开版已按 CAPABILITIES.md 标注 text-only（不含 32 张私有参考图），保留防虚假画质过关门禁，SHA256SUMS.txt 闭合。",
+    "跨系统、多宿主及真实账号/付费模型验收仍按接收者本机环境实测为准，见 docs/verification.md 与 docs/verification-ledger.json。"
   ],
   "products": [
     {
@@ -20,7 +19,7 @@
     },
     {
       "id": "rtk-token-reducer",
-      "version": "92cc75f-r3",
+      "version": "92cc75f-r4",
       "folder": "skills/rtk-token-reducer",
       "source_version": "92cc75f",
       "state": "LOCAL_CANDIDATE",
@@ -29,7 +28,7 @@
     },
     {
       "id": "tg-transcript",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "folder": "skills/tg-transcript",
       "source_version": "1.0.0",
       "state": "LOCAL_CANDIDATE",
@@ -38,7 +37,7 @@
     },
     {
       "id": "universal-memory-hub",
-      "version": "1.0.3",
+      "version": "1.1.0",
       "folder": "skills/universal-memory-hub",
       "source_version": "1.0.0",
       "state": "LOCAL_CANDIDATE",
@@ -47,7 +46,7 @@
     },
     {
       "id": "lieflat-less-ai-tone",
-      "version": "2.0.3",
+      "version": "2.1.0",
       "folder": "skills/lieflat-less-ai-tone",
       "source_version": "2.0.0",
       "state": "LOCAL_CANDIDATE",
@@ -56,7 +55,7 @@
     },
     {
       "id": "dramacraft",
-      "version": "1.5.6",
+      "version": "1.5.7",
       "folder": "skills/dramacraft",
       "source_version": "1.5.3",
       "state": "LOCAL_CANDIDATE",
@@ -65,7 +64,7 @@
     },
     {
       "id": "media-assembly",
-      "version": "0.1.5",
+      "version": "0.2.0",
       "folder": "skills/media-assembly",
       "source_version": "0.1.2",
       "state": "LOCAL_CANDIDATE",
@@ -74,7 +73,7 @@
     },
     {
       "id": "skill-optimization",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "folder": "skills/skill-optimization",
       "source_version": "1.0.0",
       "state": "LOCAL_CANDIDATE",
@@ -101,7 +100,7 @@
     },
     {
       "id": "knowledge-index",
-      "version": "5.4.9",
+      "version": "5.4.10",
       "folder": "skills/knowledge-index",
       "source_version": "5.4.6",
       "state": "LOCAL_CANDIDATE",
@@ -120,7 +119,7 @@
     },
     {
       "id": "douyin-auto-transcript",
-      "version": "2.0.7",
+      "version": "2.1.0",
       "folder": "skills/douyin-auto-transcript",
       "source_version": "2.0.5",
       "state": "LOCAL_CANDIDATE",
@@ -129,7 +128,7 @@
     },
     {
       "id": "novel-index",
-      "version": "4.6.3",
+      "version": "4.6.4",
       "folder": "skills/novel-index",
       "source_version": "4.6.1",
       "state": "LOCAL_CANDIDATE",
@@ -138,7 +137,7 @@
     },
     {
       "id": "bilibili-auto-transcript",
-      "version": "5.5.6",
+      "version": "5.6.0",
       "folder": "skills/bilibili-transcript",
       "source_version": "5.5.4",
       "state": "LOCAL_CANDIDATE",
@@ -147,7 +146,7 @@
     },
     {
       "id": "transcript-index",
-      "version": "1.5.1",
+      "version": "1.5.2",
       "folder": "skills/knowledge-transcript-index",
       "source_version": "1.5.0",
       "state": "LOCAL_CANDIDATE",

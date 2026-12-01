@@ -6,7 +6,7 @@ compatibility: Python >= 3.12；在线导出需 tdl CLI 与本地 Telegram 会�
 metadata:
   display_name: tg转录
   author: 柠檬才不萌
-  version: "1.0.3"
+  version: "1.0.4"
 ---
 
 # tg转录 v1.0.3

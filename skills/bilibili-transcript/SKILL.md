@@ -6,7 +6,7 @@ compatibility: Python >= 3.12，FFmpeg/FFprobe；字幕不可用时回退本地 
 metadata:
   display_name: B站转录
   author: 柠檬才不萌
-  version: "5.5.6"
+  version: "5.6.0"
   homepage: https://clawhub.ai/54lynnn/bilibili-transcript
   openclaw:
     emoji: 📼
