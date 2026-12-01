@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "policy": "单源多发：只改 shared/ 下的源文件，运行 python scripts/cabinet_tools.py sync-shared 同步副本；CI 强制逐字节一致。",
   "entries": [
     {
@@ -21,6 +21,27 @@
       "targets": [
         "skills/knowledge-index/scripts/tags.py",
         "skills/novel-index/scripts/tags.py"
+      ]
+    },
+    {
+      "source": "shared/transcore/quality.py",
+      "targets": [
+        "skills/bilibili-transcript/scripts/quality.py",
+        "skills/douyin-auto-transcript/scripts/quality.py"
+      ]
+    },
+    {
+      "source": "shared/transcore/ocr.py",
+      "targets": [
+        "skills/bilibili-transcript/scripts/ocr.py",
+        "skills/douyin-auto-transcript/scripts/ocr.py"
+      ]
+    },
+    {
+      "source": "shared/transcore/asr_engines.py",
+      "targets": [
+        "skills/bilibili-transcript/scripts/asr_engines.py",
+        "skills/douyin-auto-transcript/scripts/asr_engines.py"
       ]
     }
   ]

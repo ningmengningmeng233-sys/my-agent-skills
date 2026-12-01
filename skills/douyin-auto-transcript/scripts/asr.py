@@ -310,16 +310,19 @@ def contains_cjk(text: str) -> bool:
 
 
 def normalize_segment(segment) -> dict:
+    def _field(obj, key: str, default=None):
+        return obj.get(key, default) if isinstance(obj, dict) else getattr(obj, key, default)
+
     words = []
-    for word in getattr(segment, "words", None) or []:
-        token = str(getattr(word, "word", "") or "").strip()
-        probability = getattr(word, "probability", None)
+    for word in _field(segment, "words") or []:
+        token = str(_field(word, "word", "") or "").strip()
+        probability = _field(word, "probability")
         if token:
             words.append((token, float(probability)
                           if isinstance(probability, (int, float)) else 1.0))
 
-    avg_logprob = float(getattr(segment, "avg_logprob", 0.0) or 0.0)
-    no_speech_prob = float(getattr(segment, "no_speech_prob", 0.0) or 0.0)
+    avg_logprob = float(_field(segment, "avg_logprob", 0.0) or 0.0)
+    no_speech_prob = float(_field(segment, "no_speech_prob", 0.0) or 0.0)
     low_confidence_words = [token for token, prob in words
                             if prob < WORD_PROBABILITY_THRESHOLD]
 
@@ -336,9 +339,9 @@ def normalize_segment(segment) -> dict:
         reasons.append("high_silence_prob")
 
     return {
-        "start": round(float(getattr(segment, "start", 0.0) or 0.0), 2),
-        "end": round(float(getattr(segment, "end", 0.0) or 0.0), 2),
-        "text": str(getattr(segment, "text", "") or "").strip(),
+        "start": round(float(_field(segment, "start", 0.0) or 0.0), 2),
+        "end": round(float(_field(segment, "end", 0.0) or 0.0), 2),
+        "text": str(_field(segment, "text", "") or "").strip(),
         "avg_logprob": round(avg_logprob, 4),
         "no_speech_prob": round(no_speech_prob, 4),
         "low_confidence_words": low_confidence_words,
@@ -365,10 +368,28 @@ def transcribe(
     title: str,
     *,
     loader=default_loader,
+    engine: str | None = None,
+    backend_runner=None,
 ) -> tuple[str, list[dict], AsrProfile, str]:
     audio_path = Path(audio_path)
     if not audio_path.is_file():
         raise AsrError("音频文件不存在，无法识别")
+
+    from scripts.asr_engines import get_asr_backend, normalize_engine_name
+    chosen_engine = normalize_engine_name(engine)
+    if chosen_engine != "faster-whisper":
+        backend = get_asr_backend(chosen_engine, runner=backend_runner)
+        try:
+            res = backend.transcribe(audio_path, language="zh" if contains_cjk(title) else "auto")
+        except Exception as exc:
+            raise AsrError(f"{chosen_engine} 识别失败：{exc}") from exc
+        raw_segs = res.get("segments") or []
+        segments = [normalize_segment(s) for s in raw_segs if str(s.get("text", "")).strip()]
+        if not segments:
+            raise AsrError("识别结果为空文本")
+        profile = AsrProfile(model=chosen_engine, device="auto", compute_type="default")
+        language = str(res.get("language") or ("zh" if contains_cjk(title) else ""))
+        return "\n".join(item["text"] for item in segments), segments, profile, language
 
     cuda = detect_cuda()
     vram_gb = gpu_vram_gb() if cuda else None

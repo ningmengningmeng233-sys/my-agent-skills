@@ -8,9 +8,15 @@ from __future__ import annotations
 
 import difflib
 from dataclasses import dataclass, field, replace
+from pathlib import Path
 from typing import Sequence
 
-from scripts.asr import AsrAttemptResult, AsrStrategy
+import sys
+try:
+    from scripts.asr import AsrAttemptResult, AsrStrategy  # 抖音侧
+except ImportError:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from asr_types import AsrAttemptResult, AsrStrategy  # noqa: E402  # B站侧
 
 PASS_STATUS = "passed"
 REVIEW_STATUS = "needs_review"
@@ -214,6 +220,9 @@ class AsrAssets:
     variants: dict = field(default_factory=dict)
     available_models: tuple = ("base", "small", "medium", "large-v3")
 
+    def path_for(self, variant: str):
+        return self.variants.get(variant)
+
     def has(self, variant: str) -> bool:
         return variant in self.variants and bool(self.variants[variant])
 
@@ -274,6 +283,7 @@ def next_strategy(history, assets: AsrAssets, hardware: HardwareBudget, *,
                   thresholds: QualityThresholds | None = None
                   ) -> AsrStrategy | None:
     """决定下一轮策略；返回 None 表示停止（已达标或已用满三轮）。"""
+    limits = thresholds or DEFAULT_THRESHOLDS
     if not history:
         return None
     last_attempt, last_report = history[-1]

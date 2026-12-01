@@ -245,14 +245,79 @@ INGEST_VERSION_ENV = "DOUYIN_INGEST_VERSION"
 CHANNEL_ENV = "DOUYIN_INGEST_CHANNEL"
 UPSTREAM_NAME = "douyin-ingest"
 UPSTREAM_REPO_HINT = "检查上游仓库 github.com/ltppp/douyin-ingest"
+F2_INSTALL_HINT = "python -m pip install f2（备用采集器：支持 --channel f2 或 DOUYIN_INGEST_CHANNEL=f2）"
 YTDLP_INSTALL_HINT = 'python -m pip install "yt-dlp[default]"（或 winget install yt-dlp）'
 YTDLP_TIMEOUT = 180
+F2_TIMEOUT = 180
 
-_VALID_CHANNELS = ("auto", "ingest", "yt-dlp")
+_VALID_CHANNELS = ("auto", "ingest", "f2", "yt-dlp")
 # 认证失效不是上游死亡（另有扫码流程），不进降级
 _OK_OR_AUTH_KINDS = ("ok", "login_required")
 _UPSTREAM_FAILURE_KINDS = ("platform_failed", "ingest_contract_changed",
                            "ingest_timeout", "platform_rate_limited")
+
+
+def f2_path() -> str | None:
+    """只探测、绝不自动安装：判断备用采集器 f2 CLI 是否就绪。"""
+    return shutil.which("f2")
+
+
+def signature_fallback_hint(base_message: str) -> str:
+    """当 douyin-ingest 遭遇签名失效/契约变化时，给出明确切到备用 f2 的可操作提示。"""
+    hint = "（如遇抖音签名失效，可切换备用采集器：加 `--channel f2` 或设置 `DOUYIN_INGEST_CHANNEL=f2`；安装命令：`pip install f2`）"
+    if "f2" in (base_message or ""):
+        return base_message
+    return f"{base_message}{hint}" if base_message else hint
+
+
+def run_f2(user_input: str, job_dir: Path, *, executable: str,
+           timeout: int = F2_TIMEOUT) -> IngestRunResult:
+    """备用采集通道：通过子进程调用 f2 CLI 下载视频/音频并归一化为统一 payload 契约。"""
+    media_dir = Path(job_dir) / "media_f2"
+    media_dir.mkdir(parents=True, exist_ok=True)
+    argv = [str(executable), "dy", "-M", "one", "-u", user_input, "-p", str(media_dir)]
+    try:
+        completed = subprocess.run(  # noqa: S603 — 固定参数列表，不使用 shell
+            argv, capture_output=True, text=True, encoding="utf-8",
+            errors="replace", timeout=timeout)
+    except (subprocess.TimeoutExpired, OSError) as exc:
+        logger.warning("备用通道 f2 执行失败：%s", type(exc).__name__)
+        return IngestRunResult(
+            "platform_failed", None,
+            f"备用通道 f2 执行失败（{type(exc).__name__}），请稍后重试或检查 f2 Cookie 配置",
+        )
+    media_files = sorted(
+        p for p in media_dir.rglob("*")
+        if p.is_file() and p.suffix.lower() in {".mp4", ".m4a", ".mp3", ".wav", ".flv", ".webm"}
+    )
+    if completed.returncode != 0 or not media_files:
+        return IngestRunResult(
+            "platform_failed", None,
+            "备用通道 f2 未能取得可转写媒体文件，请核对链接或更新 f2 登录态",
+        )
+    aweme_match = re.search(r"\b(\d{15,22})\b", f"{user_input} {media_files[0].name} {completed.stdout or ''}")
+    vid = aweme_match.group(1) if aweme_match else media_files[0].stem
+    payload = {
+        "ok": True,
+        "channel": "f2",
+        "videos": [{
+            "aweme_id": vid,
+            "name": media_files[0].stem,
+            "page_url": user_input,
+            "speech_audio_file": str(media_files[0]),
+            "duration_seconds": 0,
+            "downloaded_via": "f2",
+        }],
+    }
+    return IngestRunResult("ok", payload, "已自动切换至备用采集器 f2 完成采集")
+
+
+def _degrade_to_f2(user_input: str, job_dir: Path) -> IngestRunResult | None:
+    """仅当本机已安装 f2 时尝试切换；未安装返回 None 由上层继续回退或提示。"""
+    exe = f2_path()
+    if not exe:
+        return None
+    return run_f2(user_input, job_dir, executable=exe)
 
 
 def pinned_version() -> str:
@@ -379,6 +444,15 @@ def ingest_with_fallback(user_input: str, job_dir: Path, *, headless: bool,
     pin = pinned_version()
     installed = installed_ingest_version()
 
+    if ch == "f2":
+        exe = f2_path()
+        if not exe:
+            return IngestRunResult(
+                "platform_failed", None,
+                f"备用采集器 f2 未安装：{F2_INSTALL_HINT}",
+            )
+        return run_f2(user_input, job_dir, executable=exe)
+
     if ch == "yt-dlp":
         return _degrade_to_yt_dlp(user_input, job_dir, pin=pin, installed=installed)
 
@@ -388,12 +462,28 @@ def ingest_with_fallback(user_input: str, job_dir: Path, *, headless: bool,
             return IngestRunResult("platform_failed", None,
                                    upstream_dead_message(pin, installed,
                                                           bool(yt_dlp_path())))
+        f2_fb = _degrade_to_f2(user_input, job_dir)
+        if f2_fb is not None and f2_fb.kind == "ok":
+            return f2_fb
         return _degrade_to_yt_dlp(user_input, job_dir, pin=pin, installed=installed)
 
     run = run_ingest(user_input, job_dir, headless=headless,
                      retry_policy=retry_policy)
+    if run.kind == "ingest_contract_changed":
+        run = IngestRunResult(run.kind, run.payload, signature_fallback_hint(run.message),
+                              attempts=run.attempts)
     if ch == "ingest" or run.kind in _OK_OR_AUTH_KINDS:
         return run
     if run.kind in _UPSTREAM_FAILURE_KINDS:
-        return _degrade_to_yt_dlp(user_input, job_dir, pin=pin, installed=installed)
+        f2_fb = _degrade_to_f2(user_input, job_dir)
+        if f2_fb is not None and f2_fb.kind == "ok":
+            return f2_fb
+        fallback = _degrade_to_yt_dlp(user_input, job_dir, pin=pin, installed=installed)
+        if fallback.kind != "ok" and run.kind == "ingest_contract_changed":
+            return IngestRunResult(
+                fallback.kind, fallback.payload,
+                signature_fallback_hint(fallback.message),
+                attempts=run.attempts,
+            )
+        return fallback
     return run

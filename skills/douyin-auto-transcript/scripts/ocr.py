@@ -10,13 +10,14 @@ from __future__ import annotations
 import difflib
 import hashlib
 import logging
+import shutil
 import re
 import subprocess
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable, Iterable, Sequence
 
-logger = logging.getLogger("douyin_transcript.ocr")
+logger = logging.getLogger("transcore.ocr")
 
 MERGE_SIMILARITY = 0.85
 SUBTITLE_ACTIVATION_SIMILARITY = 0.5
@@ -71,8 +72,7 @@ class OcrObservation:
 
         `frame_count` 与 `frame_size` 必须一并带上：证据融合用 `frame_count` 判定
         「该字幕是否在多帧稳定出现」（`MIN_FRAMES`）；丢失它会让所有字幕证据被
-        静默判为不稳定而丢弃，校正因此拿不到任何硬字幕证据（B站侧移植时实测到该缺陷，
-        修复后强证据由 0 变 1）。
+        静默判为不稳定而丢弃，校正因此拿不到任何硬字幕证据。
         """
         return {"start": float(self.start), "end": float(self.end),
                 "text": self.text,
@@ -135,7 +135,7 @@ def classify_text(text: str, bbox, frame_size: tuple[int, int], *,
                           or _DATE_LIKE.search(text or "")
                           or (lines >= 2 and _PARAMETER_HINT.search(content)))
 
-    # 底部稳定文字：抖音硬字幕的典型位置；参数类文字只有与 ASR 对上才算字幕
+    # 底部稳定文字：B站视频硬字幕的典型位置；参数类文字只有与语音对上才算字幕
     if (stable_frames >= 2 and rel_top >= SUBTITLE_BAND_TOP
             and rel_width >= SUBTITLE_MIN_WIDTH and content
             and (not parameter_like
@@ -222,9 +222,23 @@ def merge_observations(observations: Iterable[OcrObservation], *,
 # ----------------------------------------------------------------------
 
 def _probe_duration(video: Path) -> float:
-    from scripts.video_media import probe_duration
-
-    return probe_duration(video)
+    """优先复用抖音侧 video_media.probe_duration，否则回退 ffprobe 读取时长（秒）。"""
+    try:
+        from scripts.video_media import probe_duration
+        return float(probe_duration(video))
+    except ImportError:
+        pass
+    binary = shutil.which("ffprobe") or "ffprobe"
+    try:
+        result = subprocess.run(
+            [binary, "-v", "error", "-show_entries", "format=duration",
+             "-of", "default=noprint_wrappers=1:nokey=1", str(video)],
+            capture_output=True, text=True, encoding="utf-8", errors="replace",
+            timeout=120,
+        )
+        return float((result.stdout or "").strip())
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return 0.0
 
 
 def _default_runner(argv: list[str], **kwargs):

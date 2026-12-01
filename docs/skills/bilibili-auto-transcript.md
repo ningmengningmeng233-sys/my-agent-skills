@@ -52,6 +52,8 @@ bash scripts/bilibili_transcript.sh "https://www.bilibili.com/video/<BV号>/?p=3
 | BILI_ARCHIVE_DIR | 指向自己的资料目录，避免把真实转录留在代码仓库 |
 | FAV_MEDIA_ID | 只有处理收藏夹时才配置对应对象 |
 | EXPAND_PAGES | 默认不展开全部分 P；打开前检查任务量 |
+| ASR_ENGINE / --asr-engine | 默认 `faster-whisper`，可按单配置项切换 `sensevoice` 或 `qwen3-asr`（按需另装对应依赖；可用 `scripts/benchmark_asr.py` 对比 CER/RTF/显存） |
+| BILI_TIMESTAMP_LINKS / --timestamp-links | 设为 `1` 或传 `--timestamp-links` 时，在交付 TXT 的每个 `[MM:SS]` 后附带可点击 B 站原片跳转链接 `?t=Ns` |
 | 摘要接口与识别模型 | 按 .env.example 配置，分别验证，不混为转录成功 |
 
 在 Bash 终端运行 .sh 入口；上方创建虚拟环境与依赖安装示例在 Windows PowerShell 执行。不要在同一个未经确认的整段粘贴中自动完成下载与真实业务。

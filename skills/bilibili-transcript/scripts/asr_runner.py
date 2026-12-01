@@ -350,8 +350,39 @@ def main(argv=None) -> int:
     parser.add_argument("--vad-relaxed", action="store_true")
     parser.add_argument("--single-round", action="store_true",
                         help="只跑一轮（等同于接入前的行为）")
+    parser.add_argument("--asr-engine", default="",
+                        help="语音识别引擎（默认 faster-whisper；可选 sensevoice / qwen3-asr，亦可由 ASR_ENGINE 指定）")
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args(argv)
+
+    from asr_engines import AsrEngineDependencyError, get_asr_backend, normalize_engine_name
+    engine_name = normalize_engine_name(args.asr_engine or None)
+    if engine_name != "faster-whisper":
+        audio = Path(args.audio)
+        try:
+            backend = get_asr_backend(engine_name, device=args.device)
+            res = backend.transcribe(audio, language=args.language or "auto")
+        except AsrEngineDependencyError as exc:
+            sys.stderr.write(f"⛔ {exc}\n")
+            return RC_UNRUNNABLE
+        except Exception as exc:  # noqa: BLE001
+            sys.stderr.write(f"转写失败（{engine_name}）：{type(exc).__name__}: {exc}\n")
+            return RC_UNRUNNABLE
+        out_dir = Path(args.output_dir)
+        out_dir.mkdir(parents=True, exist_ok=True)
+        txt_path = out_dir / f"{audio.stem}.txt"
+        seg_path = out_dir / f"{audio.stem}.segments.json"
+        txt_path.write_text((res.get("text") or "").strip() + "\n", encoding="utf-8")
+        seg_path.write_text(json.dumps(res, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        if args.json:
+            print(json.dumps({
+                "status": "ok" if res.get("text") else "failed",
+                "engine": engine_name,
+                "rounds": 1,
+                "txt": str(txt_path),
+                "segments_file": str(seg_path),
+            }, ensure_ascii=False))
+        return RC_OK if res.get("text") else RC_NO_SPEECH
 
     from fw_whisper_main import cuda_available
 

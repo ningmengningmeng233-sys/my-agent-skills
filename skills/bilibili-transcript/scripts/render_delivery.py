@@ -178,7 +178,7 @@ def evidence_text(record: dict, versions: list[dict]) -> str:
 
 
 def render_one(db: TranscriptDB, bvid: str, page: int, output_dir: Path | None,
-               *, dry_run: bool) -> dict:
+               *, dry_run: bool, timestamp_links: bool | None = None) -> dict:
     record = db.get_by_bvid(bvid, page)
     if not record:
         return {"bvid": bvid, "page": page, "ok": False, "error": "库中无此记录"}
@@ -209,6 +209,7 @@ def render_one(db: TranscriptDB, bvid: str, page: int, output_dir: Path | None,
         output_dir=str(output_dir) if output_dir else None,
         text_override=best["text"] if best else None,
         note=note,
+        timestamp_links=timestamp_links,
     )
     if not main_path:
         return {"bvid": bvid, "page": page, "ok": False, "error": "主文件渲染失败"}
@@ -234,6 +235,7 @@ def main(argv=None) -> int:
     parser.add_argument("--json", action="store_true", help="输出一行 JSON")
     parser.add_argument("--db", help="数据库路径（默认技能库）")
     parser.add_argument("--manifest", nargs="?", const="", help="同时输出 source-manifest.json 契约文件（可选指定路径，默认在输出目录下）")
+    parser.add_argument("--timestamp-links", action="store_true", help="将正文 [MM:SS] 转为可点击 B 站 ?t=Ns 跳转链接")
     args = parser.parse_args(argv)
 
     if not args.bvid and not args.all:
@@ -254,8 +256,11 @@ def main(argv=None) -> int:
             keys = [(args.bvid, int(args.page or 1))]
         results = []
         for bvid, page in keys:
-            results.append(render_one(db, bvid, page, output_dir,
-                                      dry_run=args.dry_run))
+            results.append(render_one(
+                db, bvid, page, output_dir,
+                dry_run=args.dry_run,
+                timestamp_links=True if args.timestamp_links else None,
+            ))
 
     report = {
         "dry_run": args.dry_run,

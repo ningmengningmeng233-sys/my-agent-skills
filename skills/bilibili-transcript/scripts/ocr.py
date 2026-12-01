@@ -17,7 +17,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable, Iterable, Sequence
 
-logger = logging.getLogger("bilibili_transcript.ocr")
+logger = logging.getLogger("transcore.ocr")
 
 MERGE_SIMILARITY = 0.85
 SUBTITLE_ACTIVATION_SIMILARITY = 0.5
@@ -222,7 +222,12 @@ def merge_observations(observations: Iterable[OcrObservation], *,
 # ----------------------------------------------------------------------
 
 def _probe_duration(video: Path) -> float:
-    """用 ffprobe 读取媒体时长（秒）；失败返回 0.0。"""
+    """优先复用抖音侧 video_media.probe_duration，否则回退 ffprobe 读取时长（秒）。"""
+    try:
+        from scripts.video_media import probe_duration
+        return float(probe_duration(video))
+    except ImportError:
+        pass
     binary = shutil.which("ffprobe") or "ffprobe"
     try:
         result = subprocess.run(

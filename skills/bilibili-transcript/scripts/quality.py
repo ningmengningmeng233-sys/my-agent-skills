@@ -12,8 +12,11 @@ from pathlib import Path
 from typing import Sequence
 
 import sys
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from asr_types import AsrAttemptResult, AsrStrategy  # noqa: E402
+try:
+    from scripts.asr import AsrAttemptResult, AsrStrategy  # 抖音侧
+except ImportError:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from asr_types import AsrAttemptResult, AsrStrategy  # noqa: E402  # B站侧
 
 PASS_STATUS = "passed"
 REVIEW_STATUS = "needs_review"

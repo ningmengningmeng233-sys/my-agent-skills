@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """DB 层唯一需要解释的设计：旧库自动迁移。其余行为由方法签名说明。"""
 
+import os
 import re
 import sqlite3
 import sys
@@ -53,6 +54,33 @@ def _ensure_versioned_schema(conn) -> None:
         sys.path.insert(0, str(Path(__file__).resolve().parent))
         from migrations import ensure_schema
     ensure_schema(conn)
+
+
+_TIMESTAMP_LINE_RE = re.compile(
+    r"(?<!\[)\[(\d{1,2}:\d{2}(?::\d{2})?)\](?!\()"
+)
+
+
+def _timestamp_to_seconds(label: str) -> int:
+    parts = [int(p) for p in label.split(":")]
+    if len(parts) == 3:
+        return parts[0] * 3600 + parts[1] * 60 + parts[2]
+    return parts[0] * 60 + parts[1]
+
+
+def add_timestamp_links(text: str, bvid: str, page: int = 1) -> str:
+    """将正文中的 `[MM:SS]` / `[HH:MM:SS]` 转为可点击 B 站秒级跳转链接（已有链接不重复包裹）。"""
+    if not text or not bvid:
+        return text
+    page_num = int(page or 1)
+
+    def _repl(match: re.Match) -> str:
+        label = match.group(1)
+        secs = _timestamp_to_seconds(label)
+        query = f"p={page_num}&t={secs}" if page_num > 1 else f"t={secs}"
+        return f"[{label}](https://www.bilibili.com/video/{bvid}?{query})"
+
+    return _TIMESTAMP_LINE_RE.sub(_repl, text)
 
 
 class TranscriptDB:
@@ -256,6 +284,7 @@ class TranscriptDB:
     def render_txt(
         self, bvid: str, page: int = 1, output_dir: str | Path | None = None,
         text_override: str | None = None, note: str = "",
+        timestamp_links: bool | None = None,
     ) -> str | None:
         """渲染主文件。
 
@@ -307,7 +336,13 @@ class TranscriptDB:
 
         sep = "=" * 80
         note_line = f"📌 交付说明：{note}" if note else ""
-        body_text = text_override if text_override is not None             else (record.get("transcript_text", "") or "")
+        body_text = text_override if text_override is not None else (record.get("transcript_text", "") or "")
+        use_links = (
+            os.environ.get("BILI_TIMESTAMP_LINKS", "").strip().lower() in {"1", "true", "yes"}
+            if timestamp_links is None else bool(timestamp_links)
+        )
+        if use_links:
+            body_text = add_timestamp_links(body_text, record.get("bvid", bvid), page=page)
         content = f"""{sep}
 B站视频转录文档
 {sep}
