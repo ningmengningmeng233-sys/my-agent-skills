@@ -1,0 +1,71 @@
+{
+  "schema": "skill-cabinet-verification-ledger-v1",
+  "updated_at": "2026-12-01",
+  "note": "严格区分『本地/CI 自动化回归』与『真实业务验收』；核心分支覆盖率只登记实测 pytest-cov --cov-branch 数据，未实测一律留空不虚报。",
+  "skills": {
+    "minimax-h3-craft": {
+      "core_branch_coverage": "离线规则套件覆盖（未单测分支率）",
+      "last_real_verification": "待实片验收（离线 614 项静态规则 2026-12-01 绿灯）"
+    },
+    "rtk-token-reducer": {
+      "core_branch_coverage": "离线单测覆盖（含 CVE 隔离守卫）",
+      "last_real_verification": "2026-12-01（本机 Hook 规则与安全绕过实测）"
+    },
+    "tg-transcript": {
+      "core_branch_coverage": "待补测合入后更新",
+      "last_real_verification": "离线回归通过（真实账号导出需本机核验）"
+    },
+    "universal-memory-hub": {
+      "core_branch_coverage": "crypto 95% / fsutil 69% / coldverify 54%（补测中）",
+      "last_real_verification": "2026-12-01（本机 init→start→status→stop 冒烟通过；Claude 原生 UNVERIFIED）"
+    },
+    "lieflat-less-ai-tone": {
+      "core_branch_coverage": "file_commit 56%（补测中）",
+      "last_real_verification": "离线提交门通过（真实长稿需小样本核验）"
+    },
+    "dramacraft": {
+      "core_branch_coverage": "剧本质量门与流水线离线套件通过",
+      "last_real_verification": "离线门禁 2026-12-01 绿灯（长篇产线按需小样本跑通）"
+    },
+    "media-assembly": {
+      "core_branch_coverage": "离线契约与编排套件通过（F 线真出片施工中）",
+      "last_real_verification": "待 F 线 3 镜头实片与人工播放验收"
+    },
+    "skill-optimization": {
+      "core_branch_coverage": "规则文档型技能（结构契约单测通过）",
+      "last_real_verification": "2026-12-01（结构契约与保护条款核验）"
+    },
+    "jp-novel-localization": {
+      "core_branch_coverage": "章节流水线与确定性质量门套件通过",
+      "last_real_verification": "离线质量门 2026-12-01 绿灯（长篇改写按单章核验）"
+    },
+    "lemon-thinking": {
+      "core_branch_coverage": "阶段判定协议与脚本单测通过",
+      "last_real_verification": "2026-12-01（仓库研发协议自检通过）"
+    },
+    "knowledge-index": {
+      "core_branch_coverage": "索引与行号追溯离线套件通过",
+      "last_real_verification": "2026-12-01（跨平台路径与共享核对账通过）"
+    },
+    "asset-extract": {
+      "core_branch_coverage": "离线文本核心 1,927 项通过（公开版不含私用参考图）",
+      "last_real_verification": "文本离线 2026-12-01 绿灯（公开档视觉生图不可用）"
+    },
+    "douyin-auto-transcript": {
+      "core_branch_coverage": "批次状态机与解析离线套件通过",
+      "last_real_verification": "离线回归通过（真实账号签名/风控按本机核验）"
+    },
+    "novel-index": {
+      "core_branch_coverage": "章节切分、追更与共享核对账通过",
+      "last_real_verification": "2026-12-01（离线与双胞胎契约门禁通过）"
+    },
+    "bilibili-auto-transcript": {
+      "core_branch_coverage": "字幕/Whisper 降级与 SQLite 套件通过",
+      "last_real_verification": "离线与 FFmpeg CI 2026-12-01 绿灯（真实账号风控按本机核验）"
+    },
+    "transcript-index": {
+      "core_branch_coverage": "common 53% / 切条目 33% / 行号检查 12%（补测中）",
+      "last_real_verification": "离线回归通过（真实 Obsidian 目录需 --dry-run 核验）"
+    }
+  }
+}
