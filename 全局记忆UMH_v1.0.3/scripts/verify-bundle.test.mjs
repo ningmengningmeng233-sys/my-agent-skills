@@ -17,7 +17,7 @@ function makeFixture(t, { extra = [], omitFromDisk = [], omitFromManifest = [], 
   const required = [
     'package/dist/apps/cli/main.js',
     'package/dist/apps/gateway/main.js',
-    'package/node_modules/@modelcontextprotocol/sdk/package.json',
+    'package/dist/apps/service/main.js',
     'SKILL.md',
     'scripts/umh.mjs',
   ];

@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 const REQUIRED_ENTRIES = [
   'package/dist/apps/cli/main.js',
   'package/dist/apps/gateway/main.js',
-  'package/node_modules/@modelcontextprotocol/sdk/package.json',
+  'package/dist/apps/service/main.js',
   'SKILL.md',
   'scripts/umh.mjs',
 ];

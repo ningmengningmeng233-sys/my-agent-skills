@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-01T11:34:25.349959+00:00",
-  "git_tracked_files": 6405,
-  "repo_bytes_tracked": 50010041,
+  "generated_at": "2026-12-01T11:45:40.528224+00:00",
+  "git_tracked_files": 2668,
+  "repo_bytes_tracked": 35578413,
   "totals": {
     "description_chars": 4784,
     "py_lines": 249837,
@@ -16,8 +16,8 @@
       "py_files": 91,
       "py_lines": 29069,
       "test_functions": 1827,
-      "package_bytes": 4544649,
-      "git_tracked_files": 784
+      "package_bytes": 4543463,
+      "git_tracked_files": 783
     },
     {
       "id": "bilibili-auto-transcript",
@@ -181,8 +181,8 @@
       "py_files": 175,
       "py_lines": 111328,
       "test_functions": 5,
-      "package_bytes": 33412705,
-      "git_tracked_files": 4350
+      "package_bytes": 18982120,
+      "git_tracked_files": 614
     }
   ]
 }
