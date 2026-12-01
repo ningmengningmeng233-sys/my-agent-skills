@@ -132,19 +132,34 @@ class Ledger:
 
 
 def load_events(path: str) -> List[Dict[str, Any]]:
-    """读全部事件；文件不存在返回空列表。坏行跳过并计数（永不炸掉报告端）。"""
+    """读全部事件；文件不存在返回空列表。坏行跳过并计数（永不炸掉报告端）。
+
+    Windows 上写端 `_LockedAppend` 使用强制字节锁（`msvcrt.locking` 锁第 0 字节），
+    并发读方恰好撞上该毫秒级临界区时会抛 `PermissionError: [Errno 13]`，故短退避重试。
+    """
     events: List[Dict[str, Any]] = []
     if not os.path.exists(path):
         return events
-    with open(path, "r", encoding="utf-8") as fp:
-        for line in fp:
-            line = line.strip()
-            if not line:
-                continue
-            try:
-                events.append(json.loads(line))
-            except json.JSONDecodeError:
-                continue
+    raw_lines: List[str] = []
+    delay = 0.005
+    for attempt in range(25):
+        try:
+            with open(path, "r", encoding="utf-8") as fp:
+                raw_lines = fp.readlines()
+            break
+        except PermissionError:
+            if attempt == 24:
+                raise
+            time.sleep(delay * random.uniform(0.6, 1.0))
+            delay = min(delay * 1.5, 0.05)
+    for line in raw_lines:
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            events.append(json.loads(line))
+        except json.JSONDecodeError:
+            continue
     return events
 
 
