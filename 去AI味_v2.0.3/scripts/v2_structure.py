@@ -197,7 +197,7 @@ def call_bridge(text: str, *, scene: str, bridge_dir=None) -> dict:
             f"{check['node'] or '缺失'}，缺依赖 {check['missing_modules'] or '（锁文件缺失）'}；"
             f"准备指令：{check['prepare_command']}")
     if shutil.which(NODE_EXE) is None and NODE_EXE == "node":
-        raise StructureError("未找到 Node 运行时（textlint 桥需要 Node>=20.18.0）："
+        raise StructureError("未找到 Node 运行时（textlint 桥需要 Node>=24）："
                              "结构扫描不能继续，也不得静默返回空结果")
     request = json.dumps({"text": text, "scene": scene},
                          ensure_ascii=False).encode("utf-8")

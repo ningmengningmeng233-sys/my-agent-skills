@@ -26,14 +26,14 @@
 ## 依赖
 
 - Node.js（子技能自检 `skills_runtime/<子技能>/scripts/selftest.mjs` 与质量门需要）。
-- Python ≥ 3.10（产线脚本与测试）。
+- Python ≥ 3.12（产线脚本与测试）。
 - 模型配置由接收者提供（产线按你的配置调用模型；缺配置时明确停下）。
 - 5 个子技能（novel-art/characters/outline/script/storyboard）可随包整体安装，也可按其各自 SKILL.md 单独安装；均零 npm 依赖。
 - 用户数据位置：任务工作目录（ledger/缓存/续跑状态）。
 
 ## 公开自验（随包可执行）
 
-解包根执行（Python 部分需 pytest，子技能部分需 Node ≥ 18 标准库）：
+解包根执行（Python 部分需 pytest，子技能部分需 Node ≥ 24 标准库）：
 
 `python -m pytest tests -q`（453 项）
 

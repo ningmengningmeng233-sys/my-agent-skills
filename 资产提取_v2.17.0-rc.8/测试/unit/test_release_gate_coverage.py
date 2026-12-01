@@ -102,7 +102,7 @@ def test_workflow_runs_the_same_entry_on_both_platforms():
         pytest.skip("发布包副本不含 CI 工作流（.github 不入包），跳过")
     text = WORKFLOW.read_text(encoding="utf-8")
     assert "windows-latest" in text and "ubuntu-latest" in text
-    for version in ("3.10", "3.11", "3.12"):
+    for version in ("3.12", "3.13"):
         assert version in text, f"工作流缺少 Python {version}"
     assert "run_all_checks.py" in text, "工作流必须跑同一个总门入口"
 

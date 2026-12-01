@@ -264,7 +264,7 @@ python scripts\migrate_asset_ledger.py shadow   --lib <资产库> --work <目录
 
 ## 跨宿主最小入口（无自动技能触发时照此执行）
 
-- **环境要求**：Python ≥ 3.10；依赖仅 `requests`、`python-dotenv`（开发/测试另装 `pytest`、`flake8`，或 `pip install -e .[dev]`）。
+- **环境要求**：Python ≥ 3.12；依赖仅 `requests`、`python-dotenv`（开发/测试另装 `pytest`、`flake8`，或 `pip install -e .[dev]`）。
 - **配置优先级**（与 `scripts/engine/common.py::load_env` 一致）：环境变量 `ASSET_ENV_PATH` 指向的文件 → 技能目录内 `.env` → 用户目录 `~/.asset-extract/.env`。密钥放技能包外优先。
 - **资产库放外面**：`--lib` 指向任意空目录（建议技能包外），技能目录保持只读。
 - **只读 vs 需要 API**：`split_segments`（拆段，纯本地切分）与 `init` / `status` / `verify`（含 `check_*`）/ `backup` / `restore` / `migrate` 均可离线运行；`scan_registry`（登记表）、`extract_segments`（段级提取）、`aggregate`（自动裁决含 LLM 分块）与 `generate_prompts`（描述/基础/衍生）需要 OpenAI 兼容 API。未配置 API 时 `status` 会显示 `NEEDS_CONFIG`，生成步骤无法执行——这不是故障。

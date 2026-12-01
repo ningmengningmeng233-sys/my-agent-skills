@@ -10,7 +10,7 @@
 2. 把本目录整体放入 Agent 宿主的技能目录，**目录名必须是 `lieflat-less-ai-tone`**
    （调用与闸门认机器 ID）。常见位置：`~/.agents/skills/`、`~/.claude/skills/`、
    `~/.codex/skills/`、`~/.qoder/skills/`。
-3. 运行依赖：Python ≥ 3.12（发布验证环境 3.12）与 Node ≥ 20.18.0（Markdown 结构
+3. 运行依赖：Python ≥ 3.12（发布验证环境 3.12）与 Node ≥ 24（Markdown 结构
    候选走 `runtime/textlint/` 桥）。v2 通路需要第三方库，分两把锁：默认只装轻量
    核心锁 `requirements-v2.lock`（状态机、任务、提交与 Jev 通路）；相似度/向量
    扩展按需把 `requirements-v2-similarity.lock` 叠装进同一目标目录（绝不单独
@@ -81,7 +81,7 @@ $env:CAND = $Cand
 $env:RUN = $Run
 ```
 
-### 1) 造运行副本并按 Node 锁准备（Node ≥ 20.18.0）
+### 1) 造运行副本并按 Node 锁准备（Node ≥ 24）
 
 ```sh
 CAND="$Cand" RUN="$Run" "$Py" -B -X utf8 -c "import os,sys,json;sys.path.insert(0,os.path.join(os.environ['CAND'],'scripts'));import v2_structure as s;print(json.dumps(s.prepare_runtime_copy(os.environ['CAND'],os.environ['RUN']),ensure_ascii=False,indent=2))"

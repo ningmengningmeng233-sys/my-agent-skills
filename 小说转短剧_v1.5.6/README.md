@@ -68,7 +68,7 @@
    - `~/.agents/skills/dramacraft/`（Codex / Copilot CLI / Gemini / ZCode）
    - `~/.claude/skills/dramacraft/`（Claude Code）
 2. 安装 Python 依赖：`pip install -r requirements.txt`
-3. 确保本机有 Node.js ≥ 18（质量门 validate.mjs 用）。
+3. 确保本机有 Node.js ≥ 24（质量门 validate.mjs 用）。
 4. 配置模型池：把 `llm_nodes.example.json` 复制为 `llm_nodes.json`，填入你自己的 API key。支持 OpenAI 兼容与 Anthropic 双协议、多节点自动故障切换。
 
 ## 使用

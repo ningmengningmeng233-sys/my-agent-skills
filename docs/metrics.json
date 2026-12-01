@@ -1,0 +1,188 @@
+{
+  "generated_at": "2026-12-01T11:34:25.349959+00:00",
+  "git_tracked_files": 6405,
+  "repo_bytes_tracked": 50010041,
+  "totals": {
+    "description_chars": 4784,
+    "py_lines": 249837,
+    "test_functions": 4429
+  },
+  "products": [
+    {
+      "id": "asset-extract",
+      "folder": "资产提取_v2.17.0-rc.8",
+      "skill_md_lines": 203,
+      "description_chars": 494,
+      "py_files": 91,
+      "py_lines": 29069,
+      "test_functions": 1827,
+      "package_bytes": 4544649,
+      "git_tracked_files": 784
+    },
+    {
+      "id": "bilibili-auto-transcript",
+      "folder": "B站转录_v5.5.6",
+      "skill_md_lines": 163,
+      "description_chars": 303,
+      "py_files": 28,
+      "py_lines": 8238,
+      "test_functions": 450,
+      "package_bytes": 663503,
+      "git_tracked_files": 81
+    },
+    {
+      "id": "douyin-auto-transcript",
+      "folder": "抖音转录_v2.0.7",
+      "skill_md_lines": 160,
+      "description_chars": 311,
+      "py_files": 50,
+      "py_lines": 12505,
+      "test_functions": 741,
+      "package_bytes": 1052786,
+      "git_tracked_files": 123
+    },
+    {
+      "id": "dramacraft",
+      "folder": "小说转短剧_v1.5.6",
+      "skill_md_lines": 177,
+      "description_chars": 316,
+      "py_files": 20,
+      "py_lines": 6545,
+      "test_functions": 445,
+      "package_bytes": 2750259,
+      "git_tracked_files": 170
+    },
+    {
+      "id": "jp-novel-localization",
+      "folder": "日系小说本地化_v4.5.7",
+      "skill_md_lines": 193,
+      "description_chars": 306,
+      "py_files": 79,
+      "py_lines": 22874,
+      "test_functions": 85,
+      "package_bytes": 1768355,
+      "git_tracked_files": 209
+    },
+    {
+      "id": "knowledge-index",
+      "folder": "知识库转录_v5.4.9",
+      "skill_md_lines": 152,
+      "description_chars": 320,
+      "py_files": 29,
+      "py_lines": 9809,
+      "test_functions": 36,
+      "package_bytes": 590064,
+      "git_tracked_files": 71
+    },
+    {
+      "id": "lemon-thinking",
+      "folder": "柠檬思考_v1.2.0",
+      "skill_md_lines": 111,
+      "description_chars": 384,
+      "py_files": 0,
+      "py_lines": 0,
+      "test_functions": 7,
+      "package_bytes": 463961,
+      "git_tracked_files": 86
+    },
+    {
+      "id": "lieflat-less-ai-tone",
+      "folder": "去AI味_v2.0.3",
+      "skill_md_lines": 93,
+      "description_chars": 316,
+      "py_files": 27,
+      "py_lines": 17189,
+      "test_functions": 15,
+      "package_bytes": 1224057,
+      "git_tracked_files": 55
+    },
+    {
+      "id": "media-assembly",
+      "folder": "成片合成_v0.1.5",
+      "skill_md_lines": 119,
+      "description_chars": 432,
+      "py_files": 9,
+      "py_lines": 1591,
+      "test_functions": 86,
+      "package_bytes": 183586,
+      "git_tracked_files": 43
+    },
+    {
+      "id": "minimax-h3-craft",
+      "folder": "MiniMaxH3提示词_v7.4.6",
+      "skill_md_lines": 117,
+      "description_chars": 442,
+      "py_files": 32,
+      "py_lines": 9650,
+      "test_functions": 614,
+      "package_bytes": 1408641,
+      "git_tracked_files": 218
+    },
+    {
+      "id": "novel-index",
+      "folder": "小说索引_v4.6.3",
+      "skill_md_lines": 75,
+      "description_chars": 115,
+      "py_files": 19,
+      "py_lines": 5513,
+      "test_functions": 77,
+      "package_bytes": 467919,
+      "git_tracked_files": 70
+    },
+    {
+      "id": "rtk-token-reducer",
+      "folder": "rtk-token-reducer_v92cc75f-r3",
+      "skill_md_lines": 51,
+      "description_chars": 142,
+      "py_files": 5,
+      "py_lines": 691,
+      "test_functions": 17,
+      "package_bytes": 64292,
+      "git_tracked_files": 15
+    },
+    {
+      "id": "skill-optimization",
+      "folder": "技能优化_v1.1.0",
+      "skill_md_lines": 104,
+      "description_chars": 195,
+      "py_files": 0,
+      "py_lines": 0,
+      "test_functions": 3,
+      "package_bytes": 34381,
+      "git_tracked_files": 8
+    },
+    {
+      "id": "tg-transcript",
+      "folder": "tg转录_v1.0.3",
+      "skill_md_lines": 60,
+      "description_chars": 206,
+      "py_files": 11,
+      "py_lines": 12701,
+      "test_functions": 12,
+      "package_bytes": 838682,
+      "git_tracked_files": 23
+    },
+    {
+      "id": "transcript-index",
+      "folder": "知识转录索引_v1.5.1",
+      "skill_md_lines": 72,
+      "description_chars": 378,
+      "py_files": 10,
+      "py_lines": 2134,
+      "test_functions": 9,
+      "package_bytes": 143872,
+      "git_tracked_files": 36
+    },
+    {
+      "id": "universal-memory-hub",
+      "folder": "全局记忆UMH_v1.0.3",
+      "skill_md_lines": 58,
+      "description_chars": 124,
+      "py_files": 175,
+      "py_lines": 111328,
+      "test_functions": 5,
+      "package_bytes": 33412705,
+      "git_tracked_files": 4350
+    }
+  ]
+}

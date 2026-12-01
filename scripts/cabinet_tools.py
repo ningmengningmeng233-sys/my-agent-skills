@@ -29,6 +29,15 @@ except ImportError:
 ROOT = Path(__file__).resolve().parent.parent
 KEBAB_RE = re.compile(r"^[a-z0-9][a-z0-9-]*$")
 
+# ---- 版本下限一致性门禁（防止文档再次写下 CI 未实测的旧下限）----
+PY_DECL_RE = re.compile(r"Python\s*(≥|>=)\s*3\.(\d+)")
+REQUIRES_PY_RE = re.compile(r'requires-python\s*=\s*">=3\.(\d+)"')
+NODE_DECL_RE = re.compile(r"Node(\.js)?\s*(≥|>=)\s*(\d+)")
+ENTRY_DOC_NAMES = ("SKILL.md", "INSTALL.md", "README.md", "QUICKSTART.md", "USAGE.md",
+                   "pyproject.toml")
+VERSION_FLOOR_SKIP = ("node_modules", "vendor", "package/", "third-party", "third_party",
+                      "docs/验收", "changelog", "third_party_notices")
+
 EXCLUDE_DIRS = {
     ".git",
     ".github",
@@ -71,6 +80,96 @@ def extract_version(fm: dict) -> str | None:
     meta = fm.get("metadata") if isinstance(fm.get("metadata"), dict) else {}
     v = meta.get("version") or fm.get("version")
     return str(v).strip() if v is not None else None
+
+
+def _ci_python_floor(ci_text: str) -> int | None:
+    """从 ci.yml 取 CI 实测的最低 Python 次版本号（matrix 列表 + python-version 字面量）。"""
+    minors: list[int] = []
+    for m in re.finditer(r"python:\s*\[([^\]]*)\]", ci_text):
+        minors += [int(x) for x in re.findall(r"[\"']?3\.(\d+)[\"']?", m.group(1))]
+    for m in re.finditer(r"python-version:\s*[\"']?(\d+)\.(\d+)", ci_text):
+        if m.group(1) == "3":
+            minors.append(int(m.group(2)))
+    return min(minors) if minors else None
+
+
+def _ci_node_floor(ci_text: str) -> int | None:
+    """从 ci.yml 取 CI 实测的最低 Node 主版本号。"""
+    majors = [int(m.group(1)) for m in
+              re.finditer(r"node-version:\s*[\"']?(\d+)", ci_text)]
+    return min(majors) if majors else None
+
+
+def _entry_doc_paths(root: Path) -> list[Path]:
+    """入口文档集合：各技能目录六个入口文件 + 根 README + docs 起步/技能指南。"""
+    paths: list[Path] = []
+    try:
+        names = sorted(os.listdir(root))
+    except OSError:
+        names = []
+    for name in names:
+        if name.startswith(".") or name in EXCLUDE_DIRS:
+            continue
+        folder = root / name
+        if not folder.is_dir():
+            continue
+        for file_name in ENTRY_DOC_NAMES:
+            candidate = folder / file_name
+            if candidate.is_file():
+                paths.append(candidate)
+    for rel in ("README.md", "docs/getting-started.md"):
+        candidate = root / rel
+        if candidate.is_file():
+            paths.append(candidate)
+    skills_dir = root / "docs" / "skills"
+    if skills_dir.is_dir():
+        paths.extend(sorted(skills_dir.glob("*.md")))
+    return paths
+
+
+def find_version_floor_violations(root: Path, ci_text: str) -> list[str]:
+    """检查入口文档声明的 Python/Node 下限是否低于 CI 实际实测的下限。
+
+    返回中文错误列表；路径含 node_modules / vendor / 验收记录 / CHANGELOG 等一律跳过。
+    """
+    py_floor = _ci_python_floor(ci_text)
+    node_floor = _ci_node_floor(ci_text)
+    root = Path(root)
+    violations: list[str] = []
+    for path in _entry_doc_paths(root):
+        try:
+            rel = path.relative_to(root).as_posix()
+        except ValueError:
+            rel = path.as_posix()
+        low = rel.casefold()
+        if any(marker.casefold() in low for marker in VERSION_FLOOR_SKIP):
+            continue
+        try:
+            text = path.read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            continue
+        for lineno, line in enumerate(text.splitlines(), 1):
+            if py_floor is not None:
+                for m in PY_DECL_RE.finditer(line):
+                    minor = int(m.group(2))
+                    if minor < py_floor:
+                        violations.append(
+                            f"[{rel}:{lineno}] 声明 Python ≥ 3.{minor}，"
+                            f"但 CI 只实测 3.{py_floor} 起")
+                for m in REQUIRES_PY_RE.finditer(line):
+                    minor = int(m.group(1))
+                    if minor < py_floor:
+                        violations.append(
+                            f"[{rel}:{lineno}] 声明 Python ≥ 3.{minor}，"
+                            f"但 CI 只实测 3.{py_floor} 起")
+            if node_floor is not None:
+                for m in NODE_DECL_RE.finditer(line):
+                    major = int(m.group(3))
+                    if major < node_floor:
+                        violations.append(
+                            f"[{rel}:{lineno}] 声明 Node ≥ {major}，"
+                            f"但 CI 只实测 {node_floor} 起")
+    return violations
 
 
 def cmd_check(_args: argparse.Namespace) -> int:
@@ -145,6 +244,9 @@ def cmd_check(_args: argparse.Namespace) -> int:
         # Root CI coverage
         if f'"{folder_name}"' not in ci_text:
             errors.append(f"[{pid}] 根 CI (.github/workflows/ci.yml) 未收录 {folder_name}")
+
+    # 入口文档声明的 Python/Node 下限不得低于 CI 实际实测下限
+    errors.extend(find_version_floor_violations(ROOT, ci_text))
 
     # Run schemas/contract_check.py
     cc = subprocess.run(

@@ -1,7 +1,7 @@
 # 安装、运行、迁移
 
 1. 解压整个目录到稳定路径。`scripts/setup.mjs --check` 使用相邻 package 里的依赖，不会从原电脑取文件或联网下载。
-2. 已安装 Node >=24.2 和 Python >=3.10；Python 在 PATH 中，或为 setup 指定 `--python <可执行路径>`。自定义 Python 启动服务时也要传 `--python`。
+2. 已安装 Node >=24.2 和 Python >=3.12；Python 在 PATH 中，或为 setup 指定 `--python <可执行路径>`。自定义 Python 启动服务时也要传 `--python`。
 3. `setup.mjs --init --umh-home <绝对数据根>`。已有数据不清空；不要指向他人的备份、演练根或其他应用目录。
 4. `umh.mjs start --umh-home <相同根>`；另开终端执行 status。服务是前台进程，保持运行。停止使用 `umh.mjs stop`，不要按 node/python 名称批量杀进程。
 5. 先做真实客户端接入与测试。此分享包没有已配置的 MCP、模型或身份凭据。

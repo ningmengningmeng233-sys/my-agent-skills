@@ -16,7 +16,7 @@
 
 ## 开始之前
 
-Python ≥ 3.10、FFmpeg/FFprobe，以及包内要求的下载/识别依赖。Windows 的 .sh 入口需要 Git Bash 等 Bash 环境。识别模型首次下载可能占用数百 MB 至数 GB，按用途准备账号会话。
+Python ≥ 3.12、FFmpeg/FFprobe，以及包内要求的下载/识别依赖。Windows 的 .sh 入口需要 Git Bash 等 Bash 环境。识别模型首次下载可能占用数百 MB 至数 GB，按用途准备账号会话。
 
 安装时完整复制 `B站转录_v5.5.6/`，由宿主按入口的 `name` 识别。宿主加载与脚本依赖是两件事；先看[通用安装说明](../getting-started.md)，再按下方原始文档准备。
 

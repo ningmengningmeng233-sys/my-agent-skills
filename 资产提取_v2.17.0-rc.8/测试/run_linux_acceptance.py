@@ -25,7 +25,7 @@ str 路径交给子进程则无损；同时 stdlib 即可完成 sha256 与解压
     python 测试/run_linux_acceptance.py --zip <候选包 zip> --expected-sha256 <hash> --out <目录>
   覆盖多解释器（Ubuntu 验收要求三版本全绿）：
     python3 测试/run_linux_acceptance.py --zip <zip> --expected-sha256 <hash> \
-        --out "$HOME/asset_accept_linux" --python-list "python3.10 python3.11 python3.12"
+        --out "$HOME/asset_accept_linux" --python-list "python3.12 python3.13"
 
 退出码：0=全 PASS；1=存在 FAIL；3=无 FAIL 但存在 SKIP（没有证据，不算通过）；
        2=参数/完整性错误（含缺 `--expected-sha256`、哈希不匹配、证据目录冲突）。

@@ -16,7 +16,7 @@ sys.path.insert(0, str(REPO_ROOT / "测试"))
 
 import run_linux_acceptance as rla  # noqa: E402  （脚本在 测试/ 根，需先补 sys.path）
 
-MATRIX = "python3.10 python3.11 python3.12"
+MATRIX = "python3.12 python3.13"
 
 
 def _make_pkg_zip(root: Path, inner: str = "资产提取") -> Path:
@@ -118,13 +118,13 @@ class TestRunnerContract(unittest.TestCase):
         self.assertEqual(rc, 0)
         run_dir = [p for p in self.out.glob("run-*")][0]
         rows = self._rows(run_dir)
-        self.assertEqual(len(rows), 9, "3 解释器 × 3 步骤")
+        self.assertEqual(len(rows), len(MATRIX.split()) * 3, "解释器数 × 3 步骤")
         self.assertTrue(all(r[2] == "PASS" for r in rows), rows)
         self.assertTrue(all(r[3] == "0" for r in rows), rows)
 
     def test_matrix_one_pass_two_skips_is_nonzero(self):
-        # 只有 3.12 真跑了：整体绝不能算通过
-        with mock.patch.object(rla, "_interpreter_ok", _fake_interpreter_ok({"python3.12"})), \
+        # 只有 3.13 真跑了：整体绝不能算通过
+        with mock.patch.object(rla, "_interpreter_ok", _fake_interpreter_ok({"python3.13"})), \
              mock.patch.object(rla, "_run_step", _fake_run_step()):
             rc = self._run_main(**{"--python-list": MATRIX})
         self.assertNotEqual(rc, 0)
@@ -133,9 +133,8 @@ class TestRunnerContract(unittest.TestCase):
         statuses = {r[0]: set() for r in rows}
         for r in rows:
             statuses[r[0]].add(r[2])
-        self.assertEqual(statuses["python3.12"], {"PASS"})
-        self.assertEqual(statuses["python3.10"], {"SKIP"})
-        self.assertEqual(statuses["python3.11"], {"SKIP"})
+        self.assertEqual(statuses["python3.13"], {"PASS"})
+        self.assertEqual(statuses["python3.12"], {"SKIP"})
         self.assertNotIn("FAIL", {r[2] for r in rows})
 
     def test_matrix_failure_is_nonzero_and_marked_fail(self):
@@ -145,7 +144,7 @@ class TestRunnerContract(unittest.TestCase):
         self.assertEqual(rc, 1)
         rows = self._rows([p for p in self.out.glob("run-*")][0])
         fails = [r for r in rows if r[2] == "FAIL"]
-        self.assertEqual(len(fails), 3, "每个解释器的 gate 都应记 FAIL")
+        self.assertEqual(len(fails), len(MATRIX.split()), "每个解释器的 gate 都应记 FAIL")
         self.assertEqual({r[1] for r in fails}, {"gate"})
         self.assertEqual({r[3] for r in fails}, {"1"})
 

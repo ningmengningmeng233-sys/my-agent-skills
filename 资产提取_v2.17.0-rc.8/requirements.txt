@@ -2,11 +2,6 @@
 requests>=2.25
 python-dotenv>=0.19
 
-# TOML 读取：`tomllib` 是 Python 3.11 才进标准库，本仓 8 个模块写 `import tomli as tomllib` 回退，
-# 其中 5 处在模块顶层——漏这行时 3.10 上连 `maintenance.py status` 都起不来（缺陷 F33）。
-# 标记必须限定 <3.11：3.11+ 装了属多余依赖。由 测试/unit/test_py310_compat.py 钉死不得脱钩。
-tomli>=1.2,<3 ; python_version < "3.11"
-
 # 输入规范化（规格 4）：DOCX / EPUB 为正式输入格式
 python-docx>=1.1,<2
 EbookLib>=0.18,<1

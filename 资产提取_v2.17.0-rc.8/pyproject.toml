@@ -3,7 +3,7 @@ name = "asset-extract"
 version = "2.17.0rc8"
 description = "小说/剧本 → 国漫3D资产表 + 提示词 + 服饰设计"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.12"
 license = {text = "Proprietary"}
 authors = [
     {name = "柠檬才不萌", email = "ningmeng2233@qq.com"},
@@ -15,9 +15,6 @@ dependencies = [
     "python-docx>=1.1,<2",
     "EbookLib>=0.18,<1",
     "beautifulsoup4>=4.12,<5",
-    # tomllib 是 3.11 才进标准库；本仓 8 处模块写 `import tomli as tomllib` 回退，
-    # 其中 5 处在模块顶层。与 requirements.txt 同步声明，由 test_py310_compat 钉死不得脱钩。
-    "tomli>=1.2,<3; python_version < '3.11'",
 ]
 
 [project.optional-dependencies]

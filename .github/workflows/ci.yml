@@ -13,11 +13,11 @@ jobs:
     env:
       PYTHONIOENCODING: "utf-8"
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: "24"
       - name: 安装根契约校验依赖
@@ -38,6 +38,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [windows-latest, ubuntu-latest]
+        python: ["3.12", "3.13"]
         package:
           - "MiniMaxH3提示词_v7.4.6"
           - "rtk-token-reducer_v92cc75f-r3"
@@ -63,10 +64,10 @@ jobs:
         shell: bash
         working-directory: ${{ matrix.package }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
         with:
-          python-version: "3.12"
+          python-version: ${{ matrix.python }}
       - name: 系统依赖 ffmpeg（仅 B站转录）
         if: contains(matrix.package, 'B站转录')
         working-directory: .
