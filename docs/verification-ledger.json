@@ -24,8 +24,8 @@
       "last_real_verification": "2026-12-01（离线提交门 + 轻量档路由 + PyPI transitions==0.9.3 验通）"
     },
     "dramacraft": {
-      "core_branch_coverage": "剧本质量门与流水线离线套件通过",
-      "last_real_verification": "离线门禁 2026-12-01 绿灯（长篇产线按需小样本跑通）"
+      "core_branch_coverage": "剧本质量门与并发账本锁离线套件通过",
+      "last_real_verification": "离线门禁 2026-12-01 绿灯（已修 Windows 并发锁竞态）"
     },
     "media-assembly": {
       "core_branch_coverage": "125 项单测全绿（含 5 元预览门/海螺防重扣/FFmpeg 1080×1920+-14LUFS/ffprobe）",
@@ -44,7 +44,7 @@
       "last_real_verification": "2026-12-01（仓库研发协议自检通过）"
     },
     "knowledge-index": {
-      "core_branch_coverage": "索引与行号追溯离线套件通过",
+      "core_branch_coverage": "索引溯源 + indexcore 共享核 39 项行为快照通过",
       "last_real_verification": "2026-12-01（跨平台路径与共享核对账通过）"
     },
     "asset-extract": {
@@ -52,16 +52,16 @@
       "last_real_verification": "文本离线 2026-12-01 绿灯（公开版不含私有视觉参考图）"
     },
     "douyin-auto-transcript": {
-      "core_branch_coverage": "批次状态机与解析离线套件通过",
-      "last_real_verification": "离线回归通过（真实账号签名/风控按本机核验）"
+      "core_branch_coverage": "746 项通过（含 transcore 共享核 / v1 旧库迁移 / 可选 ASR / f2 备用通道）",
+      "last_real_verification": "2026-12-01（离线与签名失效自动切换回归全绿；真实账号风控按本机核验）"
     },
     "novel-index": {
-      "core_branch_coverage": "章节切分、追更与共享核对账通过",
+      "core_branch_coverage": "章节切分、追更 + indexcore 共享核行为快照与双胞胎契约通过",
       "last_real_verification": "2026-12-01（离线与双胞胎契约门禁通过）"
     },
     "bilibili-auto-transcript": {
-      "core_branch_coverage": "字幕/Whisper 降级与 SQLite 套件通过",
-      "last_real_verification": "离线与 FFmpeg CI 2026-12-01 绿灯（真实账号风控按本机核验）"
+      "core_branch_coverage": "455 项通过（含 transcore 共享核 / v1 旧库迁移 / 可选 ASR / ?t=Ns 跳转）",
+      "last_real_verification": "2026-12-01（离线与 FFmpeg CI 绿灯；10 视频 ASR 实测待本机跑 benchmark_asr.py）"
     },
     "transcript-index": {
       "core_branch_coverage": "common 87% / 切条目 88% / 行号检查 87%（2026-12-01 实测）",

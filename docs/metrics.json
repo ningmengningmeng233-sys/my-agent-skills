@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-01T13:54:53.842755+00:00",
-  "git_tracked_files": 2488,
-  "repo_bytes_tracked": 36137871,
+  "generated_at": "2026-12-01T14:26:43.738979+00:00",
+  "git_tracked_files": 2498,
+  "repo_bytes_tracked": 36238936,
   "totals": {
     "description_chars": 2578,
-    "py_lines": 251314,
-    "test_functions": 4708,
+    "py_lines": 252164,
+    "test_functions": 4724,
     "js_test_cases": 6
   },
   "products": [
@@ -34,14 +34,14 @@
       "folder": "skills/bilibili-transcript",
       "skill_md_lines": 164,
       "description_chars": 173,
-      "py_files": 28,
-      "py_lines": 8238,
-      "test_functions": 450,
+      "py_files": 30,
+      "py_lines": 8719,
+      "test_functions": 456,
       "js_test_cases": 0,
-      "package_bytes": 665889,
-      "git_tracked_files": 82,
-      "core_branch_coverage": "字幕/Whisper 降级与 SQLite 套件通过",
-      "last_real_verification": "离线与 FFmpeg CI 2026-12-01 绿灯（真实账号风控按本机核验）"
+      "package_bytes": 692991,
+      "git_tracked_files": 85,
+      "core_branch_coverage": "455 项通过（含 transcore 共享核 / v1 旧库迁移 / 可选 ASR / ?t=Ns 跳转）",
+      "last_real_verification": "2026-12-01（离线与 FFmpeg CI 绿灯；10 视频 ASR 实测待本机跑 benchmark_asr.py）"
     },
     {
       "id": "douyin-auto-transcript",
@@ -51,14 +51,14 @@
       "folder": "skills/douyin-auto-transcript",
       "skill_md_lines": 161,
       "description_chars": 158,
-      "py_files": 50,
-      "py_lines": 12505,
-      "test_functions": 741,
+      "py_files": 51,
+      "py_lines": 12859,
+      "test_functions": 745,
       "js_test_cases": 0,
-      "package_bytes": 1055171,
-      "git_tracked_files": 124,
-      "core_branch_coverage": "批次状态机与解析离线套件通过",
-      "last_real_verification": "离线回归通过（真实账号签名/风控按本机核验）"
+      "package_bytes": 1076649,
+      "git_tracked_files": 126,
+      "core_branch_coverage": "746 项通过（含 transcore 共享核 / v1 旧库迁移 / 可选 ASR / f2 备用通道）",
+      "last_real_verification": "2026-12-01（离线与签名失效自动切换回归全绿；真实账号风控按本机核验）"
     },
     {
       "id": "dramacraft",
@@ -69,13 +69,13 @@
       "skill_md_lines": 177,
       "description_chars": 155,
       "py_files": 20,
-      "py_lines": 6545,
+      "py_lines": 6560,
       "test_functions": 445,
       "js_test_cases": 0,
-      "package_bytes": 2752632,
+      "package_bytes": 2753171,
       "git_tracked_files": 171,
-      "core_branch_coverage": "剧本质量门与流水线离线套件通过",
-      "last_real_verification": "离线门禁 2026-12-01 绿灯（长篇产线按需小样本跑通）"
+      "core_branch_coverage": "剧本质量门与并发账本锁离线套件通过",
+      "last_real_verification": "离线门禁 2026-12-01 绿灯（已修 Windows 并发锁竞态）"
     },
     {
       "id": "jp-novel-localization",
@@ -104,11 +104,11 @@
       "description_chars": 174,
       "py_files": 29,
       "py_lines": 9809,
-      "test_functions": 36,
+      "test_functions": 39,
       "js_test_cases": 0,
-      "package_bytes": 592335,
-      "git_tracked_files": 72,
-      "core_branch_coverage": "索引与行号追溯离线套件通过",
+      "package_bytes": 594595,
+      "git_tracked_files": 73,
+      "core_branch_coverage": "索引溯源 + indexcore 共享核 39 项行为快照通过",
       "last_real_verification": "2026-12-01（跨平台路径与共享核对账通过）"
     },
     {
@@ -189,11 +189,11 @@
       "description_chars": 139,
       "py_files": 19,
       "py_lines": 5513,
-      "test_functions": 77,
+      "test_functions": 80,
       "js_test_cases": 0,
-      "package_bytes": 471007,
-      "git_tracked_files": 71,
-      "core_branch_coverage": "章节切分、追更与共享核对账通过",
+      "package_bytes": 473266,
+      "git_tracked_files": 72,
+      "core_branch_coverage": "章节切分、追更 + indexcore 共享核行为快照与双胞胎契约通过",
       "last_real_verification": "2026-12-01（离线与双胞胎契约门禁通过）"
     },
     {
