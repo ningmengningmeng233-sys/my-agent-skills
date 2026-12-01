@@ -99,17 +99,21 @@ CAND="$Cand" RUN="$Run" "$Py" -B -X utf8 -c "import os,sys,json;sys.path.insert(
 
 ### 2) Python 依赖装进这个副本自己的 `.deps`（默认核心锁，按需叠装相似度锁）
 
-默认装核心锁（v2 状态机、入口、提交门、偏好反馈、缓存与 Jev 通路，含 numpy）：
+默认装核心锁（v2 状态机、入口、提交门、偏好反馈、缓存与 Jev 通路，含 numpy）。严格档
+依赖优先用 `uv`（也兼容 `python -m pip`），`uv` 快且可断点重试：
 
 ```sh
-"$Py" -m pip install -r "$Run/requirements-v2.lock" --target "$Run/.deps"
+uv pip install -r "$Run/requirements-v2.lock" --target "$Run/.deps"
+# 没有 uv 时等价： "$Py" -m pip install -r "$Run/requirements-v2.lock" --target "$Run/.deps"
 ```
 
 ```powershell
-& $Py -m pip install -r "$Run/requirements-v2.lock" --target "$Run/.deps"
+uv pip install -r "$Run/requirements-v2.lock" --target "$Run/.deps"
+# 没有 uv 时等价： & $Py -m pip install -r "$Run/requirements-v2.lock" --target "$Run/.deps"
 ```
 
-锁钉 `transitions` @ git `bd42b38`（0.9.4）与 `six` 1.17.0。
+锁钉 `transitions==0.9.3`（PyPI 正式发行版，断连 GitHub 也可正常安装）与 `six` 1.17.0；
+两把锁都不含任何 `git+https://` 远程提交依赖。
 
 按需再叠装相似度锁（模板近重复、语义检索与真实向量模型）：叠进**同一** `.deps`
 （绝不单独安装——交集传递依赖只在 core 锁里，单装扩展锁起不来）：

@@ -54,20 +54,37 @@ def run_checks() -> tuple[list[str], list[str], list[str], int, int]:
             pack_id = str(card.get("pack", "") or "")
             if pack_id:
                 pdir = style_lib.STYLE_PACK_DIR / pack_id
-                if not pdir.is_dir():
-                    errors.append(f"{sid} {card['name']}: 风格包 {pack_id} 不存在（references/stylepacks/{pack_id}/）")
-                elif not (pdir / "说明.md").is_file():
-                    errors.append(f"{sid} {card['name']}: 风格包 {pack_id} 缺 说明.md")
+                compiled = style_lib._load_compiled_stylepacks().get(pack_id)
+                if pdir.is_dir():
+                    if not (pdir / "说明.md").is_file():
+                        errors.append(f"{sid} {card['name']}: 风格包 {pack_id} 缺 说明.md")
+                    else:
+                        n_views = len(list(pdir.glob("视图-*.md")))
+                        n_mats = len(list((pdir / "材质").glob("*.md"))) if (pdir / "材质").is_dir() else 0
+                        has_inv = (pdir / "不变量.md").is_file()
+                        has_neg = (pdir / "负面词.md").is_file()
+                        infos.append(f"{sid} 风格包 {pack_id}: 视图 {n_views} / 材质 {n_mats} / 不变量 {'有' if has_inv else '无'} / 负面词 {'有' if has_neg else '无'}")
+                        for p in list(pdir.glob("视图-*.md")) + list((pdir / "材质").glob("*.md")) + [p for p in (pdir / "不变量.md", pdir / "负面词.md") if p.is_file()]:
+                            body = re.sub(r"#[0-9A-Fa-f]{3,8}", "", p.read_text(encoding="utf-8"))
+                            if re.search(r"[A-Za-z]{3,}", body):
+                                errors.append(f"{sid} 风格包 {pack_id}: {p.name} 含英文（风格包必须纯中文落库，ADR-0076）")
+                elif isinstance(compiled, dict):
+                    if not str(compiled.get("readme") or "").strip():
+                        errors.append(f"{sid} {card['name']}: 风格包 {pack_id} 缺 说明.md（compiled_packs.json）")
+                    else:
+                        views = compiled.get("views") or {}
+                        mats = compiled.get("materials") or {}
+                        inv = str(compiled.get("invariants") or "").strip()
+                        neg = str(compiled.get("negative") or "").strip()
+                        infos.append(f"{sid} 风格包 {pack_id}(compiled): 视图 {len(views)} / 材质 {len(mats)} / 不变量 {'有' if inv else '无'} / 负面词 {'有' if neg else '无'}")
+                        for fname, raw_txt in (compiled.get("raw_files") or {}).items():
+                            if fname in ("说明.md", "卡片草稿.md"):
+                                continue
+                            body = re.sub(r"#[0-9A-Fa-f]{3,8}", "", str(raw_txt))
+                            if re.search(r"[A-Za-z]{3,}", body):
+                                errors.append(f"{sid} 风格包 {pack_id}: {fname} 含英文（风格包必须纯中文落库，ADR-0076）")
                 else:
-                    n_views = len(list(pdir.glob("视图-*.md")))
-                    n_mats = len(list((pdir / "材质").glob("*.md"))) if (pdir / "材质").is_dir() else 0
-                    has_inv = (pdir / "不变量.md").is_file()
-                    has_neg = (pdir / "负面词.md").is_file()
-                    infos.append(f"{sid} 风格包 {pack_id}: 视图 {n_views} / 材质 {n_mats} / 不变量 {'有' if has_inv else '无'} / 负面词 {'有' if has_neg else '无'}")
-                    for p in list(pdir.glob("视图-*.md")) + list((pdir / "材质").glob("*.md")) + [p for p in (pdir / "不变量.md", pdir / "负面词.md") if p.is_file()]:
-                        body = re.sub(r"#[0-9A-Fa-f]{3,8}", "", p.read_text(encoding="utf-8"))
-                        if re.search(r"[A-Za-z]{3,}", body):
-                            errors.append(f"{sid} 风格包 {pack_id}: {p.name} 含英文（风格包必须纯中文落库，ADR-0076）")
+                    errors.append(f"{sid} {card['name']}: 风格包 {pack_id} 不存在（references/stylepacks/{pack_id}/ 或 compiled_packs.json）")
             else:
                 infos.append(f"{sid} {card['name']}: 未挂风格包（可按 references/stylepacks/README.md 补建）")
         else:

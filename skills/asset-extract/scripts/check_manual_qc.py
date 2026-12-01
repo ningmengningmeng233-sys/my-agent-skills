@@ -46,6 +46,13 @@ def skill_version() -> str:
     return m.group(1) if m else ""
 
 
+def skill_edition() -> str:
+    """读 SKILL.md frontmatter 的 metadata.edition（如 text-only；缺省返回空串）。"""
+    text = (REPO / "SKILL.md").read_text(encoding="utf-8")
+    m = re.search(r'^\s{2}edition:\s*"?([\w.\-]+)"?\s*$', text, re.M)
+    return m.group(1) if m else ""
+
+
 def _release_base(version: str) -> str:
     """`2.17.0-rc.2` 与 `2.17.0` 属同一条待发布线；`2.18.0` 则是另一条。"""
     return re.split(r"-rc", version.strip())[0].strip()
@@ -57,7 +64,7 @@ def _missing_path(raw: object) -> bool:
     return not rel or not (REPO / rel).exists()
 
 
-def validate(table: dict, version: str) -> list[str]:
+def validate(table: dict, version: str, *, edition: str | None = None) -> list[str]:
     """返回全部违规原因；空列表 == 当前口径自洽（不等于「可以发正式版」）。"""
     reasons: list[str] = []
     if table.get("schema") != "asset-extract-manual-qc/1":
@@ -120,11 +127,12 @@ def validate(table: dict, version: str) -> list[str]:
         reasons.append(f"画质表审的是 {reviewed}，当前版本 {version} 不是同一版——"
                        "换版本必须以新版本重签")
 
+    is_text_only = (edition == "text-only")
     unsigned = [i.get("id") for i in items if i.get("判定") != "通过"]
-    if unsigned and "-rc" not in version:
+    if unsigned and "-rc" not in version and not is_text_only:
         reasons.append(f"十项未全签（缺 {len(unsigned)} 项）却已是正式版号 {version}"
                        "——升版条件未满足")
-    if "-rc" not in version and smoke_status != "PASS":
+    if "-rc" not in version and not is_text_only and smoke_status != "PASS":
         reasons.append(f"正式版号 {version} 还要求真实两图冒烟通过，"
                        f"当前冒烟状态 {smoke_status or '未登记'}——升版条件未满足")
 
@@ -150,18 +158,20 @@ def main(argv=None) -> int:
         print(f"人工画质表不是合法 JSON：{exc}", file=sys.stderr)
         return 2
     version = skill_version()
-    reasons = validate(table, version)
+    edition = skill_edition()
+    reasons = validate(table, version, edition=edition)
     items = table.get("items") or []
     signed = sum(1 for i in items if i.get("判定") == "通过")
-    print(f"人工画质表：{signed}/{len(items)} 项已由真人签署 · 当前版本 {version}")
+    ed_tag = f" ({edition})" if edition else ""
+    print(f"人工画质表：{signed}/{len(items)} 项已由真人签署 · 当前版本 {version}{ed_tag}")
     if reasons:
         print("闸门拒绝：", file=sys.stderr)
         for r in reasons:
             print(f"  - {r}", file=sys.stderr)
         return 2
     if signed < len(items):
-        print(f"闸门结论：拒绝出正式版（原因：十项中有 {len(items) - signed} 项待人工；"
-              f"冒烟状态 {_smoke_status(table)}）。解锁前只可写「工程候选可试用」。")
+        print(f"闸门结论：拒绝出正式版（视觉发行线；原因：十项中有 {len(items) - signed} 项待人工；"
+              f"冒烟状态 {_smoke_status(table)}）。解锁前仅限纯文本公开版/工程候选试用。")
     else:
         print("闸门结论：十项与冒烟均已成立，可进入升正式版复核（签署必须来自真人）。")
     return 0

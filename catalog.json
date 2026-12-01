@@ -110,12 +110,13 @@
     },
     {
       "id": "asset-extract",
-      "version": "2.17.0-rc.8",
+      "version": "2.17.0",
       "folder": "skills/asset-extract",
       "source_version": "2.17.0-rc.5",
       "state": "LOCAL_CANDIDATE",
       "profile": "shareable-text-and-offline",
-      "skill_name": "asset-extract"
+      "skill_name": "asset-extract",
+      "edition": "text-only"
     },
     {
       "id": "douyin-auto-transcript",

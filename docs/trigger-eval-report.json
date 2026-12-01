@@ -3,14 +3,14 @@
     "mode": "offline",
     "total_skills": 16,
     "total_desc_chars": 2578,
-    "total_cases": 256,
-    "tp": 122,
+    "total_cases": 260,
+    "tp": 126,
     "fn": 6,
     "fp": 9,
     "tn": 119,
-    "recall": 0.9531,
+    "recall": 0.9545,
     "false_trigger_rate": 0.0703,
-    "accuracy": 0.9414
+    "accuracy": 0.9423
   },
   "per_skill": [
     {
@@ -297,8 +297,8 @@
     {
       "skill": "lieflat-less-ai-tone",
       "desc_chars": 151,
-      "cases": 16,
-      "tp": 8,
+      "cases": 20,
+      "tp": 12,
       "fn": 0,
       "fp": 0,
       "tn": 8,

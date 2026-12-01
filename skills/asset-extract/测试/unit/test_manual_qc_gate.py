@@ -31,8 +31,9 @@ import check_manual_qc as gate  # noqa: E402
 
 TABLE_PATH = REPO_ROOT / "docs" / "验收" / "人工画质表.json"
 ALL_IDS = list(gate.EXPECTED_IDS)
-RC_VER = gate.skill_version()
-REL_VER = RC_VER.split("-rc.")[0] if "-rc." in RC_VER else "2.17.0"
+CURRENT_VER = gate.skill_version()
+REL_VER = CURRENT_VER.split("-rc.")[0] if "-rc." in CURRENT_VER else (CURRENT_VER or "2.17.0")
+RC_VER = CURRENT_VER if "-rc." in CURRENT_VER else f"{REL_VER}-rc.1"
 
 
 def real_table() -> dict:
@@ -70,7 +71,7 @@ def has(reasons: list, *keys: str) -> bool:
 # --- 仓内真实状态：口径自洽，但闸门必须明确拒绝出正式版 -------------------------------
 
 def test_real_table_is_clean_under_current_rc_version():
-    assert gate.validate(real_table(), gate.skill_version()) == []
+    assert gate.validate(real_table(), gate.skill_version(), edition=gate.skill_edition()) == []
 
 
 def test_real_table_rejects_release_version_number():
@@ -92,7 +93,7 @@ def test_real_table_still_marks_everything_pending():
     assert [i["判定"] for i in data["items"]] == ["待人工"] * 10
     assert not str(data.get("reviewer", "")).strip()
     assert data["smoke"]["真实API两图冒烟"]["status"] == "BLOCKED-CRED"
-    assert gate.skill_version() == RC_VER
+    assert gate.skill_version() == CURRENT_VER
 
 
 # --- 「通过」但没有真人证据 --------------------------------------------------------

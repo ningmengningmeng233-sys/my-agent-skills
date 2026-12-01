@@ -80,7 +80,7 @@ def test_lock_files_partition():
     assert len(core) + len(sim) == 105, "并集不再是基线的 105 行"
     import hashlib
     union = ("\n".join(sorted(core + sim)) + "\n").encode()
-    assert hashlib.sha256(union).hexdigest() == "01c7f420b76472ac91093b3e9a523bebbe472de563bd26103ae1b7d94b230526", "旧锁需求行或版本被改变"
+    assert hashlib.sha256(union).hexdigest() == "c908eb10e139593aec046485e4c727b542a43bf34b38b6242c2fbaa72a2efc55", "旧锁需求行或版本被改变"
     assert len(set(core)) == len(core), "core 锁内有重复行"
     assert len(set(sim)) == len(sim), "similarity 锁内有重复行"
     assert not (set(core) & set(sim)), "两锁相交：同一需求行出现在两边"
@@ -93,6 +93,14 @@ def test_lock_files_partition():
         assert dist in sim_dists, f"similarity 锁缺点名包：{dist}"
     for dist in ("torch", "scikit-learn", "transformers"):
         assert dist not in core_dists, f"重量包漏进 core 锁，默认安装不再轻量：{dist}"
+
+
+def test_locks_have_no_remote_git_dependencies():
+    """两把锁都不得含远程 Git 提交依赖：断连 GitHub 也必须能纯 PyPI 解析安装。"""
+    for name in (CORE_LOCK, SIM_LOCK):
+        for line in _lock_lines(name):
+            assert "git+https://" not in line and "git+http://" not in line, \
+                f"{name} 含远程 Git 提交依赖，离线/断网无法安装：{line!r}"
 
 
 def test_dependency_groups_registered():

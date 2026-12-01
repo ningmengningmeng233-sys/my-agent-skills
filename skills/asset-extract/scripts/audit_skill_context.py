@@ -409,6 +409,22 @@ def per_task_prompt_injection() -> dict:
             "md_files": len(md_files),
             "md_bytes_total": sum(p.stat().st_size for p in md_files),
         })
+    compiled_path = REPO_ROOT / STYLEPACK_DIR / "compiled_packs.json"
+    if compiled_path.is_file():
+        try:
+            cdata = json.loads(compiled_path.read_text(encoding="utf-8"))
+            seen = {b["stylepack"].rsplit("/", 1)[-1] for b in builtin}
+            for sid, entry in sorted((cdata.get("packs") or {}).items()):
+                if sid in seen or not isinstance(entry, dict):
+                    continue
+                raw_files = entry.get("raw_files") or {}
+                builtin.append({
+                    "stylepack": f"{STYLEPACK_DIR}/compiled_packs.json#{sid}",
+                    "md_files": len(raw_files),
+                    "md_bytes_total": sum(len(str(v).encode("utf-8")) for v in raw_files.values()),
+                })
+        except Exception:
+            pass
     resolved: list[dict] = []
     missing = 0
     for pack_root in _pack_roots():

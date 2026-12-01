@@ -34,6 +34,22 @@
       "should_trigger": true
     },
     {
+      "prompt": "帮我去AI味：这段三百字的朋友圈文案一股模型腔，直接改完发我就行，别弄文件",
+      "should_trigger": true
+    },
+    {
+      "prompt": "这段短回复太模板化了，帮我清理掉GPT腔，我直接粘贴用，不用保存文件",
+      "should_trigger": true
+    },
+    {
+      "prompt": "我有个Markdown文件里全是AI味，走File模式帮我去味并落盘，先备份原稿",
+      "should_trigger": true
+    },
+    {
+      "prompt": "整本十二万字的AI小说模板化严重，帮我逐章去AI味，别改剧情和人物设定",
+      "should_trigger": true
+    },
+    {
       "prompt": "帮我把这份日系轻小说机翻中文稿做中国化改写，去掉日式翻译腔并走审批合并",
       "should_trigger": false
     },

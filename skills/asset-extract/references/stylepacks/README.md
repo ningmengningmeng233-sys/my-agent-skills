@@ -35,3 +35,8 @@ stylepacks/<画风ID>/
 3. 按 卡片草稿.md 起草新卡，写入 `画风库.md`（H 系续号）并加一行 `- **风格包**: <新H编号>`；
 4. （可选）在 `题材-画风映射.md` 加行挂钩题材；
 5. 跑 `python scripts/check_style_lib.py`，0 错误即完成。
+
+## 内置风格包打包形式（v2.17.0）
+
+- 内置 H7–H18 风格包已无损打包进 `references/stylepacks/compiled_packs.json`，大幅减少技能包碎片文件数；`style.py` / `check_style_lib.py` 优先读取展开目录 `references/stylepacks/<ID>/`（方便自定义覆盖），未展开时自动读取 `compiled_packs.json`。
+- 空白模板目录 `_模板/` 已外移至仓库根 `docs/asset-extract/stylepack-template/`。

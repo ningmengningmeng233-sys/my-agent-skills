@@ -158,7 +158,7 @@ v2.0.0（alpha.1）起引入的外部运行依赖，alpha.2 的 P06/P07 扩了 d
 
 | 包（import 名） | 发行包 | 锁定版本 | 组 | 许可 | 来源与备注 |
 | --- | --- | --- | --- | --- | --- |
-| transitions | transitions | 0.9.4 | core | MIT | PyPI 无 0.9.4 发行件；锁与 pyproject 固定公开提交 `bd42b38f3627e6bca7274fb4d9af2e105f75da7c`（git+https://github.com/pytransitions/transitions.git），不静默换版，不依赖开发机本地路径。 |
+| transitions | transitions | 0.9.3 | core | MIT | PyPI 正式发行版 `transitions==0.9.3`（无 `git+https://` 远程提交依赖，断连 GitHub 也可安装），不静默换版，不依赖开发机本地路径。 |
 | keyring | keyring | 25.7.0 | core | MIT（pyproject 声明） | 初审备注：上游检出未发现独立 LICENSE 文件；发行 wheel 随包声明 MIT，后续升级前复核发行件许可文本。 |
 | typesafe_sdk | typesafe-sdk | 0.7.2 | core | MIT | 初审备注：上游 LICENSE 版权字段有占位；官方 Python SDK，提供 Jev 客户端、认证、RetryPolicy 与异常类型。 |
 | text_dedup | text-dedup | 0.4.1 | similarity | Apache-2.0 | 仅使用 fingerprint/cluster 产生候选；不调用 remove_duplicates/save_dataset 进入正文通路。 |

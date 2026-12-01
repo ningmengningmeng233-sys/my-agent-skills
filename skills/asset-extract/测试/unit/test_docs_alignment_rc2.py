@@ -158,7 +158,10 @@ def test_version_aligned_across_docs_and_pyproject():
 
     skill = (REPO_ROOT / "SKILL.md").read_text(encoding="utf-8")
     sv = skill_meta.skill_version(skill)
-    assert sv and "-rc." in sv, f"人工画质未签齐前 SKILL.md 必须保持 rc 预发布号：{sv}"
+    is_text_only = bool(re.search(r'^\s{2}edition:\s*"?text-only"?\s*$', skill, re.M))
+    assert sv and ("-rc." in sv or is_text_only), (
+        f"人工画质未签齐前，非 text-only 版的 SKILL.md 必须保持 rc 预发布号：{sv}"
+    )
     expected_pep440 = sv.replace("-rc.", "rc")
     version = toml_module().loads((REPO_ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]["version"]
     assert version == expected_pep440, f"pyproject.toml ({version}) 与 SKILL.md ({sv}) 不一致"

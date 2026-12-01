@@ -118,6 +118,9 @@ REQUIRED_RUNTIME_FILES: tuple[str, ...] = (
     # 去味不调润色、补写与磨平标点一律丢）。它不产生文本，只把宿主的建议收成
     # patch 并守住边界，属运行件；P11 的验证与 P12 的预览都要消费它。
     "scripts/v2_edit.py",
+    # 第 0 节轻量档规模分流与保真自检（纯标准库）：轻量档规则提示词据此判定
+    # 是否走严格档，属运行件；不进逐字节 parity 链只影响轻量档分流语义。
+    "scripts/light_mode.py",
     # v2.0.0（alpha.3 P11）：三段文本接进现有 L0–L3 验证与一次有界再检查的接线层。
     # 它自己不判保真，全部结论来自 novel_validation / novel_contracts / novel_review；
     # 没有任何文本引用指向它，构建器扫不到，只能在此显式登记。
@@ -332,7 +335,7 @@ _UNSAFE_PATH_RE = re.compile(r"^(?:/|[A-Za-z]:|~)|\\")
 # 登记，不进核心组。禁止扩大本表掩盖缺件——每次扩表必须与真实安装验证同任务。
 EXTERNAL_DEPENDENCIES: dict = {
     "transitions": {
-        "distribution": "transitions", "min_version": "0.9.4",
+        "distribution": "transitions", "min_version": "0.9.3",
         "optional_group": None},
     "keyring": {
         "distribution": "keyring", "min_version": "22.0",
@@ -438,8 +441,8 @@ def capability_report(root=None) -> dict:
             line = raw.strip()
             if not line or line.startswith("#"):
                 continue
-            # 锁有两种形状：`name==版本` 与 PEP 508 直接引用
-            # （transitions 走 git+https 钉提交，因为 PyPI 上没有 0.9.4 发行件）。
+            # 锁有两种形状：`name==版本`（当前转正形态）与 PEP 508 直接引用
+            # （历史形态；transitions 现改为 PyPI 正式版 transitions==0.9.3）。
             # 只按 `==` 切会把直接引用整条漏掉，登记表与锁的对账就成了假账。
             if " @ " in line:
                 name, version = line.split(" @ ", 1)

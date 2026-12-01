@@ -304,6 +304,19 @@ def resolve_style(genre: str | None, style_arg: str | None = None) -> tuple[dict
     return card, "card"
 
 
+def _load_compiled_stylepacks() -> dict:
+    """Lazy-load lossless compiled stylepacks JSON when unpacked dirs are absent."""
+    cpath = STYLE_PACK_DIR / "compiled_packs.json"
+    if not cpath.is_file():
+        return {}
+    try:
+        import json as _json
+        data = _json.loads(cpath.read_text(encoding="utf-8"))
+        return data.get("packs") if isinstance(data, dict) else {}
+    except Exception:
+        return {}
+
+
 def load_stylepack(sid: str | None) -> dict | None:
     """Load a style pack (ADR-0076): views/materials/invariants/negative, pure Chinese."""
     if not sid:
@@ -329,6 +342,15 @@ def load_stylepack(sid: str | None) -> dict | None:
         neg = base / "负面词.md"
         if neg.exists():
             pack["negative"] = _strip_title(neg.read_text(encoding="utf-8"))
+    else:
+        compiled = _load_compiled_stylepacks().get(sid)
+        if isinstance(compiled, dict):
+            pack = {
+                "views": dict(compiled.get("views") or {}),
+                "materials": dict(compiled.get("materials") or {}),
+                "invariants": str(compiled.get("invariants") or ""),
+                "negative": str(compiled.get("negative") or ""),
+            }
     _pack_cache[sid] = pack
     return pack
 
