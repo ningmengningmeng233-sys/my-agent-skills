@@ -1,5 +1,10 @@
 # 更新日志
 
+## v1.5.7（2026-12-01）
+
+- 修复 Windows 多线程并发写伏笔账本（`dramacraft/ledger.py::load_events`）触发 `msvcrt.locking` 强制文件锁引发的 `PermissionError` 竞态。
+- 对齐 `skills/dramacraft/` 开放标准目录、`agentskills.io` Frontmatter、描述瘦身、触发评测集（`evals/evals.json`）与全仓 65 项跨平台 CI 门禁。
+
 ## v1.5.6
 
 - 全量维护升级：对齐发布身份与根 CI 矩阵，验证 467 项测试通过。
