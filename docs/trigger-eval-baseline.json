@@ -1,0 +1,632 @@
+{
+  "summary": {
+    "mode": "offline",
+    "total_skills": 16,
+    "total_desc_chars": 4779,
+    "total_cases": 256,
+    "tp": 121,
+    "fn": 7,
+    "fp": 14,
+    "tn": 114,
+    "recall": 0.9453,
+    "false_trigger_rate": 0.1094,
+    "accuracy": 0.918
+  },
+  "per_skill": [
+    {
+      "skill": "asset-extract",
+      "desc_chars": 493,
+      "cases": 16,
+      "tp": 8,
+      "fn": 0,
+      "fp": 2,
+      "tn": 6,
+      "recall": 1.0,
+      "false_trigger_rate": 0.25,
+      "accuracy": 0.875,
+      "misses": [],
+      "false_positives": [
+        {
+          "prompt": "帮我写一份公司固定资产盘点Excel登记表模板",
+          "picked": "asset-extract",
+          "top3": [
+            [
+              "asset-extract",
+              5.85
+            ],
+            [
+              "lieflat-less-ai-tone",
+              1.3
+            ],
+            [
+              "bilibili-transcript",
+              0.0
+            ]
+          ]
+        },
+        {
+          "prompt": "帮我写一条电商化妆品广告海报的通用生图提示词",
+          "picked": "asset-extract",
+          "top3": [
+            [
+              "asset-extract",
+              12.15
+            ],
+            [
+              "minimax-h3-craft",
+              4.55
+            ],
+            [
+              "bilibili-transcript",
+              0.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "bilibili-transcript",
+      "desc_chars": 303,
+      "cases": 16,
+      "tp": 7,
+      "fn": 1,
+      "fp": 1,
+      "tn": 7,
+      "recall": 0.875,
+      "false_trigger_rate": 0.125,
+      "accuracy": 0.875,
+      "misses": [
+        {
+          "prompt": "帮我把这个B站视频转录成文字稿：https://www.bilibili.com/video/BV1xx411c7mD",
+          "picked": "knowledge-transcript-index",
+          "top3": [
+            [
+              "knowledge-transcript-index",
+              11.0
+            ],
+            [
+              "bilibili-transcript",
+              8.4
+            ],
+            [
+              "douyin-auto-transcript",
+              7.15
+            ]
+          ]
+        }
+      ],
+      "false_positives": [
+        {
+          "prompt": "只想把一个B站视频下载成1080P MP4本地收藏，不需要转文字",
+          "picked": "bilibili-transcript",
+          "top3": [
+            [
+              "bilibili-transcript",
+              9.95
+            ],
+            [
+              "douyin-auto-transcript",
+              9.1
+            ],
+            [
+              "knowledge-transcript-index",
+              4.55
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "douyin-auto-transcript",
+      "desc_chars": 311,
+      "cases": 16,
+      "tp": 7,
+      "fn": 1,
+      "fp": 1,
+      "tn": 7,
+      "recall": 0.875,
+      "false_trigger_rate": 0.125,
+      "accuracy": 0.875,
+      "misses": [
+        {
+          "prompt": "抖音短链转录到一半触发登录态暂停了，帮我从断点续跑剩下的作品",
+          "picked": "bilibili-transcript",
+          "top3": [
+            [
+              "bilibili-transcript",
+              17.55
+            ],
+            [
+              "douyin-auto-transcript",
+              10.8
+            ],
+            [
+              "dramacraft",
+              9.8
+            ]
+          ]
+        }
+      ],
+      "false_positives": [
+        {
+          "prompt": "把这篇抖音口播文案里的机器腔和AI味清干净",
+          "picked": "douyin-auto-transcript",
+          "top3": [
+            [
+              "douyin-auto-transcript",
+              9.75
+            ],
+            [
+              "lieflat-less-ai-tone",
+              3.9
+            ],
+            [
+              "asset-extract",
+              2.6
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "dramacraft",
+      "desc_chars": 316,
+      "cases": 16,
+      "tp": 8,
+      "fn": 0,
+      "fp": 0,
+      "tn": 8,
+      "recall": 1.0,
+      "false_trigger_rate": 0.0,
+      "accuracy": 1.0,
+      "misses": [],
+      "false_positives": []
+    },
+    {
+      "skill": "jp-novel-localization",
+      "desc_chars": 306,
+      "cases": 16,
+      "tp": 8,
+      "fn": 0,
+      "fp": 0,
+      "tn": 8,
+      "recall": 1.0,
+      "false_trigger_rate": 0.0,
+      "accuracy": 1.0,
+      "misses": [],
+      "false_positives": []
+    },
+    {
+      "skill": "knowledge-index",
+      "desc_chars": 319,
+      "cases": 16,
+      "tp": 8,
+      "fn": 0,
+      "fp": 0,
+      "tn": 8,
+      "recall": 1.0,
+      "false_trigger_rate": 0.0,
+      "accuracy": 1.0,
+      "misses": [],
+      "false_positives": []
+    },
+    {
+      "skill": "knowledge-transcript-index",
+      "desc_chars": 377,
+      "cases": 16,
+      "tp": 8,
+      "fn": 0,
+      "fp": 3,
+      "tn": 5,
+      "recall": 1.0,
+      "false_trigger_rate": 0.375,
+      "accuracy": 0.8125,
+      "misses": [],
+      "false_positives": [
+        {
+          "prompt": "帮我把这个B站视频链接 https://www.bilibili.com/video/BV1xx 转成TXT文字稿",
+          "picked": "knowledge-transcript-index",
+          "top3": [
+            [
+              "knowledge-transcript-index",
+              15.15
+            ],
+            [
+              "bilibili-transcript",
+              9.9
+            ],
+            [
+              "douyin-auto-transcript",
+              6.7
+            ]
+          ]
+        },
+        {
+          "prompt": "上网搜一下全网B站最近有哪些讲Rust入门的高赞公开视频推荐",
+          "picked": "knowledge-transcript-index",
+          "top3": [
+            [
+              "knowledge-transcript-index",
+              16.9
+            ],
+            [
+              "douyin-auto-transcript",
+              1.3
+            ],
+            [
+              "media-assembly",
+              1.3
+            ]
+          ]
+        },
+        {
+          "prompt": "帮我总结一下我粘贴在聊天框里的这3000字新闻稿",
+          "picked": "knowledge-transcript-index",
+          "top3": [
+            [
+              "knowledge-transcript-index",
+              3.9
+            ],
+            [
+              "tg-transcript",
+              1.3
+            ],
+            [
+              "asset-extract",
+              0.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "lemon-thinking",
+      "desc_chars": 384,
+      "cases": 16,
+      "tp": 8,
+      "fn": 0,
+      "fp": 2,
+      "tn": 6,
+      "recall": 1.0,
+      "false_trigger_rate": 0.25,
+      "accuracy": 0.875,
+      "misses": [],
+      "false_positives": [
+        {
+          "prompt": "只跑一个单点命令 /retro 回顾一下上周提交，不需要全流程阶段判定",
+          "picked": "lemon-thinking",
+          "top3": [
+            [
+              "lemon-thinking",
+              14.95
+            ],
+            [
+              "knowledge-transcript-index",
+              1.3
+            ],
+            [
+              "rtk-token-reducer",
+              1.3
+            ]
+          ]
+        },
+        {
+          "prompt": "只用 /office-hours 跟我随便聊聊这个点子，不用走研发总控",
+          "picked": "lemon-thinking",
+          "top3": [
+            [
+              "lemon-thinking",
+              8.9
+            ],
+            [
+              "knowledge-transcript-index",
+              1.3
+            ],
+            [
+              "asset-extract",
+              0.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "lieflat-less-ai-tone",
+      "desc_chars": 316,
+      "cases": 16,
+      "tp": 7,
+      "fn": 1,
+      "fp": 0,
+      "tn": 8,
+      "recall": 0.875,
+      "false_trigger_rate": 0.0,
+      "accuracy": 0.9375,
+      "misses": [
+        {
+          "prompt": "对这个Markdown文件做去AI味改写（File模式），落盘前保留原稿备份",
+          "picked": "asset-extract",
+          "top3": [
+            [
+              "asset-extract",
+              3.9
+            ],
+            [
+              "lieflat-less-ai-tone",
+              3.9
+            ],
+            [
+              "bilibili-transcript",
+              2.6
+            ]
+          ]
+        }
+      ],
+      "false_positives": []
+    },
+    {
+      "skill": "media-assembly",
+      "desc_chars": 431,
+      "cases": 16,
+      "tp": 8,
+      "fn": 0,
+      "fp": 0,
+      "tn": 8,
+      "recall": 1.0,
+      "false_trigger_rate": 0.0,
+      "accuracy": 1.0,
+      "misses": [],
+      "false_positives": []
+    },
+    {
+      "skill": "minimax-h3-craft",
+      "desc_chars": 442,
+      "cases": 16,
+      "tp": 8,
+      "fn": 0,
+      "fp": 3,
+      "tn": 5,
+      "recall": 1.0,
+      "false_trigger_rate": 0.375,
+      "accuracy": 0.8125,
+      "misses": [],
+      "false_positives": [
+        {
+          "prompt": "帮我写一段Seedance 2.0平台的写实电影视频提示词",
+          "picked": "minimax-h3-craft",
+          "top3": [
+            [
+              "minimax-h3-craft",
+              26.5
+            ],
+            [
+              "asset-extract",
+              4.55
+            ],
+            [
+              "douyin-auto-transcript",
+              1.3
+            ]
+          ]
+        },
+        {
+          "prompt": "帮我写一组Midjourney静帧海报画图提示词，和视频无关",
+          "picked": "minimax-h3-craft",
+          "top3": [
+            [
+              "minimax-h3-craft",
+              5.85
+            ],
+            [
+              "asset-extract",
+              4.55
+            ],
+            [
+              "douyin-auto-transcript",
+              1.3
+            ]
+          ]
+        },
+        {
+          "prompt": "把这个B站海螺视频教程转成文字稿",
+          "picked": "minimax-h3-craft",
+          "top3": [
+            [
+              "minimax-h3-craft",
+              9.8
+            ],
+            [
+              "douyin-auto-transcript",
+              2.6
+            ],
+            [
+              "media-assembly",
+              2.6
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "novel-index",
+      "desc_chars": 114,
+      "cases": 16,
+      "tp": 8,
+      "fn": 0,
+      "fp": 1,
+      "tn": 7,
+      "recall": 1.0,
+      "false_trigger_rate": 0.125,
+      "accuracy": 0.9375,
+      "misses": [],
+      "false_positives": [
+        {
+          "prompt": "直接帮我从零续写一段玄幻小说打斗剧情，手头没有任何小说原文库",
+          "picked": "novel-index",
+          "top3": [
+            [
+              "novel-index",
+              3.9
+            ],
+            [
+              "knowledge-transcript-index",
+              2.6
+            ],
+            [
+              "asset-extract",
+              1.3
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "rtk-token-reducer",
+      "desc_chars": 142,
+      "cases": 16,
+      "tp": 8,
+      "fn": 0,
+      "fp": 0,
+      "tn": 8,
+      "recall": 1.0,
+      "false_trigger_rate": 0.0,
+      "accuracy": 1.0,
+      "misses": [],
+      "false_positives": []
+    },
+    {
+      "skill": "skill-optimization",
+      "desc_chars": 195,
+      "cases": 16,
+      "tp": 5,
+      "fn": 3,
+      "fp": 0,
+      "tn": 8,
+      "recall": 0.625,
+      "false_trigger_rate": 0.0,
+      "accuracy": 0.8125,
+      "misses": [
+        {
+          "prompt": "帮我对这个项目做一次大型重构前的膨胀审计，揪出可以安全删除的死代码和过度抽象",
+          "picked": "lemon-thinking",
+          "top3": [
+            [
+              "lemon-thinking",
+              7.6
+            ],
+            [
+              "skill-optimization",
+              5.6
+            ],
+            [
+              "asset-extract",
+              1.3
+            ]
+          ]
+        },
+        {
+          "prompt": "这个老项目叠了三层套壳抽象，帮我安全清理掉冗余层并保住核心测试全绿",
+          "picked": null,
+          "top3": [
+            [
+              "knowledge-transcript-index",
+              1.3
+            ],
+            [
+              "lieflat-less-ai-tone",
+              1.3
+            ],
+            [
+              "asset-extract",
+              0.0
+            ]
+          ]
+        },
+        {
+          "prompt": "帮我评估这个仓里哪些过度工程化的抽象可以删减瘦身",
+          "picked": null,
+          "top3": [
+            [
+              "dramacraft",
+              1.3
+            ],
+            [
+              "skill-optimization",
+              1.3
+            ],
+            [
+              "asset-extract",
+              0.0
+            ]
+          ]
+        }
+      ],
+      "false_positives": []
+    },
+    {
+      "skill": "tg-transcript",
+      "desc_chars": 206,
+      "cases": 16,
+      "tp": 7,
+      "fn": 1,
+      "fp": 1,
+      "tn": 7,
+      "recall": 0.875,
+      "false_trigger_rate": 0.125,
+      "accuracy": 0.875,
+      "misses": [
+        {
+          "prompt": "帮我导出这个Telegram技术交流群最近三个月的聊天记录和PDF附件",
+          "picked": "knowledge-transcript-index",
+          "top3": [
+            [
+              "knowledge-transcript-index",
+              4.1
+            ],
+            [
+              "tg-transcript",
+              2.9
+            ],
+            [
+              "douyin-auto-transcript",
+              1.3
+            ]
+          ]
+        }
+      ],
+      "false_positives": [
+        {
+          "prompt": "帮我往这个Telegram群里自动定时发送一条每日早报消息",
+          "picked": "tg-transcript",
+          "top3": [
+            [
+              "tg-transcript",
+              3.4
+            ],
+            [
+              "asset-extract",
+              0.0
+            ],
+            [
+              "bilibili-transcript",
+              0.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "skill": "universal-memory-hub",
+      "desc_chars": 124,
+      "cases": 16,
+      "tp": 8,
+      "fn": 0,
+      "fp": 0,
+      "tn": 8,
+      "recall": 1.0,
+      "false_trigger_rate": 0.0,
+      "accuracy": 1.0,
+      "misses": [],
+      "false_positives": []
+    }
+  ]
+}

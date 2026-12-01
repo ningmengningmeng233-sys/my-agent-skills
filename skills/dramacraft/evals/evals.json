@@ -1,0 +1,69 @@
+{
+  "skill_name": "dramacraft",
+  "evals": [
+    {
+      "prompt": "帮我把这本都市悬疑小说转成20集每集2分钟的短剧剧本",
+      "should_trigger": true
+    },
+    {
+      "prompt": "启动小说转短剧编剧室，先压榨打磨出前3集基准剧本和人物小传",
+      "should_trigger": true
+    },
+    {
+      "prompt": "无人值守批量生成整本长篇小说的短剧分集剧本，导出导演台本和场记表",
+      "should_trigger": true
+    },
+    {
+      "prompt": "帮我校验一下这份短剧剧本的质量门，看看有没有伏笔未回收或时长门不达标",
+      "should_trigger": true
+    },
+    {
+      "prompt": "跑整条小说转短剧产线 dramacraft-pipeline，产出剧本、美术、分镜和质量门报告",
+      "should_trigger": true
+    },
+    {
+      "prompt": "短剧剧本批量生成跑到第8集报质量门不过和退出码3，帮我回炉重试断点续跑",
+      "should_trigger": true
+    },
+    {
+      "prompt": "为什么这份短剧剧本的收尾报告冒了一堆工程黑话，而且疑似改小targetSeconds凑时长门？",
+      "should_trigger": true
+    },
+    {
+      "prompt": "调用 /dramacraft 把这个短篇故事改成5集每集90秒的反转短剧",
+      "should_trigger": true
+    },
+    {
+      "prompt": "我手上已经有分镜storyboard.json和配音单了，帮我生成render_plan并合成成片MP4",
+      "should_trigger": false
+    },
+    {
+      "prompt": "从这本小说里提取所有人物、场景、道具、服装资产并生成国漫3D资产提示词",
+      "should_trigger": false
+    },
+    {
+      "prompt": "把这10个分镜改写成符合MiniMax Hailuo H3-Max规范的英文视频提示词并审计",
+      "should_trigger": false
+    },
+    {
+      "prompt": "把这本180万字小说导入小说索引库，查一下某个配角所有出场章节",
+      "should_trigger": false
+    },
+    {
+      "prompt": "把这份日系轻小说初稿改写成地道中国网文连载",
+      "should_trigger": false
+    },
+    {
+      "prompt": "这篇短剧宣发公众号文案AI味太重了，帮我去一下AI味",
+      "should_trigger": false
+    },
+    {
+      "prompt": "帮我用柠檬思考做一下这个后端新功能的需求拷问和工单拆分",
+      "should_trigger": false
+    },
+    {
+      "prompt": "把这条抖音短剧切片链接转成逐字稿",
+      "should_trigger": false
+    }
+  ]
+}

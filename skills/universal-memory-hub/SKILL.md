@@ -1,6 +1,6 @@
 ---
 name: universal-memory-hub
-description: Use when 用户要安装、接入或管理 UMH 全局共享记忆，跨 Cherry、Qoder、ZCode、Codex、MiniMax、DSH 共享新记忆，或处理候选审核、跨端召回、备份恢复和撤销。Claude 原生兼容性未验证；普通创作任务不触发。
+description: 当用户安装、接入或管理 UMH 本地全局共享记忆总站时使用：「UMH」「全局共享记忆」「跨端记忆」「候选记忆审核」「跨端召回」「记忆备份恢复」「撤销遗忘」，支持 Cherry/Qoder/ZCode/Codex/MiniMax/DSH（Claude 未验证）。不适用：书籍或小说建索引、普通创作。
 license: Proprietary
 compatibility: Node.js >= 24.2，Python >= 3.12；已内置离线单文件运行入口，纯本地运行
 metadata:

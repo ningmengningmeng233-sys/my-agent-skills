@@ -1,0 +1,69 @@
+{
+  "skill_name": "skill-optimization",
+  "evals": [
+    {
+      "prompt": "这个仓库长期AI开发膨胀严重，到处都是重复helper和无用wrapper，帮我做代码瘦身",
+      "should_trigger": true
+    },
+    {
+      "prompt": "这个God Class已经2000多行了，帮我做结构优化、模块拆分与解耦，先出证据清单等我审批",
+      "should_trigger": true
+    },
+    {
+      "prompt": "这次改动涉及跨模块复杂调用链且影响面不明，帮我先画依赖地图再安全精简冗余代码",
+      "should_trigger": true
+    },
+    {
+      "prompt": "帮我对这个项目做一次大型重构前的膨胀审计，揪出可以安全删除的死代码和过度抽象",
+      "should_trigger": true
+    },
+    {
+      "prompt": "近期加了大量重复文件和无意义接口包装层，帮我按有证据先审批后复测的纪律瘦身",
+      "should_trigger": true
+    },
+    {
+      "prompt": "调用 skill-optimization 审计这个代码库的冗余依赖和重复实现",
+      "should_trigger": true
+    },
+    {
+      "prompt": "这个老项目叠了三层套壳抽象，帮我安全清理掉冗余层并保住核心测试全绿",
+      "should_trigger": true
+    },
+    {
+      "prompt": "帮我评估这个仓里哪些过度工程化的抽象可以删减瘦身",
+      "should_trigger": true
+    },
+    {
+      "prompt": "帮我把首页按钮的文案从「提交」改成「立即保存」，顺便把背景色调深一点",
+      "should_trigger": false
+    },
+    {
+      "prompt": "修一下 login.py 第42行这个空指针小bug，只改这一处明确函数就行",
+      "should_trigger": false
+    },
+    {
+      "prompt": "帮我把 config.yaml 里的超时时间从 30 秒改成 60 秒",
+      "should_trigger": false
+    },
+    {
+      "prompt": "帮我快速写一个50行的一次性Python小脚本合并三个CSV文件",
+      "should_trigger": false
+    },
+    {
+      "prompt": "把这段文章里的废话精简一下、去掉AI味",
+      "should_trigger": false
+    },
+    {
+      "prompt": "帮我把这本小说改写成短剧分集剧本",
+      "should_trigger": false
+    },
+    {
+      "prompt": "用柠檬思考从零规划并研发一个全新的计费模块",
+      "should_trigger": false
+    },
+    {
+      "prompt": "看看bash输出是不是被rtk钩子裁掉了",
+      "should_trigger": false
+    }
+  ]
+}

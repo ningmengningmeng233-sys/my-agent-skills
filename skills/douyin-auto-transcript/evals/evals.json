@@ -1,0 +1,69 @@
+{
+  "skill_name": "douyin-auto-transcript",
+  "evals": [
+    {
+      "prompt": "帮我把这条抖音分享文案里的视频转文字：7.82 复制打开抖音 https://v.douyin.com/iRNBho6/",
+      "should_trigger": true
+    },
+    {
+      "prompt": "我整理了一个包含25条抖音作品链接的TXT清单，帮我批量提取口播稿和时间戳",
+      "should_trigger": true
+    },
+    {
+      "prompt": "抖音短链转录到一半触发登录态暂停了，帮我从断点续跑剩下的作品",
+      "should_trigger": true
+    },
+    {
+      "prompt": "帮我把这个www.douyin.com/video/7321000000 作品提取逐字稿，顺便识别画面字幕",
+      "should_trigger": true
+    },
+    {
+      "prompt": "上次抖音批量任务有几条处于待补摘要和补校正状态，帮我补齐双TXT",
+      "should_trigger": true
+    },
+    {
+      "prompt": "抖音口令纯文本发你5条，批量跑之前先给我看预览确认别失控",
+      "should_trigger": true
+    },
+    {
+      "prompt": "这条抖音访谈视频想强制重转并重建主文件和SQLite记录",
+      "should_trigger": true
+    },
+    {
+      "prompt": "帮我把手机复制的抖音短视频合集链接转成带匿名说话人的逐字稿",
+      "should_trigger": true
+    },
+    {
+      "prompt": "帮我把这个B站BV号多P课程视频批量提取CC字幕转文字",
+      "should_trigger": false
+    },
+    {
+      "prompt": "导出我的Telegram频道最近一个月的消息和图片附件归档",
+      "should_trigger": false
+    },
+    {
+      "prompt": "给这本30万字商业专著建本地知识索引，回答带行号出处",
+      "should_trigger": false
+    },
+    {
+      "prompt": "帮我把这本小说拆成20集每集2分钟的短剧分集剧本",
+      "should_trigger": false
+    },
+    {
+      "prompt": "把这篇抖音口播文案里的机器腔和AI味清干净",
+      "should_trigger": false
+    },
+    {
+      "prompt": "查一下我Obsidian里的B站视频转录库有没有人讲过增长黑客",
+      "should_trigger": false
+    },
+    {
+      "prompt": "把已经写好的分镜storyboard.json拿去配音合成成片",
+      "should_trigger": false
+    },
+    {
+      "prompt": "帮我写一段15秒的抖音带货口播脚本，从零开始写",
+      "should_trigger": false
+    }
+  ]
+}

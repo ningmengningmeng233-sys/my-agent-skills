@@ -1,0 +1,69 @@
+{
+  "skill_name": "novel-index",
+  "evals": [
+    {
+      "prompt": "把这部180万字的仙侠小说导入小说索引库，方便查人物出场和原句",
+      "should_trigger": true
+    },
+    {
+      "prompt": "这本连载网文新更新了30章，帮我一键追更入小说索引库",
+      "should_trigger": true
+    },
+    {
+      "prompt": "查一下小说索引里男主佩剑的名字和第42章埋的伏笔后面在哪一章回收了",
+      "should_trigger": true
+    },
+    {
+      "prompt": "帮我从已索引的这部小说里做一次文风蒸馏，提炼作者的叙事节奏和笔法",
+      "should_trigger": true
+    },
+    {
+      "prompt": "基于小说索引库里的原著设定，用这位作者的笔法仿写一段番外",
+      "should_trigger": true
+    },
+    {
+      "prompt": "给我的小说索引库做一次体检，看看有没有章节索引漏段或行号偏移",
+      "should_trigger": true
+    },
+    {
+      "prompt": "查一下某句经典原对话到底出现在这本小说的哪一章哪一行",
+      "should_trigger": true
+    },
+    {
+      "prompt": "把旧版小说索引库迁移升级，并核对章节索引和原文段落完整性",
+      "should_trigger": true
+    },
+    {
+      "prompt": "给这3本金融监管法规教材和PDF研报建知识索引库，带行号回答专业问题",
+      "should_trigger": false
+    },
+    {
+      "prompt": "查一下我Obsidian里的B站视频转录库有谁讲过小说写作技巧",
+      "should_trigger": false
+    },
+    {
+      "prompt": "直接帮我从零续写一段玄幻小说打斗剧情，手头没有任何小说原文库",
+      "should_trigger": false
+    },
+    {
+      "prompt": "把这本小说拆解成20集每集90秒的短剧剧本和分镜表",
+      "should_trigger": false
+    },
+    {
+      "prompt": "从这本小说里提取人物、服饰、场景、道具四类资产和国漫3D提示词",
+      "should_trigger": false
+    },
+    {
+      "prompt": "把这份日系轻小说机翻中文稿第5章做中国化网文本地化改写",
+      "should_trigger": false
+    },
+    {
+      "prompt": "帮我把这篇AI生成的小说初稿去掉模型腔和伪文艺AI味",
+      "should_trigger": false
+    },
+    {
+      "prompt": "把这条B站说书视频链接转成逐字稿",
+      "should_trigger": false
+    }
+  ]
+}

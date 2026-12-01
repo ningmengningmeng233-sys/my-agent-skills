@@ -1,6 +1,6 @@
 ---
 name: douyin-auto-transcript
-description: 当用户发来抖音分享文案、抖音口令纯文本、v.douyin.com 短链、www.douyin.com 作品链接或链接清单（TXT/Markdown/CSV），说要「视频转文字」「提取字幕」「要口播稿/逐字稿」，需要转录为「主文件 + 原始记录文件」双 TXT 与独立 SQLite 记录（含三段式 AI 摘要、画面文字与匿名说话人）时使用本技能。批量串行、断点续跑、认证暂停恢复（login_required/paused_auth）、补摘要补校正（awaiting_ai）、预览确认（batch_confirmation_required）、文件重建与强制重转同样适用。不适用：非抖音平台的视频转录、长篇小说索引与建库。
+description: 当用户发来抖音分享文案、抖音口令、v.douyin.com、www.douyin.com 链接或清单要转文字时使用：「抖音转文字」「提取字幕」「口播稿」「逐字稿」「抖音断点续跑」「补摘要补校正」「预览确认」「画面字幕」。输出双 TXT 与 SQLite。不适用：非抖音平台的视频转录、文案去 AI 味或长篇小说建库。
 license: Proprietary
 compatibility: Python >= 3.12，FFmpeg，Playwright Chromium（按需登录态）与可选本地 Whisper/OCR
 metadata:

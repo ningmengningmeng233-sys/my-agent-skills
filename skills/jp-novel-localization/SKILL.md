@@ -1,6 +1,6 @@
 ---
 name: jp-novel-localization
-description: 当用户要「日系小说本地化」「中国化改写」「去日系腔」「本地化审查」「继续改写某章节」「跑 rewrite/check/approve/merge 章节流水线」，需要把中文日系小说稿改写为地道中国网文并过确定性质量门，或遇到「台版腔」「日式翻译腔」「必替换残留」「passed 不能 merge」「盲审结论/确认来源 缺字段」「PromptBudgetExceeded」时使用（旧称「日文小说本地化」、英文名 jp-novel-localization，同一技能）。不适用：把日文原文译成中文的翻译任务、仿已索引作家文风写作（成人文学索引）、通用中文去 AI 味文本清理（去AI味）、小说转短剧剧本（小说转短剧）。
+description: 当用户要把中文日系轻小说或机翻初稿改写成地道中国网文并过质量门时使用：「日系小说本地化」「中国化改写」「去日系腔」「日式翻译腔」「台版腔」「本地化审查」「章节审批合并」。不适用：日文原文直译中文、通用中文去 AI 味（lieflat-less-ai-tone）、小说转短剧或小说索引仿写。
 license: Proprietary
 compatibility: Python >= 3.12；当前工作区脚本适配 Windows PowerShell，需配置 LLM 接口
 metadata:

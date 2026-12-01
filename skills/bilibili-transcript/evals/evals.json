@@ -1,0 +1,69 @@
+{
+  "skill_name": "bilibili-transcript",
+  "evals": [
+    {
+      "prompt": "帮我把这个B站视频转录成文字稿：https://www.bilibili.com/video/BV1xx411c7mD",
+      "should_trigger": true
+    },
+    {
+      "prompt": "这个B站40集多P合集课程，按分P批量提取字幕做成双TXT笔记",
+      "should_trigger": true
+    },
+    {
+      "prompt": "我把整个B站收藏夹链接发你，帮我断点续跑批量转录并补上AI摘要",
+      "should_trigger": true
+    },
+    {
+      "prompt": "B站视频没有CC字幕、AI字幕也不可用，需要自动退回本地Whisper转文字",
+      "should_trigger": true
+    },
+    {
+      "prompt": "刚才跑B站批量转录报了HTTP Error 412和-352风控限速，帮我续跑未完成批次",
+      "should_trigger": true
+    },
+    {
+      "prompt": "把上次B站转录完成的文稿做一次证据校正，不要覆盖原始字幕文件",
+      "should_trigger": true
+    },
+    {
+      "prompt": "换了新电脑，想把旧的B站视频文字稿归档补录进SQLite台账",
+      "should_trigger": true
+    },
+    {
+      "prompt": "B站多P视频 ?p=12 这一集登录态失效导致批次暂停了，帮我接着跑",
+      "should_trigger": true
+    },
+    {
+      "prompt": "帮我把这条抖音分享口令 v.douyin.com/abc123 转成逐字稿",
+      "should_trigger": false
+    },
+    {
+      "prompt": "查一下我Obsidian转录库里哪个视频讲过复利思维并附原文出处",
+      "should_trigger": false
+    },
+    {
+      "prompt": "给这本50万字的金融行业教材建知识库索引，要求句句带文件行号引用",
+      "should_trigger": false
+    },
+    {
+      "prompt": "只想把一个B站视频下载成1080P MP4本地收藏，不需要转文字",
+      "should_trigger": false
+    },
+    {
+      "prompt": "帮我导出这个Telegram技术交流群最近三个月的聊天记录和PDF附件",
+      "should_trigger": false
+    },
+    {
+      "prompt": "把这本100万字玄幻小说导入索引库，查一下主角第30章埋的伏笔",
+      "should_trigger": false
+    },
+    {
+      "prompt": "把这段公众号文章里的AI味去掉，读起来像真人写的",
+      "should_trigger": false
+    },
+    {
+      "prompt": "帮我搜一下B站最近有哪些讲Python异步编程的热门公开视频",
+      "should_trigger": false
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 ---
 name: lemon-thinking
-description: 当用户说「柠檬思考」「/柠檬思考」「柠檬」「拷问」「Grilling」「grill me」「开始研发」「做个新功能」「重构」「superpowers」「总控」「研发全流程」，或研发侧出现症状「不知道现在处于哪个阶段」「设计文档/工单该不该有」「该不该问人类」「未经同意就开工」「跳过红绿直接修 bug」时，用本技能按工作区物理文件证据做阶段判定与推进对齐。不适用：用户只点名 gstack 单点模式命令（/office-hours、/ceo-review、/eng-review、/investigate、/retro 之一）且不要求按物理文件证据自动判定阶段并单向棘轮推进时，归 gstack-flow，不触发本技能；短剧产线与剧本（小说转短剧）、资产提取、视频提示词等专用工序技能各自执行工序，但研发侧总控入口仍是本技能；modules/ 各模块不作独立技能注册。
+description: 当用户用研发总控按工作区物理文件证据判定阶段、拷问需求并推进开发时使用：「柠檬思考」「/柠檬思考」「拷问」「grill me」「开始研发」「做个新功能」「研发全流程」「superpowers」「不知道处于哪个阶段」。不适用：仅点名 gstack 单点命令（/office-hours、/retro 等，归 gstack-flow）或短剧/转录内容工序。
 license: Proprietary
 compatibility: 无额外运行时依赖，按项目目录物理文件证据推进研发流程
 metadata:

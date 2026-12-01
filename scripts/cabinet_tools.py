@@ -36,6 +36,10 @@ ALLOWED_FRONTMATTER_KEYS = {
     "allowed-tools",
     "metadata",
 }
+MAX_DESC_CHARS = 280
+MAX_TOTAL_DESC_CHARS = 2800
+MAX_SKILL_MD_LINES = 300
+SDO_WORKFLOW_RE = re.compile(r"依次执行|按顺序执行|第一步.*第二步|先[^。]{2,15}再[^。]{2,15}然后[^。]{2,15}最后")
 
 # ---- 版本下限一致性门禁（防止文档再次写下 CI 未实测的旧下限）----
 PY_DECL_RE = re.compile(r"Python\s*(≥|>=)\s*3\.(\d+)")
@@ -194,6 +198,7 @@ def cmd_check(_args: argparse.Namespace) -> int:
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     ci_path = ROOT / ".github" / "workflows" / "ci.yml"
     ci_text = ci_path.read_text(encoding="utf-8") if ci_path.is_file() else ""
+    total_desc_chars = 0
 
     for p in products:
         pid = p["id"]
@@ -231,6 +236,31 @@ def cmd_check(_args: argparse.Namespace) -> int:
             errors.append(f"[{pid}] SKILL.md frontmatter 缺少 compatibility 字段")
         elif len(compat) > 500:
             errors.append(f"[{pid}] SKILL.md compatibility 超过 500 字符上限（实测 {len(compat)}）")
+
+        desc_str = str(fm.get("description") or "").strip()
+        total_desc_chars += len(desc_str)
+        if len(desc_str) > MAX_DESC_CHARS:
+            errors.append(f"[{pid}] SKILL.md description 超长：{len(desc_str)} > {MAX_DESC_CHARS} 字")
+        if SDO_WORKFLOW_RE.search(desc_str):
+            errors.append(f"[{pid}] SKILL.md description 含多步流程重述（SDO 风险）")
+
+        skill_lines = len(skill.read_text(encoding="utf-8").splitlines())
+        if skill_lines > MAX_SKILL_MD_LINES:
+            errors.append(f"[{pid}] SKILL.md 行数超限：{skill_lines} > {MAX_SKILL_MD_LINES} 行")
+
+        ev_path = folder / "evals" / "evals.json"
+        if not ev_path.is_file():
+            errors.append(f"[{pid}] 缺少触发评测集：{folder_name}/evals/evals.json")
+        else:
+            try:
+                ev = json.loads(ev_path.read_text(encoding="utf-8"))
+                cases = ev.get("evals") or []
+                pos_cnt = sum(1 for c in cases if c.get("should_trigger") is True)
+                neg_cnt = sum(1 for c in cases if c.get("should_trigger") is False)
+                if ev.get("skill_name") != sname or pos_cnt < 5 or neg_cnt < 5:
+                    errors.append(f"[{pid}] evals.json 不合规（skill_name={ev.get('skill_name')}, 正例={pos_cnt}, 负例={neg_cnt}）")
+            except Exception as exc:
+                errors.append(f"[{pid}] evals.json 解析失败：{exc}")
 
         if "skill_name" in p and p["skill_name"] != sname:
             errors.append(f"[{pid}] catalog skill_name ({p['skill_name']}) != SKILL.md name ({sname})")
@@ -271,6 +301,10 @@ def cmd_check(_args: argparse.Namespace) -> int:
         # Root CI coverage
         if f'"{folder_name}"' not in ci_text:
             errors.append(f"[{pid}] 根 CI (.github/workflows/ci.yml) 未收录 {folder_name}")
+
+    # 全仓常驻描述总预算控制
+    if total_desc_chars > MAX_TOTAL_DESC_CHARS:
+        errors.append(f"全仓 16 套 description 总字数 {total_desc_chars} 超过预算上限 {MAX_TOTAL_DESC_CHARS}")
 
     # 入口文档声明的 Python/Node 下限不得低于 CI 实际实测下限
     errors.extend(find_version_floor_violations(ROOT, ci_text))

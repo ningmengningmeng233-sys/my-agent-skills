@@ -1,8 +1,6 @@
 ---
 name: media-assembly
-description: '当用户手上已经是分镜/镜头组（storyboard.json 或逐镜清单），要「合成成片」「出片」「跑成片」「分镜转成片」「视频渲染」「TTS 配音对齐」「剪映草稿」「口型同步」「逐镜工单」「render_plan」「重跑失败镜头」「短剧最后一英里」时使用本技能：交付物是逐镜工单 render_plan.json 与成片，本技能并接管 storyboard 让渡的口型决策（lip_sync_owner: 成片合成）。 症状词「BLOCKED-CRED」「failed_items」「succeeded=0 当故障」「桩产物当真片」「storyboard 退出码 2」「TTS 时长漂移」「画外音+字幕降级」同样应触发。 不适用：还没有分镜/镜头组之前的写戏改台词与剧本质量门（归小说转短剧）、分镜拆解（上游 novel-storyboard）、资产提取（资产提取技能）、H3/分镜等视频提示词编写（MiniMaxH3提示词）、真实平台视频生成（需外部凭据）。
-
-  '
+description: 当用户已有分镜/镜头组（storyboard.json 或逐镜清单）要组装成片时使用：「合成成片」「出片」「分镜转成片」「TTS配音对齐」「剪映草稿」「口型同步」「逐镜工单」「render_plan」「重跑失败镜头」「桩产物」「短剧最后一英里」。不适用：写戏改台词与剧本质量门（归小说转短剧）、资产提取或 H3 提示词。
 license: MIT
 compatibility: Python >= 3.12；离线对账与演练零外部依赖，真实渲染需配置视频/TTS 服务与 FFmpeg
 metadata:

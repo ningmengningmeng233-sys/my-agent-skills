@@ -1,0 +1,69 @@
+{
+  "skill_name": "asset-extract",
+  "evals": [
+    {
+      "prompt": "帮我从这本古风小说里提取人物、场景、道具、服装四类资产并生成全局资产登记表",
+      "should_trigger": true
+    },
+    {
+      "prompt": "对这部剧本做资产反推，给每个角色分配永不漂移的固定ID和国漫3D资产提示词",
+      "should_trigger": true
+    },
+    {
+      "prompt": "给女主设计三套符合时代背景的服饰标准和穿搭方案，记进资产库",
+      "should_trigger": true
+    },
+    {
+      "prompt": "上次小说资产提取跑到一半中断了，帮我断点续跑并追更最新导入的10章资产",
+      "should_trigger": true
+    },
+    {
+      "prompt": "完整性检查报了资产雷同和关系冲突，帮我修复重生成角色资产卡片",
+      "should_trigger": true
+    },
+    {
+      "prompt": "生成的国漫3D人物资产提示词画风不对、审美不好，帮我优化重生成并出立绘审图",
+      "should_trigger": true
+    },
+    {
+      "prompt": "资产库报STYLE_MISMATCH和签发失败、参考图哈希不符，帮我排查修复并生成交付清单",
+      "should_trigger": true
+    },
+    {
+      "prompt": "帮我把旧版小说资产库做一次备份、状态体检和资产迁移",
+      "should_trigger": true
+    },
+    {
+      "prompt": "帮我写一份公司固定资产盘点Excel登记表模板",
+      "should_trigger": false
+    },
+    {
+      "prompt": "帮我写一条电商化妆品广告海报的通用生图提示词",
+      "should_trigger": false
+    },
+    {
+      "prompt": "把这本小说改写成15集带节奏钩子的短剧分集剧本",
+      "should_trigger": false
+    },
+    {
+      "prompt": "把分镜表转成MiniMax Hailuo H3视频提示词并做静态审计",
+      "should_trigger": false
+    },
+    {
+      "prompt": "手上已经有storyboard.json和资产账本了，帮我合成成片并配音对齐",
+      "should_trigger": false
+    },
+    {
+      "prompt": "把这本百万字小说导入小说索引库，查询某个伏笔在哪一章",
+      "should_trigger": false
+    },
+    {
+      "prompt": "把这份日系小说稿改写成中国网文",
+      "should_trigger": false
+    },
+    {
+      "prompt": "把这篇小说稿件去一下AI味",
+      "should_trigger": false
+    }
+  ]
+}

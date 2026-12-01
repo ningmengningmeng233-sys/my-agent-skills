@@ -1,6 +1,6 @@
 ---
 name: skill-optimization
-description: 当用户明确要求代码瘦身或结构优化，或当前任务涉及跨模块修改、复杂调用链、影响面不明、大型重构、God Class 拆分、模块解耦、长期 AI 开发膨胀、大量重复 helper/wrapper/abstraction、大量新增文件/接口/依赖时使用。不适用：改文案、颜色或简单 UI；单个明确函数的小修复；小脚本、Demo、PoC、高速原型期；简单配置修改；以及修 Bug 时顺手做全仓优化。
+description: 当用户要求对膨胀代码库做有证据、先审批的安全代码瘦身或结构优化时使用：「代码瘦身」「结构优化」「膨胀审计」「清理死代码」「冗余抽象」「过度工程」「God Class 拆分」「模块解耦」。不适用：改文案颜色、单函数小修、简单配置、小脚本原型或文章去 AI 味。
 license: Proprietary
 compatibility: 无额外运行时依赖，兼容 Claude Code / Codex / Antigravity 等支持 SKILL.md 的客户端
 metadata:

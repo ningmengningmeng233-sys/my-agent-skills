@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-01T11:59:51.349486+00:00",
-  "git_tracked_files": 2671,
-  "repo_bytes_tracked": 35614302,
+  "generated_at": "2026-12-01T12:18:21.250142+00:00",
+  "git_tracked_files": 2691,
+  "repo_bytes_tracked": 35691035,
   "totals": {
-    "description_chars": 4784,
+    "description_chars": 2578,
     "py_lines": 249840,
     "test_functions": 4429
   },
@@ -11,178 +11,178 @@
     {
       "id": "asset-extract",
       "folder": "skills/asset-extract",
-      "skill_md_lines": 200,
-      "description_chars": 494,
+      "skill_md_lines": 198,
+      "description_chars": 171,
       "py_files": 91,
       "py_lines": 29069,
       "test_functions": 1827,
-      "package_bytes": 4544324,
-      "git_tracked_files": 783
+      "package_bytes": 4545867,
+      "git_tracked_files": 784
     },
     {
       "id": "bilibili-auto-transcript",
       "folder": "skills/bilibili-transcript",
       "skill_md_lines": 164,
-      "description_chars": 303,
+      "description_chars": 173,
       "py_files": 28,
       "py_lines": 8238,
       "test_functions": 450,
-      "package_bytes": 663763,
-      "git_tracked_files": 81
+      "package_bytes": 665889,
+      "git_tracked_files": 82
     },
     {
       "id": "douyin-auto-transcript",
       "folder": "skills/douyin-auto-transcript",
       "skill_md_lines": 161,
-      "description_chars": 311,
+      "description_chars": 158,
       "py_files": 50,
       "py_lines": 12505,
       "test_functions": 741,
-      "package_bytes": 1053058,
-      "git_tracked_files": 123
+      "package_bytes": 1055171,
+      "git_tracked_files": 124
     },
     {
       "id": "dramacraft",
       "folder": "skills/dramacraft",
       "skill_md_lines": 177,
-      "description_chars": 316,
+      "description_chars": 155,
       "py_files": 20,
       "py_lines": 6545,
       "test_functions": 445,
-      "package_bytes": 2750542,
-      "git_tracked_files": 170
+      "package_bytes": 2752632,
+      "git_tracked_files": 171
     },
     {
       "id": "jp-novel-localization",
       "folder": "skills/jp-novel-localization",
       "skill_md_lines": 193,
-      "description_chars": 306,
+      "description_chars": 144,
       "py_files": 79,
       "py_lines": 22874,
       "test_functions": 85,
-      "package_bytes": 1768651,
-      "git_tracked_files": 209
+      "package_bytes": 1770681,
+      "git_tracked_files": 210
     },
     {
       "id": "knowledge-index",
       "folder": "skills/knowledge-index",
-      "skill_md_lines": 147,
-      "description_chars": 320,
+      "skill_md_lines": 145,
+      "description_chars": 174,
       "py_files": 29,
       "py_lines": 9809,
       "test_functions": 36,
-      "package_bytes": 590300,
-      "git_tracked_files": 71
+      "package_bytes": 592335,
+      "git_tracked_files": 72
     },
     {
       "id": "lemon-thinking",
       "folder": "skills/lemon-thinking",
       "skill_md_lines": 102,
-      "description_chars": 384,
+      "description_chars": 176,
       "py_files": 0,
       "py_lines": 0,
       "test_functions": 7,
-      "package_bytes": 464136,
-      "git_tracked_files": 86
+      "package_bytes": 466016,
+      "git_tracked_files": 87
     },
     {
       "id": "lieflat-less-ai-tone",
       "folder": "skills/lieflat-less-ai-tone",
       "skill_md_lines": 94,
-      "description_chars": 316,
+      "description_chars": 151,
       "py_files": 27,
       "py_lines": 17189,
       "test_functions": 15,
-      "package_bytes": 1224501,
-      "git_tracked_files": 55
+      "package_bytes": 1226468,
+      "git_tracked_files": 56
     },
     {
       "id": "media-assembly",
       "folder": "skills/media-assembly",
-      "skill_md_lines": 118,
-      "description_chars": 432,
+      "skill_md_lines": 116,
+      "description_chars": 160,
       "py_files": 9,
       "py_lines": 1591,
       "test_functions": 86,
-      "package_bytes": 183862,
-      "git_tracked_files": 43
+      "package_bytes": 185720,
+      "git_tracked_files": 44
     },
     {
       "id": "minimax-h3-craft",
       "folder": "skills/minimax-h3-craft",
       "skill_md_lines": 117,
-      "description_chars": 442,
+      "description_chars": 183,
       "py_files": 32,
       "py_lines": 9653,
       "test_functions": 614,
-      "package_bytes": 1410138,
-      "git_tracked_files": 218
+      "package_bytes": 1411928,
+      "git_tracked_files": 219
     },
     {
       "id": "novel-index",
       "folder": "skills/novel-index",
-      "skill_md_lines": 74,
-      "description_chars": 115,
+      "skill_md_lines": 72,
+      "description_chars": 139,
       "py_files": 19,
       "py_lines": 5513,
       "test_functions": 77,
-      "package_bytes": 468088,
-      "git_tracked_files": 70
+      "package_bytes": 470559,
+      "git_tracked_files": 71
     },
     {
       "id": "rtk-token-reducer",
       "folder": "skills/rtk-token-reducer",
       "skill_md_lines": 52,
-      "description_chars": 142,
+      "description_chars": 185,
       "py_files": 5,
       "py_lines": 691,
       "test_functions": 17,
-      "package_bytes": 64430,
-      "git_tracked_files": 15
+      "package_bytes": 66645,
+      "git_tracked_files": 16
     },
     {
       "id": "skill-optimization",
       "folder": "skills/skill-optimization",
       "skill_md_lines": 105,
-      "description_chars": 195,
+      "description_chars": 129,
       "py_files": 0,
       "py_lines": 0,
       "test_functions": 3,
-      "package_bytes": 34601,
-      "git_tracked_files": 8
+      "package_bytes": 36958,
+      "git_tracked_files": 9
     },
     {
       "id": "tg-transcript",
       "folder": "skills/tg-transcript",
       "skill_md_lines": 61,
-      "description_chars": 206,
+      "description_chars": 155,
       "py_files": 11,
       "py_lines": 12701,
       "test_functions": 12,
-      "package_bytes": 838855,
-      "git_tracked_files": 23
+      "package_bytes": 841093,
+      "git_tracked_files": 24
     },
     {
       "id": "transcript-index",
       "folder": "skills/knowledge-transcript-index",
-      "skill_md_lines": 69,
-      "description_chars": 378,
+      "skill_md_lines": 67,
+      "description_chars": 177,
       "py_files": 10,
       "py_lines": 2134,
       "test_functions": 9,
-      "package_bytes": 144012,
-      "git_tracked_files": 36
+      "package_bytes": 145853,
+      "git_tracked_files": 37
     },
     {
       "id": "universal-memory-hub",
       "folder": "skills/universal-memory-hub",
       "skill_md_lines": 59,
-      "description_chars": 124,
+      "description_chars": 148,
       "py_files": 175,
       "py_lines": 111328,
       "test_functions": 5,
-      "package_bytes": 18985376,
-      "git_tracked_files": 614
+      "package_bytes": 18987970,
+      "git_tracked_files": 615
     }
   ]
 }

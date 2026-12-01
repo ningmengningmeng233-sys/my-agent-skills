@@ -1,0 +1,69 @@
+{
+  "skill_name": "rtk-token-reducer",
+  "evals": [
+    {
+      "prompt": "查一下今天终端命令输出经rtk一共帮我压缩了多少token",
+      "should_trigger": true
+    },
+    {
+      "prompt": "刚才跑全量测试的bash输出是不是被rtk裁掉了？帮我取回被省略的完整原文",
+      "should_trigger": true
+    },
+    {
+      "prompt": "帮我临时关掉rtk钩子，等会排查完报错再重新启用",
+      "should_trigger": true
+    },
+    {
+      "prompt": "这条自定义构建命令每次输出太长，帮我把它的rtk压缩规则固化下来",
+      "should_trigger": true
+    },
+    {
+      "prompt": "从rtk的spool回溯目录里把刚才那次pytest报错的原始完整日志调出来",
+      "should_trigger": true
+    },
+    {
+      "prompt": "检查一下本机Qoder CLI里的rtk-token-reducer扩展状态和过滤器版本",
+      "should_trigger": true
+    },
+    {
+      "prompt": "看一下rtk最近的压缩统计报表，哪些命令省的token最多",
+      "should_trigger": true
+    },
+    {
+      "prompt": "调用 rtk-token-reducer 诊断为什么刚才git diff输出没有触发压缩",
+      "should_trigger": true
+    },
+    {
+      "prompt": "帮我把这篇5000字文章浓缩成300字摘要省点字数",
+      "should_trigger": false
+    },
+    {
+      "prompt": "帮我把这个臃肿的Python代码仓库瘦身重构一下",
+      "should_trigger": false
+    },
+    {
+      "prompt": "帮我安装UMH全局共享记忆让多客户端同步上下文",
+      "should_trigger": false
+    },
+    {
+      "prompt": "把这批抖音视频链接转成文字稿",
+      "should_trigger": false
+    },
+    {
+      "prompt": "把这篇稿件里的AI味去掉",
+      "should_trigger": false
+    },
+    {
+      "prompt": "用柠檬思考推进这个新功能的研发流程",
+      "should_trigger": false
+    },
+    {
+      "prompt": "把这本小说拆成10集短剧分集剧本",
+      "should_trigger": false
+    },
+    {
+      "prompt": "给这本技术书建本地知识索引库",
+      "should_trigger": false
+    }
+  ]
+}

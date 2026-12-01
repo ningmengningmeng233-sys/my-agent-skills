@@ -1,0 +1,69 @@
+{
+  "skill_name": "knowledge-index",
+  "evals": [
+    {
+      "prompt": "我手头有3本50万字的工程造价教材，帮我建知识索引库，以后问答必须句句带文件名和行号引用",
+      "should_trigger": true
+    },
+    {
+      "prompt": "把这20份独立的Markdown课程笔记作为独立文档集入库，方便按主题精准溯源",
+      "should_trigger": true
+    },
+    {
+      "prompt": "查一下我的知识库里关于风险准备金的三种计算口径分别出自哪份文件哪一行",
+      "should_trigger": true
+    },
+    {
+      "prompt": "这本专业手册源文件更新了两章，帮我追更知识索引并校准行号",
+      "should_trigger": true
+    },
+    {
+      "prompt": "给我的知识库做一次全库体检，排查一下行号对不上和段索引不匹配的问题",
+      "should_trigger": true
+    },
+    {
+      "prompt": "把知识库里那篇过时的旧报告做单篇删除，顺便把另一份资料重命名",
+      "should_trigger": true
+    },
+    {
+      "prompt": "启动本地知识库的Web控制台，我想可视化检索文档里的原句出处",
+      "should_trigger": true
+    },
+    {
+      "prompt": "把我之前旧版本的知识库目录迁移到新版结构，保留全部原文和书导航",
+      "should_trigger": true
+    },
+    {
+      "prompt": "导入一部180万字的仙侠连载小说，帮我查配角伏笔并用作者的笔法续写一章",
+      "should_trigger": false
+    },
+    {
+      "prompt": "查一下我Obsidian目录里B站视频转录TXT库谁讲过价值投资",
+      "should_trigger": false
+    },
+    {
+      "prompt": "帮我把这个B站长视频链接先转录成TXT文字稿",
+      "should_trigger": false
+    },
+    {
+      "prompt": "把这段800字的产品介绍去一下AI味，说人话",
+      "should_trigger": false
+    },
+    {
+      "prompt": "把这本小说改编成10集都市悬疑短剧分集剧本",
+      "should_trigger": false
+    },
+    {
+      "prompt": "帮我从这本古风小说里反推所有主要人物的外貌、服饰和场景资产表",
+      "should_trigger": false
+    },
+    {
+      "prompt": "把我机翻出来的日系轻小说第3章改写成地道中国网文",
+      "should_trigger": false
+    },
+    {
+      "prompt": "帮我用柠檬思考总控一下这个新功能的开发流程",
+      "should_trigger": false
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 ---
 name: rtk-token-reducer
-description: 检查与操作 RTK Token Reducer 扩展：bash 输出进上下文前经 rtk 压缩、原文 spool 回溯、压缩统计与自学规则。当用户问「压缩了多少 token」「bash 输出被裁了吗」「取回被省略的原文」「关掉/启用 rtk 钩子」「把这条命令的压缩规则固化」时使用。
+description: 当用户检查或操作 RTK Token Reducer 终端输出压缩扩展时使用：「压缩了多少 token」「bash 输出被裁了吗」「取回被省略原文」「关掉/启用 rtk 钩子」「固化压缩规则」「spool 回溯」「Qoder CLI 过滤器」。不适用：文章摘要、代码仓库瘦身（skill-optimization）或跨端记忆（universal-memory-hub）。
 license: Proprietary
 compatibility: Python >= 3.12，PATH 中需有 rtk CLI（面向 Qoder CLI 钩子）
 metadata:

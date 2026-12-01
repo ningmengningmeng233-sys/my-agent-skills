@@ -1,6 +1,6 @@
 ---
 name: minimax-h3-craft
-description: 当用户要为 MiniMax Hailuo H3（海螺视频，含 H3-Max、H3-Max-Turbo）编写、路由或严格审计工业级视频提示词时使用本技能；点名 H3 平台并要求模式裁决（T2V/I2V/文生视频/图生视频/首尾帧/尾帧生视频/Ref2VA 多模态参考，别名 t2v、i2v、fl2v、first-last-frame、l2v、multimodal）、要求审计凭证、短剧连续生产或 Mode A 写实/Mode B 国漫 3D CG 画风锁、英文官方六字段与 ComfyUI 节点格式时同样触发。触发词「H3」「海螺视频」「Hailuo」「工业级提示词」「提示词审计」「视频提示词」「分镜表转提示词」「六段式」「关键帧提示词」「NOT_RUN 凭证」「虚假 PASS 拦截」「提示词不生效」。不适用：小说转剧本、资产提取等上游工序（另有独立技能）；Seedance、可灵、即梦等非 MiniMax H3 平台的通用视频提示词各有专用技能，除非用户点名 H3/海螺，不抢占。
+description: 当用户要为 MiniMax Hailuo H3（海螺视频/H3-Max）编写或审计视频提示词时使用：「H3」「海螺视频」「Hailuo」「H3提示词审计」「模式裁决」「分镜表转提示词」「Ref2VA」「画风锁」「ComfyUI」。不适用：小说转剧本（dramacraft）、资产提取（asset-extract）、Seedance/可灵/即梦、静帧海报或视频转文字。
 license: Proprietary
 compatibility: Python >= 3.12；离线提示词审计无需外网，真实出片需外部视频平台账号
 metadata:

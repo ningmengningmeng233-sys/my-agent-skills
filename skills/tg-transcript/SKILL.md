@@ -1,6 +1,6 @@
 ---
 name: tg-transcript
-description: 当用户要导出、归档、续跑或整理 Telegram 数据时使用：按用户选择分段导出聊天与附件（tdl）、归一化已有的 tdl 或 Telegram Desktop JSON 导出、在本地归档上做全文检索与阅读、生成脱敏后的可分享副本、做增量更新、保存与调用常用方案。也可用于回答「归档跑到哪了／为什么没跑完」。不适用：导出 ZCode 或 AI 会话记录本身、向 Telegram 发送消息或做任何写回账号的操作。
+description: 当用户要导出、归档、增量更新或整理 Telegram 群聊/频道聊天记录与附件时使用：「导出 Telegram」「TG 归档」「tdl」「Telegram Desktop JSON」「归档跑到哪了」「脱敏分享副本」「全文检索」。不适用：发消息或写回账号、导出 ZCode/AI 会话记录、B站/抖音视频转文字。
 license: Proprietary
 compatibility: Python >= 3.12；在线导出需 tdl CLI 与本地 Telegram 会话，离线导入仅需 Python
 metadata:

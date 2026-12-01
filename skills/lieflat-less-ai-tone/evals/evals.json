@@ -1,0 +1,69 @@
+{
+  "skill_name": "lieflat-less-ai-tone",
+  "evals": [
+    {
+      "prompt": "这篇公众号初稿AI味太重了，满篇不仅如此综上所述，帮我去AI味",
+      "should_trigger": true
+    },
+    {
+      "prompt": "这段项目汇报读起来一股模型腔像机器人写的，帮我清理模板化表达说人话",
+      "should_trigger": true
+    },
+    {
+      "prompt": "我有一整本AI写的小说稿太模板化了，帮我逐章去AI味，不要改事实和剧情",
+      "should_trigger": true
+    },
+    {
+      "prompt": "用Audit模式审查一下这段中文稿件里有哪些AI腔和伪文艺表达，先别直接改原文",
+      "should_trigger": true
+    },
+    {
+      "prompt": "对这个Markdown文件做去AI味改写（File模式），落盘前保留原稿备份",
+      "should_trigger": true
+    },
+    {
+      "prompt": "帮我用Embedded模式清理这段文本里的GPT腔，只输出改写后的纯正文",
+      "should_trigger": true
+    },
+    {
+      "prompt": "这篇文章里翻案腔和顿号罗列过密太像AI写的，帮我按保守力度微调一下",
+      "should_trigger": true
+    },
+    {
+      "prompt": "调用 lieflat-less-ai-tone 审查这份中英混排技术稿里的机器人感",
+      "should_trigger": true
+    },
+    {
+      "prompt": "帮我把这份日系轻小说机翻中文稿做中国化改写，去掉日式翻译腔并走审批合并",
+      "should_trigger": false
+    },
+    {
+      "prompt": "帮我把这段英文技术文档翻译成通顺的中文",
+      "should_trigger": false
+    },
+    {
+      "prompt": "请帮我把这篇5000字报告总结成300字核心摘要",
+      "should_trigger": false
+    },
+    {
+      "prompt": "核查一下这篇文章里引用的2025年GDP数据是不是真的",
+      "should_trigger": false
+    },
+    {
+      "prompt": "帮我从零写一篇关于新能源汽车保养的干货文章",
+      "should_trigger": false
+    },
+    {
+      "prompt": "帮我给这个Python仓库做代码瘦身，删掉冗余的抽象层",
+      "should_trigger": false
+    },
+    {
+      "prompt": "把这本小说改写成10集短剧分集剧本",
+      "should_trigger": false
+    },
+    {
+      "prompt": "帮我解释一下什么是数据库的MVCC并发控制机制",
+      "should_trigger": false
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "skill_name": "universal-memory-hub",
+  "evals": [
+    {
+      "prompt": "帮我安装并初始化UMH全局共享记忆，让本机的Cherry、Codex、Qoder共用同一份记忆",
+      "should_trigger": true
+    },
+    {
+      "prompt": "把我的ZCode和MiniMax客户端接入本地UMH共享记忆总站，先跑自检再写入测试记忆",
+      "should_trigger": true
+    },
+    {
+      "prompt": "在UMH里有一批待审核的候选记忆，帮我查看清单并做accept或reject裁决",
+      "should_trigger": true
+    },
+    {
+      "prompt": "切到另一个客户端后，帮我跨端召回之前存进UMH的项目规范和个人偏好记忆",
+      "should_trigger": true
+    },
+    {
+      "prompt": "帮我给本地 ~/.umh 共享记忆库做一次完整备份，或者从昨天的备份恢复",
+      "should_trigger": true
+    },
+    {
+      "prompt": "我刚才误存了一条错误的偏好进UMH全局记忆，帮我撤销遗忘掉那条节点",
+      "should_trigger": true
+    },
+    {
+      "prompt": "帮我检查UMH本地共享记忆服务的运行状态，排查一下为什么某客户端连不上",
+      "should_trigger": true
+    },
+    {
+      "prompt": "调用 universal-memory-hub 帮我把DSH客户端安全接入并核验信任回执",
+      "should_trigger": true
+    },
+    {
+      "prompt": "帮我把这本50万字的金融教材建成带行号引用的本地知识索引库",
+      "should_trigger": false
+    },
+    {
+      "prompt": "把这部180万字玄幻小说导入小说索引库，追查伏笔和人物出场",
+      "should_trigger": false
+    },
+    {
+      "prompt": "导出我Telegram群聊的历史记录做本地归档检索",
+      "should_trigger": false
+    },
+    {
+      "prompt": "帮我写一篇关于人工智能记忆机制的科普公众号文章",
+      "should_trigger": false
+    },
+    {
+      "prompt": "这段文案AI味太重了帮我清理一下",
+      "should_trigger": false
+    },
+    {
+      "prompt": "检查一下刚才跑pytest终端被rtk压缩省了多少token",
+      "should_trigger": false
+    },
+    {
+      "prompt": "帮我把这个B站视频转成文字稿",
+      "should_trigger": false
+    },
+    {
+      "prompt": "把这本小说改写成短剧剧本",
+      "should_trigger": false
+    }
+  ]
+}

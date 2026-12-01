@@ -1,0 +1,69 @@
+{
+  "skill_name": "media-assembly",
+  "evals": [
+    {
+      "prompt": "我手上已经有storyboard.json分镜和资产账本了，帮我生成逐镜工单render_plan并合成成片",
+      "should_trigger": true
+    },
+    {
+      "prompt": "跑一下短剧最后一英里成片合成：先做分镜、配音和资产三表对账，再离线演练出片",
+      "should_trigger": true
+    },
+    {
+      "prompt": "成片合成阶段报BLOCKED-CRED和failed_items，帮我重跑失败镜头别拖垮整集",
+      "should_trigger": true
+    },
+    {
+      "prompt": "做一下TTS配音对齐和口型同步决策，排查一下TTS时长漂移和画外音+字幕降级",
+      "should_trigger": true
+    },
+    {
+      "prompt": "把这份分镜清单转成剪映草稿或者用FFmpeg把视频和配音组装成可播放成片",
+      "should_trigger": true
+    },
+    {
+      "prompt": "成片渲染日志里出现succeeded=0被误当故障，还有桩产物当真片的风险，帮我核查",
+      "should_trigger": true
+    },
+    {
+      "prompt": "上游交接过来的storyboard退出码2导致无法出片，帮我定位并生成渲染计划",
+      "should_trigger": true
+    },
+    {
+      "prompt": "调用 media-assembly 检查这集短剧的逐镜工单并分阶段执行视频渲染与合成",
+      "should_trigger": true
+    },
+    {
+      "prompt": "我只有一本小说TXT，还没写剧本，先帮我改成10集短剧分集剧本",
+      "should_trigger": false
+    },
+    {
+      "prompt": "帮我从小说正文里提取人物、场景、服饰和道具资产表",
+      "should_trigger": false
+    },
+    {
+      "prompt": "帮我为MiniMax Hailuo H3平台编写和审计这10个镜头的英文视频提示词",
+      "should_trigger": false
+    },
+    {
+      "prompt": "帮我把这条B站视频转录成带摘要的文字稿",
+      "should_trigger": false
+    },
+    {
+      "prompt": "帮我把这段剪辑软件使用说明去掉AI味",
+      "should_trigger": false
+    },
+    {
+      "prompt": "把这批抖音短视频链接批量转文字",
+      "should_trigger": false
+    },
+    {
+      "prompt": "给这个Python后端仓库做代码瘦身和模块解耦",
+      "should_trigger": false
+    },
+    {
+      "prompt": "用柠檬思考推进这个新功能的研发流程",
+      "should_trigger": false
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "skill_name": "knowledge-transcript-index",
+  "evals": [
+    {
+      "prompt": "查一下我Obsidian里的B站转录库，谁讲过护城河分析并把出处列出来",
+      "should_trigger": true
+    },
+    {
+      "prompt": "基于我本地收录的B站视频转录TXT库，归纳比较几位UP主对量化交易的观点并附出处",
+      "should_trigger": true
+    },
+    {
+      "prompt": "我刚用B站转录新收了20篇BV号文稿，帮我更新转录索引和本地向量库",
+      "should_trigger": true
+    },
+    {
+      "prompt": "给我的B站转录TXT索引库检查一下行号引用，同步一次快照",
+      "should_trigger": true
+    },
+    {
+      "prompt": "Obsidian里的B站转录索引台账有点乱，帮我清理或恢复台账",
+      "should_trigger": true
+    },
+    {
+      "prompt": "我的本地转录库里有没有视频提到过电摩锂电池保护板选型？帮我双路召回查一下",
+      "should_trigger": true
+    },
+    {
+      "prompt": "给本地SRC_DIR下带BV号的B站转录文稿建索引并生成校对版",
+      "should_trigger": true
+    },
+    {
+      "prompt": "对比我本地转录库里不同博主怎么讲的AI Agent工作流，句句标清出处",
+      "should_trigger": true
+    },
+    {
+      "prompt": "帮我把这个B站视频链接 https://www.bilibili.com/video/BV1xx 转成TXT文字稿",
+      "should_trigger": false
+    },
+    {
+      "prompt": "上网搜一下全网B站最近有哪些讲Rust入门的高赞公开视频推荐",
+      "should_trigger": false
+    },
+    {
+      "prompt": "把这本60万字的技术专著PDF导入知识索引库做带行号问答",
+      "should_trigger": false
+    },
+    {
+      "prompt": "导入这本200万字言情小说做小说索引，追查男二全部出场章节",
+      "should_trigger": false
+    },
+    {
+      "prompt": "帮我总结一下我粘贴在聊天框里的这3000字新闻稿",
+      "should_trigger": false
+    },
+    {
+      "prompt": "把这10条抖音短视频链接批量转成文字稿",
+      "should_trigger": false
+    },
+    {
+      "prompt": "导出我的Telegram群聊记录做本地全文检索归档",
+      "should_trigger": false
+    },
+    {
+      "prompt": "把这篇文字里的AI味清一下",
+      "should_trigger": false
+    }
+  ]
+}

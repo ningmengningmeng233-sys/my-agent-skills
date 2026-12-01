@@ -1,0 +1,69 @@
+{
+  "skill_name": "tg-transcript",
+  "evals": [
+    {
+      "prompt": "帮我导出这个Telegram技术交流群最近三个月的聊天记录和PDF附件",
+      "should_trigger": true
+    },
+    {
+      "prompt": "用tdl按日期分段归档我的Telegram频道消息，只抓文档和文字",
+      "should_trigger": true
+    },
+    {
+      "prompt": "我手里已经有Telegram Desktop导出的result.json，帮我离线归一化整理成可读归档",
+      "should_trigger": true
+    },
+    {
+      "prompt": "上次Telegram群聊归档增量更新跑到一半断了，帮我续跑并查查为什么没跑完",
+      "should_trigger": true
+    },
+    {
+      "prompt": "在本地已经归档的TG群聊记录里做全文检索，找出所有讨论税务筹划的发言",
+      "should_trigger": true
+    },
+    {
+      "prompt": "把这份Telegram群聊本地归档生成一份脱敏后的可分享副本，隐藏成员手机号和ID",
+      "should_trigger": true
+    },
+    {
+      "prompt": "帮我把常用的TG频道导出范围保存成一个方案，下次直接调用做增量更新",
+      "should_trigger": true
+    },
+    {
+      "prompt": "看一下我上次那个Telegram导出任务归档跑到哪了，还有多少附件没下完",
+      "should_trigger": true
+    },
+    {
+      "prompt": "帮我往这个Telegram群里自动定时发送一条每日早报消息",
+      "should_trigger": false
+    },
+    {
+      "prompt": "帮我把这条B站视频转录成带AI摘要的TXT文字稿",
+      "should_trigger": false
+    },
+    {
+      "prompt": "把这10条抖音分享链接批量提取口播逐字稿",
+      "should_trigger": false
+    },
+    {
+      "prompt": "把我的AI对话会话记录和ZCode聊天记录导出备份一下",
+      "should_trigger": false
+    },
+    {
+      "prompt": "给这批20份Markdown行业研报建知识索引库，支持带行号溯源问答",
+      "should_trigger": false
+    },
+    {
+      "prompt": "帮我把这台电脑的Codex和Cherry Studio本地记忆打通共享",
+      "should_trigger": false
+    },
+    {
+      "prompt": "把这个项目里冗余的重复代码安全瘦身一下",
+      "should_trigger": false
+    },
+    {
+      "prompt": "这段聊天纪要AI味太重了，帮我去掉模板腔",
+      "should_trigger": false
+    }
+  ]
+}

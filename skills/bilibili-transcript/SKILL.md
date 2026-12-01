@@ -1,6 +1,6 @@
 ---
 name: bilibili-transcript
-description: 当用户要转录B站视频、提取字幕或转文字时使用本技能：单链接（含 ?p=N 分P）、多P、收藏夹批量、断点续跑批次、补摘要、双TXT交付、校正转录文本、证据校正、归档补录、换机入库；用户报告 CC字幕为空、没有字幕、AI字幕不可用、退回 Whisper、HTTP Error 412、-352 风控限速、登录态失效批次暂停、超长音频显存不足本机不可转、搬迁后 venv 启动器静默烧队列 这类症状同样适用。CC字幕/AI字幕/faster-whisper 三级自动降级，自动写 SQLite 与 AI 摘要。不适用：给长篇专著/独立文档建索引库、带文件名行号引用的问答（归「知识库转录」技能）、通用视频下载。
+description: 当用户把 B站单视频（bilibili.com/video）、?p=N 多P课程或收藏夹转录成文字稿时使用：「B站视频转录」「提取字幕」「多P批量」「收藏夹转录」「断点续跑」「登录态暂停」「412/-352限速」「证据校正」「归档补录」「Whisper」。不适用：仅下载 MP4、本地转录库检索（归知识转录索引）、专著建库（归知识库转录）或抖音。
 license: Proprietary
 compatibility: Python >= 3.12，FFmpeg/FFprobe；字幕不可用时回退本地 faster-whisper 语音识别
 metadata:

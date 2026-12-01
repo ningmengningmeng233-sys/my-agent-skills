@@ -1,0 +1,69 @@
+{
+  "skill_name": "minimax-h3-craft",
+  "evals": [
+    {
+      "prompt": "帮我把这份分镜表写成符合MiniMax Hailuo H3-Max规范的英文六字段视频提示词",
+      "should_trigger": true
+    },
+    {
+      "prompt": "针对海螺视频H3平台做一下模式裁决，这几个镜头该走T2V、I2V还是首尾帧FL2V？",
+      "should_trigger": true
+    },
+    {
+      "prompt": "严格审计这批MiniMax H3视频提示词，提交付费渲染前先拦住废片并出审计凭证",
+      "should_trigger": true
+    },
+    {
+      "prompt": "按Mode B国漫3D CG画风锁编写这5个短剧连续镜头的关键帧和H3提示词",
+      "should_trigger": true
+    },
+    {
+      "prompt": "这组海螺视频Ref2VA多模态参考提示词生成后不生效，帮我查规则违例",
+      "should_trigger": true
+    },
+    {
+      "prompt": "为什么我的H3审计报告显示NOT_RUN凭证，怎么防止虚假PASS拦截失效？",
+      "should_trigger": true
+    },
+    {
+      "prompt": "把这几条镜头提示词转换成MiniMax H3适用的ComfyUI节点格式并校验时长口型",
+      "should_trigger": true
+    },
+    {
+      "prompt": "帮我核对H3-Max和H3-Max-Turbo各自支持哪些模式与分辨率，别写错白烧抽卡费",
+      "should_trigger": true
+    },
+    {
+      "prompt": "帮我写一段Seedance 2.0平台的写实电影视频提示词",
+      "should_trigger": false
+    },
+    {
+      "prompt": "把这本小说先改写成10集短剧分集剧本",
+      "should_trigger": false
+    },
+    {
+      "prompt": "从这本小说里反推所有主要人物的服装、道具和场景资产登记表",
+      "should_trigger": false
+    },
+    {
+      "prompt": "我已经有storyboard.json和素材了，帮我做三表对账并合成成片",
+      "should_trigger": false
+    },
+    {
+      "prompt": "帮我写一组Midjourney静帧海报画图提示词，和视频无关",
+      "should_trigger": false
+    },
+    {
+      "prompt": "帮我把这篇技术稿件去掉AI味",
+      "should_trigger": false
+    },
+    {
+      "prompt": "把这个B站海螺视频教程转成文字稿",
+      "should_trigger": false
+    },
+    {
+      "prompt": "用柠檬思考帮我规划一下这个前端组件的重构工单",
+      "should_trigger": false
+    }
+  ]
+}

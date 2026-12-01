@@ -1,0 +1,69 @@
+{
+  "skill_name": "jp-novel-localization",
+  "evals": [
+    {
+      "prompt": "把这份中文日系轻小说机翻初稿做中国化改写，去掉日式翻译腔和台版腔",
+      "should_trigger": true
+    },
+    {
+      "prompt": "继续改写这部日系小说的第7章，走rewrite/check/approve/merge章节流水线",
+      "should_trigger": true
+    },
+    {
+      "prompt": "帮我做一次日系小说本地化审查，看看有没有必替换词残留和人名串味",
+      "should_trigger": true
+    },
+    {
+      "prompt": "日系小说本地化工作区里第4章状态是passed但merge不了，帮我查一下原因",
+      "should_trigger": true
+    },
+    {
+      "prompt": "帮我把这段充满「如此这般」「竟然会是这样的吗」的日系网文改得像地道中国网文",
+      "should_trigger": true
+    },
+    {
+      "prompt": "跑日系小说本地化流水线时提示缺少盲审结论和确认来源字段，帮我修复",
+      "should_trigger": true
+    },
+    {
+      "prompt": "这份日系轻小说本地化改写报了PromptBudgetExceeded，帮我切分处理",
+      "should_trigger": true
+    },
+    {
+      "prompt": "把已经逐章审批通过的10章日系小说本地化定稿安全合并成整本",
+      "should_trigger": true
+    },
+    {
+      "prompt": "我有一份纯日文原文的轻小说TXT，请帮我从日文直接翻译成中文",
+      "should_trigger": false
+    },
+    {
+      "prompt": "这篇我自己用AI写的中文公众号文章AI味太重，帮我去AI味",
+      "should_trigger": false
+    },
+    {
+      "prompt": "导入这本玄幻小说建小说索引库，仿照作者文风续写番外",
+      "should_trigger": false
+    },
+    {
+      "prompt": "把这本小说改编成15集短剧分集剧本和分镜表",
+      "should_trigger": false
+    },
+    {
+      "prompt": "从这本轻小说里提取人物外貌、服装和场景资产表",
+      "should_trigger": false
+    },
+    {
+      "prompt": "给这本技术书建知识索引库，回答带行号出处",
+      "should_trigger": false
+    },
+    {
+      "prompt": "把这条B站动漫解说视频转成文字稿",
+      "should_trigger": false
+    },
+    {
+      "prompt": "这段代码太臃肿了帮我重构瘦身",
+      "should_trigger": false
+    }
+  ]
+}
