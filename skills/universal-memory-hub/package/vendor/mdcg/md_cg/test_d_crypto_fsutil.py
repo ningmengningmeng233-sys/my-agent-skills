@@ -332,5 +332,433 @@ class ColdVerifyRecoveryTest(unittest.TestCase):
             self.assertEqual(q.status()["queue_size"], 0)
 
 
+from unittest import mock
+
+
+def _fm(state=None, **extra):
+    fm = dict(extra)
+    if state is not None:
+        fm["verification_state"] = state
+    return {"frontmatter": fm, "content": "", "path": "n.md"}
+
+
+class _StubCG:
+    def __init__(self, nodes):
+        self._nodes = nodes
+        self.root = None
+
+    def get(self, nid):
+        return self._nodes.get(nid)
+
+
+class ColdVerifyProcessBranchesTest(unittest.TestCase):
+    def test_unknown_action_is_rejected_by_process(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            q = coldverify.ColdVerifyQueue(root=tmp)
+            res = q._process(_StubCG({}), {"node_id": "n1", "action": "nope"})
+            self.assertFalse(res["ok"])
+            self.assertEqual(res["error"], "unknown_action")
+
+    def test_reverify_skips_unverified_nodes_without_side_effects(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            q = coldverify.ColdVerifyQueue(root=tmp)
+            from . import trust
+            cg = _StubCG({"n1": _fm(None)})
+            with mock.patch.object(trust, "set_state") as set_state:
+                res = q._process(cg, {"node_id": "n1", "action": "reverify"})
+            self.assertTrue(res["ok"])
+            self.assertEqual(res["skipped"], "unverified_no_action")
+            set_state.assert_not_called()
+            self.assertEqual(q.status()["stats"]["skipped"], 1)
+
+    def test_reverify_transitions_expired_and_reports_change(self):
+        from . import trust
+        with tempfile.TemporaryDirectory() as tmp:
+            q = coldverify.ColdVerifyQueue(root=tmp)
+            cg = _StubCG({"n1": _fm("verified")})
+            seen = {}
+
+            def fake_validity(fm, now=None):
+                return "expired", 0, 1
+
+            def fake_set_state(cg_, nid, dst, **kw):
+                seen["dst"] = dst
+                return {"ok": True, "changed": True}
+
+            with mock.patch.object(trust, "validity", fake_validity), \
+                    mock.patch.object(trust, "set_state", fake_set_state):
+                res = q._process(cg, {"node_id": "n1", "action": "reverify"})
+            self.assertTrue(res["ok"])
+            self.assertEqual(res["new_state"], "expired")
+            self.assertTrue(res["changed"])
+            self.assertEqual(seen["dst"], "expired")
+
+    def test_reverify_transition_rejected_is_reported_as_error(self):
+        from . import trust
+        with tempfile.TemporaryDirectory() as tmp:
+            q = coldverify.ColdVerifyQueue(root=tmp)
+            cg = _StubCG({"n1": _fm("doubted")})
+            with mock.patch.object(trust, "validity",
+                                   lambda fm, now=None: ("expired", 0, 1)), \
+                    mock.patch.object(
+                        trust, "set_state",
+                        lambda *a, **k: {"ok": False, "error": "illegal_transition"}):
+                res = q._process(cg, {"node_id": "n1", "action": "reverify"})
+            self.assertFalse(res["ok"])
+            self.assertIn("transition_rejected", res["error"])
+            self.assertIn("非法迁移", res["detail"])
+            self.assertEqual(q.status()["stats"]["errors"], 1)
+
+    def test_propagate_depth_success_and_failure_states(self):
+        from . import trust
+        with tempfile.TemporaryDirectory() as tmp:
+            q = coldverify.ColdVerifyQueue(root=tmp)
+            with mock.patch.object(trust, "propagate",
+                                   lambda *a, **k: {"ok": True, "updated": 2}):
+                ok = q._process(_StubCG({}), {"node_id": "n1",
+                                              "action": "propagate_depth"})
+            self.assertTrue(ok["ok"])
+            self.assertEqual(ok["propagation"]["updated"], 2)
+
+            with mock.patch.object(trust, "propagate",
+                                   lambda *a, **k: {"ok": False, "degraded": True}):
+                bad = q._process(_StubCG({}), {"node_id": "n2",
+                                               "action": "propagate_depth"})
+            self.assertFalse(bad["ok"])
+            self.assertEqual(q.status()["stats"]["errors"], 1)
+
+    def test_patrol_check_success_and_failure_states(self):
+        from . import trust
+        with tempfile.TemporaryDirectory() as tmp:
+            q = coldverify.ColdVerifyQueue(root=tmp)
+            with mock.patch.object(trust, "patrol", lambda *a, **k: {"ok": True}):
+                ok = q._process(_StubCG({}), {"node_id": "n1",
+                                              "action": "patrol_check"})
+            self.assertTrue(ok["ok"])
+
+            with mock.patch.object(
+                    trust, "patrol",
+                    lambda *a, **k: {"ok": False,
+                                     "dangling": [{"node_id": "n1", "missing": "m"}]}):
+                bad = q._process(_StubCG({}), {"node_id": "n2",
+                                               "action": "patrol_check"})
+            self.assertFalse(bad["ok"])
+            self.assertEqual(bad["patrol"]["dangling"][0]["missing"], "m")
+
+    def test_start_and_stop_worker_roundtrip(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            q = coldverify.ColdVerifyQueue(root=tmp)
+            cg = _StubCG({"n1": _fm("unverified")})
+            worker = q.start_worker(cg, poll_interval=0.05)
+            self.assertTrue(worker.is_alive())
+            self.assertIs(q.start_worker(cg, poll_interval=0.05), worker,
+                          "已在运行的 worker 不得重复启动")
+            self.assertTrue(q.status()["worker_alive"])
+            q.stop_worker(timeout=2.0)
+            self.assertFalse(q.status()["worker_alive"])
+            q.stop_worker()
+
+
+class ColdVerifyModuleEntryTest(unittest.TestCase):
+    def test_default_queue_is_singleton(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            saved = coldverify._DEFAULT
+            coldverify._DEFAULT = None
+            try:
+                first = coldverify.default_queue(root=tmp)
+                self.assertIs(coldverify.default_queue(root=tmp), first)
+            finally:
+                coldverify._DEFAULT = saved
+
+    def test_attach_get_and_enqueue_shortcuts(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            class _CG:
+                root = tmp
+
+            cg = _CG()
+            self.assertIsNone(coldverify.get(cg))
+            q = coldverify.attach(cg)
+            self.assertIs(coldverify.get(cg), q)
+            self.assertIs(coldverify.attach(cg), q, "attach 必须幂等")
+
+            task = coldverify.enqueue(cg, "n1", action="reverify")
+            self.assertEqual(task["node_id"], "n1")
+            self.assertEqual(q.status()["queue_size"], 1)
+
+
+class FsutilDeepBranchesTest(unittest.TestCase):
+    def test_publish_retries_transient_permission_error_then_succeeds(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            src = os.path.join(tmp, "a.tmp")
+            dst = os.path.join(tmp, "a.txt")
+            Path(src).write_text("payload", encoding="utf-8")
+            real_replace = os.replace
+            calls = {"n": 0}
+
+            def flaky(s, d):
+                calls["n"] += 1
+                if calls["n"] < 3:
+                    raise PermissionError("目标被短暂持锁")
+                return real_replace(s, d)
+
+            with mock.patch.object(fsutil, "_RENAME_TRIES", 5), \
+                    mock.patch.object(os, "replace", flaky):
+                fsutil.publish(src, dst)
+            self.assertEqual(calls["n"], 3, "前两次失败后必须重试到成功")
+            self.assertEqual(Path(dst).read_text(encoding="utf-8"), "payload")
+            self.assertFalse(Path(src).exists())
+
+    def test_publish_reraises_after_retries_exhausted(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            src = os.path.join(tmp, "a.tmp")
+            dst = os.path.join(tmp, "a.txt")
+            Path(src).write_text("x", encoding="utf-8")
+
+            def always(s, d):
+                raise PermissionError("永久持锁")
+
+            with mock.patch.object(fsutil, "_RENAME_TRIES", 3), \
+                    mock.patch.object(os, "replace", always):
+                with self.assertRaises(PermissionError):
+                    fsutil._publish(src, dst)
+            self.assertTrue(Path(src).exists(), "失败后临时文件本身不被本函数删")
+
+    def test_count_jsonl_cache_hit_and_incremental_growth(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = os.path.join(tmp, "events.jsonl")
+            Path(p).write_bytes(b"a\nb\n")
+            self.assertEqual(fsutil.count_jsonl(p), 2)
+            self.assertEqual(fsutil.count_jsonl(p), 2, "未变更：命中缓存零 IO")
+            st = os.stat(p)
+            with open(p, "ab") as f:
+                f.write(b"c\n")
+            os.utime(p, ns=(st.st_atime_ns, st.st_mtime_ns + 5_000_000_000))
+            self.assertEqual(fsutil.count_jsonl(p), 3, "只增长：扫增量得新行数")
+
+    def test_count_jsonl_full_rescan_when_mtime_stable(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = os.path.join(tmp, "events.jsonl")
+            Path(p).write_bytes(b"a\n")
+            self.assertEqual(fsutil.count_jsonl(p), 1)
+            st = os.stat(p)
+            with open(p, "ab") as f:
+                f.write(b"b\n")
+            os.utime(p, ns=(st.st_atime_ns, st.st_mtime_ns))
+            self.assertEqual(fsutil.count_jsonl(p), 2, "size 变而 mtime 未变须全量重扫")
+
+    def test_count_jsonl_missing_and_directory_shapes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertEqual(fsutil.count_jsonl(os.path.join(tmp, "none.jsonl")), 0)
+            self.assertEqual(fsutil.count_jsonl(tmp), 0, "目录 open 失败返回 0 不抛")
+
+    def test_atomic_write_durable_path(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = os.path.join(tmp, "durable.txt")
+            fsutil.atomic_write(target, "v\n", durable=True)
+            self.assertEqual(Path(target).read_text(encoding="utf-8"), "v\n")
+
+    def test_sweep_stale_temps_missing_dir_and_ends_mid_line_edges(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            fsutil.sweep_stale_temps(os.path.join(tmp, "nope"), older_than=0)
+            empty = os.path.join(tmp, "empty.jsonl")
+            Path(empty).write_bytes(b"")
+            self.assertFalse(fsutil.ends_mid_line(empty))
+            self.assertFalse(fsutil.ends_mid_line(os.path.join(tmp, "missing")))
+            self.assertEqual(list(fsutil.read_jsonl(os.path.join(tmp, "missing"))), [])
+            mixed = os.path.join(tmp, "mixed.jsonl")
+            Path(mixed).write_text('{"a":1}\n{broken\n\n', encoding="utf-8")
+            self.assertEqual(list(fsutil.read_jsonl(mixed)), [{"a": 1}])
+            self.assertEqual(
+                fsutil.read_jsonl_tail(os.path.join(tmp, "missing"), 0), ([], None))
+
+    def test_bad_payload_rows_are_counted_and_sampled(self):
+        fsutil.reset_nonobject_row_stats()
+        fsutil.note_bad_payload_rows([])
+        self.assertEqual(fsutil.bad_payload_row_stats(), (0, ()))
+        fsutil.note_bad_payload_rows([("src-a", 7, [1, 2]), ("src-b", 8, "x")])
+        count, samples = fsutil.bad_payload_row_stats()
+        self.assertEqual(count, 2)
+        self.assertEqual(samples[0], ("src-a", "7", "list"))
+        self.assertEqual(fsutil.nonobject_row_stats()[0], 2, "载荷坏型并入同一记账面")
+
+    def test_nonobject_sample_cap_is_bounded(self):
+        fsutil.reset_nonobject_row_stats()
+        with mock.patch.object(fsutil, "_NONOBJECT_SAMPLE_CAP", 1):
+            fsutil.note_nonobject_rows([("s", 1, None), ("s", 2, [])])
+        self.assertEqual(len(fsutil.nonobject_row_stats()[1]), 1)
+
+    def test_classify_read_failure_is_fail_closed(self):
+        self.assertEqual(fsutil.classify_read_failure(FileNotFoundError()),
+                         fsutil.READ_FAIL_ABSENT)
+        self.assertEqual(fsutil.classify_read_failure(PermissionError()),
+                         fsutil.READ_FAIL_TRANSIENT)
+        self.assertEqual(fsutil.classify_read_failure(ValueError()),
+                         fsutil.READ_FAIL_TRANSIENT)
+
+    def test_transient_read_failure_bookkeeping_and_reset(self):
+        fsutil.reset_transient_read_stats()
+        self.assertTrue(fsutil.note_transient_read_failure("/x/node.md",
+                                                           PermissionError()))
+        self.assertTrue(fsutil.note_transient_read_failure("/x/node.md", OSError()))
+        count, samples = fsutil.transient_read_stats()
+        self.assertEqual(count, 2)
+        self.assertEqual(samples[0][1], "PermissionError")
+        fsutil.reset_transient_read_stats()
+        self.assertEqual(fsutil.transient_read_stats(), (0, ()))
+
+        with mock.patch.object(fsutil, "_TRANSIENT_READ_WARN_CAP", 0):
+            self.assertFalse(fsutil.note_transient_read_failure("/y", OSError()))
+        with mock.patch.object(fsutil, "_TRANSIENT_READ_SAMPLE_CAP", 1):
+            fsutil.reset_transient_read_stats()
+            fsutil.note_transient_read_failure("/a", OSError())
+            fsutil.note_transient_read_failure("/b", OSError())
+        self.assertEqual(len(fsutil.transient_read_stats()[1]), 1)
+
+    def test_shard_dir_error_carries_machine_readable_fields(self):
+        err = fsutil.ShardDirError("boom", code="E_X", hint="hint", path="/p")
+        self.assertEqual(str(err), "boom")
+        self.assertEqual(err.code, "E_X")
+        self.assertEqual(err.hint, "hint")
+        self.assertEqual(err.path, "/p")
+
+    def test_ensure_shard_dir_creates_reports_and_fails_structured(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            fsutil.reset_shard_dir_stats()
+            fresh = os.path.join(tmp, "fresh")
+            self.assertTrue(fsutil.ensure_shard_dir(fresh, "init"))
+            self.assertEqual(fsutil.shard_dir_stats()[0], 0,
+                             "首建是正常路径，不记账")
+            self.assertFalse(fsutil.ensure_shard_dir(fresh, "append"))
+
+            shutil.rmtree(fresh)
+            self.assertTrue(fsutil.ensure_shard_dir(fresh, "append"))
+            rebuilds, samples, fails, _ = fsutil.shard_dir_stats()
+            self.assertEqual(rebuilds, 1)
+            self.assertEqual(samples[0][1], "append")
+
+            fsutil.note_shard_dir_heal_failure(fresh, "append", None)
+            self.assertGreaterEqual(fsutil.shard_dir_stats()[2], 1)
+            self.assertEqual(fsutil.shard_dir_stats()[3][0][2], "NoneType")
+
+            blocker = os.path.join(tmp, "blocked")
+            Path(blocker).write_text("not a dir", encoding="utf-8")
+            with self.assertRaises(fsutil.ShardDirError) as caught:
+                fsutil.ensure_shard_dir(blocker, "append")
+            err = caught.exception
+            self.assertEqual(err.code, fsutil.SHARD_DIR_ERR_CODE)
+            self.assertIn("分片目录", err.hint)
+            self.assertEqual(err.path, blocker)
+            self.assertIsInstance(err.__cause__, OSError)
+            self.assertGreaterEqual(fsutil.shard_dir_stats()[2], 2)
+
+            fsutil.reset_shard_dir_stats()
+            self.assertEqual(fsutil.shard_dir_stats(), (0, (), 0, ()))
+
+    def test_sharded_log_read_all_edge_directories(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            empty = os.path.join(tmp, "empty")
+            os.makedirs(empty)
+            self.assertEqual(fsutil.ShardedLog.read_all(empty), [])
+            self.assertEqual(fsutil.ShardedLog.read_all(os.path.join(tmp, "absent")), [])
+
+            shard_dir = os.path.join(tmp, "shards")
+            logger = fsutil.ShardedLog(shard_dir)
+            logger.append({"k": "kept"})
+            logger.close()
+            (Path(shard_dir) / "notes.txt").write_text("x", encoding="utf-8")
+            (Path(shard_dir) / "manual.log").write_text(
+                '{"k":"manual","_t":1,"_s":1}\n', encoding="utf-8")
+            keys = [r["k"] for r in fsutil.ShardedLog.read_all(shard_dir)]
+            self.assertEqual(sorted(keys), ["kept", "manual"])
+
+            fsutil.ShardedLog.clear(os.path.join(tmp, "absent"))
+            fsutil.ShardedLog.clear(shard_dir, keep=os.path.abspath(logger.path))
+            remaining = [p.name for p in Path(shard_dir).glob("*.log")]
+            self.assertEqual(remaining, [os.path.basename(logger.path)])
+
+
+class CryptoDeepBranchesTest(unittest.TestCase):
+    def test_load_master_key_creates_exclusive_file_and_reads_back(self):
+        _scrub_master_env(self)
+        with tempfile.TemporaryDirectory() as tmp:
+            master = os.path.join(tmp, "nested", "master.key")
+            key = crypto.load_master_key(master_file=master, create=True)
+            self.assertEqual(len(key), crypto.KEY_LEN)
+            self.assertTrue(os.path.exists(master))
+            self.assertEqual(
+                crypto.load_master_key(master_file=master, create=False), key,
+                "回读路径必须解出同一把主密钥")
+
+    def test_read_master_key_oserror_is_fail_closed(self):
+        _scrub_master_env(self)
+        with tempfile.TemporaryDirectory() as tmp:
+            as_dir = os.path.join(tmp, "master.key")
+            os.makedirs(as_dir)
+            old_tries, old_wait = crypto._READ_KEY_TRIES, crypto._READ_KEY_WAIT
+            crypto._READ_KEY_TRIES, crypto._READ_KEY_WAIT = 2, 0.001
+            try:
+                with self.assertRaises(crypto.CryptoError):
+                    crypto.load_master_key(master_file=as_dir, create=False)
+            finally:
+                crypto._READ_KEY_TRIES, crypto._READ_KEY_WAIT = old_tries, old_wait
+
+    def test_kek_fingerprint_is_deterministic_and_short(self):
+        fp = crypto.kek_fingerprint(b"k" * 32)
+        self.assertEqual(fp, crypto.kek_fingerprint(b"k" * 32))
+        self.assertEqual(len(fp), 16)
+        self.assertNotEqual(fp, crypto.kek_fingerprint(b"k" * 31))
+
+    def test_load_keys_flags_version_drift(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            Path(crypto.keys_path(tmp)).write_text('{"x": 1}', encoding="utf-8")
+            info = crypto._load_keys(tmp)
+            self.assertTrue(info["load_error"])
+            self.assertIn("版本漂移", info["load_error"])
+            self.assertEqual(info["envelopes"], {})
+
+    def test_save_keys_rejects_unparseable_disk(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            Path(crypto.keys_path(tmp)).write_text("{corrupt", encoding="utf-8")
+            with self.assertRaises(crypto.LockedError):
+                crypto._save_keys(tmp, {"envelopes": {}})
+
+    def test_provision_lock_timeout_is_fail_closed(self):
+        class _TimeoutLock:
+            def __init__(self, *a, **k):
+                pass
+
+            def __enter__(self):
+                raise TimeoutError("锁竞争超时")
+
+            def __exit__(self, *exc):
+                return False
+
+        with tempfile.TemporaryDirectory() as tmp, \
+                mock.patch.object(crypto, "FileLock", _TimeoutLock):
+            with self.assertRaises(crypto.LockedError):
+                crypto.provision_dek(tmp, bytes(range(32)), "t1", "alice")
+
+    def test_unwrap_rejects_missing_kek_and_identity_mismatch(self):
+        kek = bytes(range(32))
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaises(crypto.LockedError):
+                crypto.unwrap_dek(tmp, b"", "t1", "alice")
+
+            crypto.provision_dek(tmp, kek, "t1", "alice")
+            path = Path(crypto.keys_path(tmp))
+            data = json.loads(path.read_text(encoding="utf-8"))
+            data["envelopes"]["t1|alice"]["id_fp"] = "deadbeefdeadbeef"
+            path.write_text(json.dumps(data), encoding="utf-8")
+            with self.assertRaises(crypto.LockedError):
+                crypto.unwrap_dek(tmp, kek, "t1", "alice")
+
+    def test_audit_swallows_oserror_from_append(self):
+        with tempfile.TemporaryDirectory() as tmp, \
+                mock.patch.object(fsutil, "append_jsonl",
+                                  side_effect=OSError("磁盘满")):
+            crypto.audit(tmp, {"op": "unwrap"})
+        self.assertEqual(crypto.audit_records(tmp), [])
+
+
 if __name__ == "__main__":
     unittest.main()
