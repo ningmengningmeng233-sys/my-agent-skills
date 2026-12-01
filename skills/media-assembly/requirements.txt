@@ -1,5 +1,12 @@
-# 成片合成 —— 运行期零新增依赖
-# 运行期只用 Python 标准库（json/argparse/urllib/pathlib/datetime）。
+# 成片合成 —— 运行期基础依赖仅 Python 标准库 + 本机 ffmpeg/ffprobe
+# 运行期只用 Python 标准库（json/argparse/urllib/pathlib/datetime/subprocess/hashlib）。
+# 真实成片能力依赖系统 FFmpeg（ffmpeg + ffprobe）：Windows `winget install Gyan.FFmpeg` /
+# `choco install ffmpeg`；Ubuntu `sudo apt-get install -y ffmpeg`（烧中文字幕另装 fonts-noto-cjk）。
+#
+# 可选真实配音依赖（装上即可跑真配音；离线桩与基础单测不强依赖）：
+#   pip install "edge-tts>=7.3.0"
+# 缺省走 --tts-provider stub|synthetic，零费、断网可跑通。
+#
 # 下列为运行自带测试所需的第三方依赖（收件人按需安装，运行期本身不需要）：
 pytest>=9.0        # 测试
 PyYAML>=6.0        # 读 SKILL.md front matter（测试内）

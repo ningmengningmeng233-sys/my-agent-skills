@@ -22,24 +22,29 @@ Python ≥ 3.12；真实合成需要 FFmpeg 与相应视频/TTS 服务凭据。�
 
 ## 使用流程
 
-1. 先对齐三份上游输入与资产路径，再生成计划。
-2. 用包内 fixtures 熟悉离线工序，明确样例与真实业务分开。
-3. 接入真实服务并确认费用后，按 video → tts → 可选 lip-sync → assemble 执行。
-4. 逐阶段核对媒体文件与失败记录，最终实际播放视频并检查音画和字幕。
+1. 先对齐三份上游输入与资产路径，再运行 `plan` 生成逐镜工单。
+2. 先用 `examples/3-shot-demo/run_rehearsal.py` 跑一次**零费演练**（纯色真 MP4 + Edge-TTS / 合成音 + FFmpeg 拼片 + 剧本原文字幕 + `-14 LUFS` 响度归一 + `ffprobe` 校验 + SHA-256 交付清单），确认本机环境与成品播放正常。
+3. 切换真实付费视频接口（如 MiniMax 海螺官方异步接口）前，先跑 `preview` 查看镜头数、提示词、参数与预估费用（默认 **5 元上限**硬停，未确认绝不发付费请求）。
+4. 确认后按 `video` → `tts` → `lip-sync`（默认 `off`，本轮不做口型同步）→ `assemble`（默认 `--assemble-mode auto` 走 FFmpeg 实出片，剪映草稿保留为可选 `--assemble-mode jianying`）逐档执行，核对 `delivery_manifest.json` 并人工播放验收。
 
 ## 示例
 
 可向已加载该技能的代理这样描述任务；请替换成自己的资料和范围：
 
-> 先检查这三份输入能否形成成片计划，只运行离线计划演练。列出真实视频和 TTS 服务缺项。未配置真实提供方时，不要生成假视频或报告成片成功。
+> 先对这三份输入生成成片工单并做付费前批量预览估价，再跑一次零费 3 镜头 FFmpeg 演练。未确认预算和真实凭据前，不要向任何付费接口发请求。
 
 ### 命令入口
 
-在技能根目录执行，使用已准备好的对应运行环境。`<…>` 是必须替换的占位符；下面的业务命令不是安装完成后的自动动作，也不代表本轮已执行真实业务。
+在技能根目录执行，使用已准备好的对应运行环境。`<…>` 是必须替换的占位符；下面的业务命令不是安装完成后的自动动作，也不代表本轮已执行真实付费渲染。
 
 ```powershell
+# 1. 零费 3 镜头真 MP4 演练（不触达付费视频接口，验证 FFmpeg 拼片/字幕/-14 LUFS/ffprobe）
+python examples/3-shot-demo/run_rehearsal.py --tts edge --out .lemon/3shot
+
+# 2. 正式工单 + 付费前批量预览估价（默认 5 元硬上限）
 python -m renderplan plan --storyboard tests/fixtures/storyboard.json --dubbing tests/fixtures/dubbing.json --asset-ledger tests/fixtures/asset_ledger.json --out .lemon/render_plan.json
-# 下一条执行示例计划的 video 阶段；先确认提供方配置
+python -m renderplan preview --plan .lemon/render_plan.json --budget-cap 5.0
+# 3. 逐档执行（支持 --video-provider stub|rehearsal|minimax|http、--tts-provider stub|synthetic|edge|http、--assemble-mode auto|ffmpeg|jianying|off）
 python -m renderplan run --plan .lemon/render_plan.json --stage video --out .lemon/run
 ```
 

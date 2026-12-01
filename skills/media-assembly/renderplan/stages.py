@@ -295,25 +295,28 @@ def _is_within(path, root):
 
 
 # ----------------------------------------------------------------- assemble
-def run_assemble_stage(plan, out_dir, ledger_path=None, run_id=None):
-    out_dir = Path(out_dir)
-    clips_dir = out_dir / "clips"
-    audio_dir = out_dir / "audio"
-    jy = _jianying_module()
-
+def _collect_tracks(plan, out_dir):
+    clips_dir = Path(out_dir) / "clips"
+    audio_dir = Path(out_dir) / "audio"
     video_tracks = []
     present = 0
+    real_clips = 0
     for s in plan["shots"]:
         clip = clips_dir / f"{s['shot_id']}.mp4"
         if clip.exists():
             present += 1
+            try:
+                if not clip.read_bytes()[:16].startswith(b"STUB-CLIP::"):
+                    real_clips += 1
+            except OSError:
+                pass
         video_tracks.append({"shot_id": s["shot_id"], "clip": str(clip), "duration": s["duration"]})
     audio_tracks = [{"shot_id": s["shot_id"], "audio": str(audio_dir / f"{s['shot_id']}.wav")}
                     for s in plan["shots"] if s.get("dialogue")]
     # 跨进程降级台账：lip-sync 阶段只改内存 plan 时，独立进程 assemble 重读工单
     # 永远看不到降级；此处主动读落盘 lip_sync.json 的 degraded 列表，如实置字幕轨。
     lip_degraded = set()
-    lip_file = out_dir / "lip_sync.json"
+    lip_file = Path(out_dir) / "lip_sync.json"
     if lip_file.is_file():
         try:
             lip_data = json.loads(lip_file.read_text(encoding="utf-8"))
@@ -326,8 +329,19 @@ def run_assemble_stage(plan, out_dir, ledger_path=None, run_id=None):
                         if (s.get("degradation_note") or s["shot_id"] in lip_degraded)
                         else "对白字幕"}
                        for s in plan["shots"] if s.get("dialogue")]
+    return video_tracks, audio_tracks, subtitle_tracks, present, real_clips
 
+
+def _ffmpeg_available():
+    from .ffmpeg_pipeline import find_ffmpeg, find_ffprobe
+    return find_ffmpeg() is not None and find_ffprobe() is not None
+
+
+def _run_jianying_assemble(plan, out_dir, video_tracks, audio_tracks, subtitle_tracks, present):
+    """既有剪映导出/降级路径（保持旧行为 100% 兼容）。"""
+    out_dir = Path(out_dir)
     draft_dir = out_dir / "draft"
+    jy = _jianying_module()
     verified, method, artifacts, export_error = False, None, [], None
     if jy is not None:
         payload = {
@@ -367,6 +381,7 @@ def run_assemble_stage(plan, out_dir, ledger_path=None, run_id=None):
                 "或人工导入 draft_desc.json 后重跑 assemble 以签发真实导出")
 
     assemble = {
+        "engine": "jianying",
         "jianying_export": "已导出" if verified else "未验证",
         "note": note,
         "shot_count": len(video_tracks),
@@ -382,14 +397,136 @@ def run_assemble_stage(plan, out_dir, ledger_path=None, run_id=None):
     else:
         status = "NOT_RUN"
 
-    result = {"stage": "assemble", "status": status, "jianying": jianying, "note": note,
-              "assemble_file": str(afile), "draft_dir": str(draft_dir),
-              "succeeded": present, "failed": len(video_tracks) - present, "skipped": 0}
+    return {"stage": "assemble", "status": status, "engine": "jianying", "jianying": jianying,
+            "note": note, "assemble_file": str(afile), "draft_dir": str(draft_dir),
+            "succeeded": present, "failed": len(video_tracks) - present, "skipped": 0}
+
+
+def _ffmpeg_failure(note):
+    return {"stage": "assemble", "status": "NOT_RUN", "engine": "ffmpeg", "jianying": "NOT_RUN",
+            "note": note, "succeeded": 0, "failed": 0, "skipped": 0}
+
+
+def _run_ffmpeg_assemble(plan, out_dir, video_tracks, audio_tracks, subtitle_tracks,
+                          present, real_clips, bgm_path=None, subtitle_font=None):
+    """真实 FFmpeg 拼片：产出 final.mp4 + subtitles.srt + delivery_manifest.json。"""
+    out_dir = Path(out_dir)
+    from . import ffmpeg_pipeline as FP
+
+    if not _ffmpeg_available():
+        return _ffmpeg_failure(
+            "缺 ffmpeg/ffprobe：无法进行真实拼片。请先安装 FFmpeg（含 ffprobe）后重跑；"
+            "或改用剪映路径（--assemble-mode jianying）。")
+
+    # 先写 assemble.json，交付清单要把它一起登记
+    _write_json(out_dir / "assemble.json", {
+        "engine": "ffmpeg",
+        "jianying_export": "未验证",
+        "note": "FFmpeg 真实拼片",
+        "shot_count": len(video_tracks),
+        "tracks": {"video": video_tracks, "audio": audio_tracks, "subtitle": subtitle_tracks},
+    })
+
+    try:
+        report = FP.assemble_ffmpeg(plan, out_dir, bgm_path=bgm_path,
+                                    subtitle_font=subtitle_font)
+    except FP.RehearsalStubError as exc:
+        _write_json(out_dir / "assemble.json", {
+            "engine": "ffmpeg", "jianying_export": "未验证",
+            "note": f"输入镜头是占位桩，拒绝伪造成片：{exc}",
+            "shot_count": len(video_tracks),
+            "tracks": {"video": video_tracks, "audio": audio_tracks, "subtitle": subtitle_tracks},
+        })
+        return {"stage": "assemble", "status": "FAILED", "engine": "ffmpeg",
+                "jianying": "NOT_RUN", "note": f"输入镜头是占位桩，拒绝伪造成片：{exc}",
+                "succeeded": 0, "failed": len(video_tracks), "skipped": 0}
+    except Exception as exc:  # noqa: BLE001
+        _write_json(out_dir / "assemble.json", {
+            "engine": "ffmpeg", "jianying_export": "未验证",
+            "note": f"FFmpeg 拼片失败：{exc}",
+            "shot_count": len(video_tracks),
+            "tracks": {"video": video_tracks, "audio": audio_tracks, "subtitle": subtitle_tracks},
+        })
+        return {"stage": "assemble", "status": "FAILED", "engine": "ffmpeg",
+                "jianying": "NOT_RUN", "note": f"FFmpeg 拼片失败：{exc}",
+                "succeeded": 0, "failed": len(video_tracks), "skipped": 0}
+
+    note = (f"FFmpeg 真实拼片完成：final.mp4 {report['total_duration']:.2f}s，"
+            f"响度 {report.get('loudness_lufs')} LUFS，交付清单 {report['manifest']}")
+    afile = _write_json(out_dir / "assemble.json", {
+        "engine": "ffmpeg",
+        "jianying_export": "未验证",
+        "note": note,
+        "shot_count": len(video_tracks),
+        "tracks": {"video": video_tracks, "audio": audio_tracks, "subtitle": subtitle_tracks},
+        "final_mp4": report["final_mp4"],
+        "subtitles_srt": report["subtitles_srt"],
+        "delivery_manifest": report["manifest"],
+        "total_duration": report["total_duration"],
+        "loudness_lufs": report.get("loudness_lufs"),
+        "segments": report.get("segments"),
+    })
+    # assemble.json 已重写，刷新交付清单中的 SHA
+    try:
+        FP.write_delivery_manifest(out_dir, artifacts=["final.mp4", "subtitles.srt", "assemble.json"],
+                                   loudness_lufs=report.get("loudness_lufs"),
+                                   extra={"total_duration": report["total_duration"],
+                                          "segments": report.get("segments")})
+    except Exception:
+        pass
+
+    return {"stage": "assemble", "status": "SUCCEEDED", "engine": "ffmpeg", "jianying": "NOT_RUN",
+            "note": note, "assemble_file": str(afile),
+            "final_mp4": report["final_mp4"], "subtitles_srt": report["subtitles_srt"],
+            "delivery_manifest": report["manifest"], "loudness_lufs": report.get("loudness_lufs"),
+            "succeeded": present, "failed": len(video_tracks) - present, "skipped": 0}
+
+
+def run_assemble_stage(plan, out_dir, ledger_path=None, run_id=None,
+                       assemble_mode="auto", bgm_path=None, subtitle_font=None):
+    """合成阶段，按 `assemble_mode` 分派：
+
+    - `off`：跳过合成，`status="SKIPPED"`、`jianying="NOT_RUN"`、`engine="off"`；
+    - `jianying`：既有剪映导出/降级 `draft_desc.json` 路径；
+    - `ffmpeg`：强制真实 FFmpeg 拼片；缺 ffmpeg/ffprobe 停下报告 NOT_RUN；输入占位桩拒绝伪造成片；
+    - `auto`（默认）：有真实非桩镜头且 ffmpeg/ffprobe 可用 → 走 FFmpeg；否则回退剪映/降级路径。
+    """
+    out_dir = Path(out_dir)
+    mode = (assemble_mode or "auto").lower()
+    video_tracks, audio_tracks, subtitle_tracks, present, real_clips = _collect_tracks(plan, out_dir)
+
+    if mode == "off":
+        note = "assemble-mode=off：已跳过合成（未产出 final.mp4），需要出片请改用 --assemble-mode auto|ffmpeg|jianying"
+        _write_json(out_dir / "assemble.json", {
+            "engine": "off", "jianying_export": "未验证", "note": note,
+            "shot_count": len(video_tracks),
+            "tracks": {"video": video_tracks, "audio": audio_tracks, "subtitle": subtitle_tracks},
+        })
+        result = {"stage": "assemble", "status": "SKIPPED", "engine": "off",
+                  "jianying": "NOT_RUN", "note": note, "succeeded": 0,
+                  "failed": 0, "skipped": len(video_tracks)}
+    elif mode == "jianying":
+        result = _run_jianying_assemble(plan, out_dir, video_tracks, audio_tracks,
+                                         subtitle_tracks, present)
+    elif mode == "ffmpeg":
+        result = _run_ffmpeg_assemble(plan, out_dir, video_tracks, audio_tracks,
+                                      subtitle_tracks, present, real_clips,
+                                      bgm_path=bgm_path, subtitle_font=subtitle_font)
+    else:  # auto
+        if real_clips > 0 and _ffmpeg_available():
+            result = _run_ffmpeg_assemble(plan, out_dir, video_tracks, audio_tracks,
+                                          subtitle_tracks, present, real_clips,
+                                          bgm_path=bgm_path, subtitle_font=subtitle_font)
+        else:
+            result = _run_jianying_assemble(plan, out_dir, video_tracks, audio_tracks,
+                                             subtitle_tracks, present)
+
     if ledger_path:
         L.append(L.make_record(
-            stage="assemble", status=status, succeeded=present,
-            failed=len(video_tracks) - present, skipped=0,
-            artifacts=[str(afile)], run_id=run_id, note=note), ledger_path)
+            stage="assemble", status=result["status"], succeeded=result.get("succeeded", 0),
+            failed=result.get("failed", 0), skipped=result.get("skipped", 0),
+            artifacts=[result["assemble_file"]] if result.get("assemble_file") else [],
+            run_id=run_id, note=result["note"]), ledger_path)
     return result
 
 

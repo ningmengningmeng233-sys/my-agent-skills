@@ -47,6 +47,35 @@ class StubTtsAdapter(TtsAdapter):
         return {"path": out, "duration_seconds": float(planned)}
 
 
+class RehearsalVideoAdapter(VideoAdapter):
+    """零费用演练：用真实 ffmpeg 生成 1080×1920 30fps yuv420p 纯色演示镜头 MP4。
+
+    真 H.264 MP4、时长取镜头计划秒数，供离线演练与 CI 端到端测试（不伪造占位桩）。"""
+
+    def __init__(self, color: str = "0x1E3A5F"):
+        self.color = color
+
+    def generate(self, shot):
+        from .ffmpeg_pipeline import TARGET_FPS, TARGET_H, TARGET_W, _require_ffmpeg, _run
+        ff = _require_ffmpeg()
+        path = Path(shot["_clip_path"])
+        path.parent.mkdir(parents=True, exist_ok=True)
+        duration = float(shot.get("duration") or 1.0)
+        if duration <= 0:
+            duration = 1.0
+        tmp = path.with_name(path.name + ".part.mp4")
+        _run([ff, "-y", "-v", "error",
+              "-f", "lavfi",
+              "-i", f"color=c={self.color}:s={TARGET_W}x{TARGET_H}:r={TARGET_FPS}:d={duration:.3f}",
+              "-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=48000",
+              "-t", f"{duration:.3f}",
+              "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p",
+              "-c:a", "aac", "-b:a", "128k", "-shortest", str(tmp)])
+        validate_rendered_artifact(tmp, "video", is_stub_allowed=False, use_ffprobe=True)
+        os.replace(tmp, path)
+        return str(path)
+
+
 def _guard_credentials():
     """真实凭据门：本机所有池 key 为 REPLACE 占位，或端点未配 → 拒绝构造。"""
     endpoint = os.environ.get("RENDER_ENDPOINT", "").strip()
@@ -65,8 +94,14 @@ class ArtifactValidationError(ValueError):
     pass
 
 
-def validate_rendered_artifact(path: Path | str, expected_kind: str, is_stub_allowed: bool = False) -> bool:
-    """对已渲染或待签发的音视频产物进行真实性与格式魔数探测。"""
+def validate_rendered_artifact(path: Path | str, expected_kind: str, is_stub_allowed: bool = False,
+                              use_ffprobe: bool = False) -> bool:
+    """对已渲染或待签发的音视频产物进行真实性与格式魔数探测。
+
+    `use_ffprobe=True` 时在魔数探测之后再调真实 `ffprobe` 确认对应轨存在：
+    纯魔数只能证明「像容器」，ffprobe 才能证明「真有视频/音频流」。默认关闭以保持
+    既有纯魔数单测不变。
+    """
     p = Path(path)
     if not p.is_file():
         raise ArtifactValidationError(f"FILE_MISSING: 目标产物不存在: {p}")
@@ -93,11 +128,24 @@ def validate_rendered_artifact(path: Path | str, expected_kind: str, is_stub_all
         if not (has_wav or has_mp3):
             raise ArtifactValidationError(f"INVALID_FORMAT: 目标文件不包含有效的音频容器魔数: {p.name}")
 
+    if use_ffprobe:
+        from .ffmpeg_pipeline import probe_media
+        try:
+            info = probe_media(p)
+        except Exception as exc:  # 容器损坏 / ffprobe 解析失败 一律判不合格
+            raise ArtifactValidationError(
+                f"FFPROBE_PARSE_FAILED: ffprobe 无法解析该容器（损坏或不完整）: {p.name} -> {exc}")
+        if expected_kind == "video" and not info.get("has_video"):
+            raise ArtifactValidationError(f"FFPROBE_NO_VIDEO: ffprobe 未探测到视频轨: {p.name}")
+        if expected_kind == "audio" and not info.get("has_audio"):
+            raise ArtifactValidationError(f"FFPROBE_NO_AUDIO: ffprobe 未探测到音频轨: {p.name}")
+
     return True
 
 
 def _write_bytes_atomic_validated(final_path: Path | str, raw_bytes: bytes,
-                                  expected_kind: str, is_stub_allowed: bool = False) -> str:
+                                  expected_kind: str, is_stub_allowed: bool = False,
+                                  use_ffprobe: bool = False) -> str:
     """先写 `*.part` 临时文件，经 validate_rendered_artifact 校验后原子替换到最终路径。
 
     校验失败时删除临时文件并抛错：最终路径要么保持旧文件、要么不存在，
@@ -108,7 +156,8 @@ def _write_bytes_atomic_validated(final_path: Path | str, raw_bytes: bytes,
     tmp_path = final_path.with_name(final_path.name + ".part")
     tmp_path.write_bytes(raw_bytes)
     try:
-        validate_rendered_artifact(tmp_path, expected_kind, is_stub_allowed=is_stub_allowed)
+        validate_rendered_artifact(tmp_path, expected_kind, is_stub_allowed=is_stub_allowed,
+                                   use_ffprobe=use_ffprobe)
     except Exception:
         try:
             if tmp_path.exists():
@@ -264,3 +313,40 @@ class HttpTtsAdapter(TtsAdapter):
                 continue
 
         raise RuntimeError(f"HTTP TTS 渲染重试失败: {last_exc}")
+
+
+class SyntheticTtsAdapter(TtsAdapter):
+    """零费用演练配音：用 FFmpeg `sine` 生成真实 48kHz 立体声 WAV，供断网/CI 实测响度。
+
+    时长取配音对齐单计划秒数（无则取镜头 duration）；产物是真实可解码 WAV，
+    经 ffprobe 实测 `duration_seconds` 回报。"""
+
+    def __init__(self, frequency=440.0):
+        self.frequency = frequency
+
+    def synthesize(self, shot):
+        from .ffmpeg_pipeline import TARGET_SR, _require_ffmpeg, _run, probe_media
+        ff = _require_ffmpeg()
+        path = Path(shot["_audio_path"])
+        path.parent.mkdir(parents=True, exist_ok=True)
+        duration = float(shot.get("dialogue_planned_seconds") or shot.get("duration") or 1.0)
+        if duration <= 0:
+            duration = 1.0
+        tmp = path.with_name(path.name + ".part.wav")
+        _run([ff, "-y", "-v", "error",
+              "-f", "lavfi", "-i", f"sine=frequency={self.frequency}:sample_rate={TARGET_SR}",
+              "-t", f"{duration:.3f}", "-ac", "2", "-ar", str(TARGET_SR),
+              "-c:a", "pcm_s16le", str(tmp)])
+        validate_rendered_artifact(tmp, "audio", is_stub_allowed=False, use_ffprobe=True)
+        os.replace(tmp, path)
+        info = probe_media(path)
+        return {"path": str(path), "duration_seconds": float(info.get("duration") or 0.0)}
+
+
+# 后置导入：把拆分到独立模块的真实适配器在本模块统一导出，便于 `from adapters import ...`。
+# 这些模块内部对 adapters 的引用均为函数内延迟导入，不会形成循环导入。
+from .tts_edge import EdgeTtsAdapter as EdgeTtsAdapter  # noqa: E402,F401
+from .video_minimax import (  # noqa: E402
+    MiniMaxHailuoVideoAdapter as MiniMaxHailuoVideoAdapter,
+    TaskExpiredError as TaskExpiredError,
+)

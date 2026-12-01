@@ -1,0 +1,8 @@
+{
+  "source": "渡口三镜",
+  "alignments": [
+    { "segment": "E01-01", "cut": 1, "ep": 1, "speaker": "C01", "line": "你还记得这条渡口吗？", "seconds": 2.4 },
+    { "segment": "E01-01", "cut": 2, "ep": 1, "speaker": "C02", "line": "票还在，人却变了。", "seconds": 2.8 },
+    { "segment": "E01-01", "cut": 3, "ep": 1, "speaker": "VO", "line": "江水不曾回头。", "seconds": 2.0 }
+  ]
+}
