@@ -27,7 +27,15 @@ except ImportError:
     sys.exit(2)
 
 ROOT = Path(__file__).resolve().parent.parent
-KEBAB_RE = re.compile(r"^[a-z0-9][a-z0-9-]*$")
+KEBAB_RE = re.compile(r"^[a-z0-9](?:[a-z0-9]|-(?=[a-z0-9])){0,63}$")
+ALLOWED_FRONTMATTER_KEYS = {
+    "name",
+    "description",
+    "license",
+    "compatibility",
+    "allowed-tools",
+    "metadata",
+}
 
 # ---- 版本下限一致性门禁（防止文档再次写下 CI 未实测的旧下限）----
 PY_DECL_RE = re.compile(r"Python\s*(≥|>=)\s*3\.(\d+)")
@@ -101,22 +109,28 @@ def _ci_node_floor(ci_text: str) -> int | None:
 
 
 def _entry_doc_paths(root: Path) -> list[Path]:
-    """入口文档集合：各技能目录六个入口文件 + 根 README + docs 起步/技能指南。"""
+    """入口文档集合：skills/* 及平铺技能目录六个入口文件 + 根 README + docs 起步/技能指南。"""
     paths: list[Path] = []
-    try:
-        names = sorted(os.listdir(root))
-    except OSError:
-        names = []
-    for name in names:
-        if name.startswith(".") or name in EXCLUDE_DIRS:
-            continue
-        folder = root / name
-        if not folder.is_dir():
-            continue
-        for file_name in ENTRY_DOC_NAMES:
-            candidate = folder / file_name
-            if candidate.is_file():
-                paths.append(candidate)
+    scan_bases = []
+    skills_root = root / "skills"
+    if skills_root.is_dir():
+        scan_bases.append(skills_root)
+    scan_bases.append(root)
+    for base in scan_bases:
+        try:
+            names = sorted(os.listdir(base))
+        except OSError:
+            names = []
+        for name in names:
+            if name.startswith(".") or name in EXCLUDE_DIRS or (base == root and name == "skills"):
+                continue
+            folder = base / name
+            if not folder.is_dir():
+                continue
+            for file_name in ENTRY_DOC_NAMES:
+                candidate = folder / file_name
+                if candidate.is_file():
+                    paths.append(candidate)
     for rel in ("README.md", "docs/getting-started.md"):
         candidate = root / rel
         if candidate.is_file():
@@ -203,7 +217,20 @@ def cmd_check(_args: argparse.Namespace) -> int:
 
         sname = str(fm.get("name") or "").strip()
         if not KEBAB_RE.match(sname):
-            errors.append(f"[{pid}] SKILL.md name 必须为英文 kebab-case，实测：{sname!r}")
+            errors.append(f"[{pid}] SKILL.md name 必须符合 agentskills.io 规范（小写字母/数字/单连字符，≤64字），实测：{sname!r}")
+
+        if folder.name != sname:
+            errors.append(f"[{pid}] 所在目录名 ({folder.name}) 必须与 SKILL.md name ({sname}) 完全一致")
+
+        extra_top = sorted(k for k in fm.keys() if k not in ALLOWED_FRONTMATTER_KEYS)
+        if extra_top:
+            errors.append(f"[{pid}] SKILL.md frontmatter 含非标顶层字段（应移入 metadata）：{extra_top}")
+
+        compat = str(fm.get("compatibility") or "").strip()
+        if not compat:
+            errors.append(f"[{pid}] SKILL.md frontmatter 缺少 compatibility 字段")
+        elif len(compat) > 500:
+            errors.append(f"[{pid}] SKILL.md compatibility 超过 500 字符上限（实测 {len(compat)}）")
 
         if "skill_name" in p and p["skill_name"] != sname:
             errors.append(f"[{pid}] catalog skill_name ({p['skill_name']}) != SKILL.md name ({sname})")
@@ -248,6 +275,38 @@ def cmd_check(_args: argparse.Namespace) -> int:
     # 入口文档声明的 Python/Node 下限不得低于 CI 实际实测下限
     errors.extend(find_version_floor_violations(ROOT, ci_text))
 
+    # Claude Code 插件市场清单校验
+    mp_path = ROOT / ".claude-plugin" / "marketplace.json"
+    if not mp_path.is_file():
+        errors.append("缺少 .claude-plugin/marketplace.json")
+    else:
+        try:
+            mp = json.loads(mp_path.read_text(encoding="utf-8"))
+            mp_names = {item.get("name"): item for item in mp.get("plugins", [])}
+            for p in products:
+                sname = p.get("skill_name", p["id"])
+                if sname not in mp_names:
+                    errors.append(f"[{p['id']}] .claude-plugin/marketplace.json 未收录 {sname}")
+                else:
+                    src = str(mp_names[sname].get("source") or "")
+                    if src.startswith("./") and not (ROOT / src[2:]).is_dir():
+                        errors.append(f"[{p['id']}] marketplace.json source 目录不存在：{src}")
+        except Exception as exc:
+            errors.append(f".claude-plugin/marketplace.json 解析失败：{exc}")
+
+    # 站内文档相对链接死链检查（README.md + PIPELINE.md + docs/skills/*.md）
+    link_docs = [ROOT / "README.md", ROOT / "PIPELINE.md"] + sorted((ROOT / "docs" / "skills").glob("*.md"))
+    for doc in link_docs:
+        if not doc.is_file():
+            continue
+        text = doc.read_text(encoding="utf-8", errors="replace")
+        for target in re.findall(r"\]\(([^)#\s]+)(?:#[^)\s]*)?\)", text):
+            if re.match(r"^(?:https?://|mailto:|#)", target):
+                continue
+            resolved = (doc.parent / target).resolve()
+            if not resolved.exists():
+                errors.append(f"[{doc.relative_to(ROOT).as_posix()}] 站内链接悬空：{target}")
+
     # Run schemas/contract_check.py
     cc = subprocess.run(
         [sys.executable, "-X", "utf8", str(ROOT / "schemas" / "contract_check.py")],
@@ -282,10 +341,11 @@ def cmd_status(_args: argparse.Namespace) -> int:
 
 
 def _should_exclude(rel_parts: tuple[str, ...], file_name: str, folder_name: str) -> bool:
+    base_name = Path(folder_name).name
     for part in rel_parts[:-1]:
         if part in EXCLUDE_DIRS:
             # 保留 UMH 预置包内的只读目录结构
-            if folder_name.startswith("全局记忆UMH") and part == "dist":
+            if (base_name == "universal-memory-hub" or base_name.startswith("全局记忆UMH")) and part == "dist":
                 continue
             return True
     if file_name in EXCLUDE_FILES:
@@ -297,8 +357,9 @@ def _should_exclude(rel_parts: tuple[str, ...], file_name: str, folder_name: str
 
 def pack_product(product: dict, out_dir: Path) -> tuple[Path, str, int]:
     folder = ROOT / product["folder"]
+    skill_dir_name = folder.name
     out_dir.mkdir(parents=True, exist_ok=True)
-    zip_path = out_dir / f"{product['folder']}.zip"
+    zip_path = out_dir / f"{skill_dir_name}.zip"
     count = 0
     with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as zf:
         for path in sorted(folder.rglob("*")):
@@ -307,7 +368,7 @@ def pack_product(product: dict, out_dir: Path) -> tuple[Path, str, int]:
             rel = path.relative_to(folder)
             if _should_exclude(rel.parts, path.name, product["folder"]):
                 continue
-            arcname = f"{product['folder']}/{rel.as_posix()}"
+            arcname = f"{skill_dir_name}/{rel.as_posix()}"
             info = zipfile.ZipInfo(arcname, date_time=FIXED_ZIP_TIME)
             info.compress_type = zipfile.ZIP_DEFLATED
             zf.writestr(info, path.read_bytes())

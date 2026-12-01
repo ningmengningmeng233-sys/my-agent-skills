@@ -30,8 +30,8 @@ jobs:
         run: python -X utf8 scripts/cabinet_tools.py check
       - name: 全局记忆 UMH Node 分发包完整性与单测
         run: |
-          node --test "全局记忆UMH_v1.0.3/scripts/verify-bundle.test.mjs"
-          node "全局记忆UMH_v1.0.3/scripts/setup.mjs" --check
+          node --test "skills/universal-memory-hub/scripts/verify-bundle.test.mjs"
+          node "skills/universal-memory-hub/scripts/setup.mjs" --check
 
   test:
     strategy:
@@ -40,22 +40,22 @@ jobs:
         os: [windows-latest, ubuntu-latest]
         python: ["3.12", "3.13"]
         package:
-          - "MiniMaxH3提示词_v7.4.6"
-          - "rtk-token-reducer_v92cc75f-r3"
-          - "tg转录_v1.0.3"
-          - "全局记忆UMH_v1.0.3"
-          - "去AI味_v2.0.3"
-          - "小说转短剧_v1.5.6"
-          - "成片合成_v0.1.5"
-          - "技能优化_v1.1.0"
-          - "日系小说本地化_v4.5.7"
-          - "柠檬思考_v1.2.0"
-          - "知识库转录_v5.4.9"
-          - "资产提取_v2.17.0-rc.8"
-          - "抖音转录_v2.0.7"
-          - "小说索引_v4.6.3"
-          - "B站转录_v5.5.6"
-          - "知识转录索引_v1.5.1"
+          - "skills/minimax-h3-craft"
+          - "skills/rtk-token-reducer"
+          - "skills/tg-transcript"
+          - "skills/universal-memory-hub"
+          - "skills/lieflat-less-ai-tone"
+          - "skills/dramacraft"
+          - "skills/media-assembly"
+          - "skills/skill-optimization"
+          - "skills/jp-novel-localization"
+          - "skills/lemon-thinking"
+          - "skills/knowledge-index"
+          - "skills/asset-extract"
+          - "skills/douyin-auto-transcript"
+          - "skills/novel-index"
+          - "skills/bilibili-transcript"
+          - "skills/knowledge-transcript-index"
     runs-on: ${{ matrix.os }}
     env:
       PYTHONIOENCODING: "utf-8"
@@ -69,7 +69,7 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - name: 系统依赖 ffmpeg（仅 B站转录）
-        if: contains(matrix.package, 'B站转录')
+        if: contains(matrix.package, 'bilibili-transcript')
         working-directory: .
         run: |
           if command -v ffmpeg >/dev/null 2>&1 && command -v ffprobe >/dev/null 2>&1; then exit 0; fi

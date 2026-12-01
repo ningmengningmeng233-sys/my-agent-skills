@@ -104,9 +104,9 @@
 
 | 技能与中文指南 | 版本 | 一句话解决什么问题 | 技能入口 |
 | :--- | :--- | :--- | :--- |
-| [B 站转录](docs/skills/bilibili-auto-transcript.md) | `5.5.6` | 把 B 站单个视频、多 P 课程或整个收藏夹变成干净文稿 | [SKILL.md](B站转录_v5.5.6/SKILL.md) |
-| [抖音转录](docs/skills/douyin-auto-transcript.md) | `2.0.7` | 批量把抖音分享链接转成带时间戳的文字稿，支持中途续跑 | [SKILL.md](抖音转录_v2.0.7/SKILL.md) |
-| [Telegram 归档](docs/skills/tg-transcript.md) | `1.0.3` | 按范围导出或整理 TG 群聊、频道消息与附件，方便长期回看 | [SKILL.md](tg转录_v1.0.3/SKILL.md) |
+| [B 站转录](docs/skills/bilibili-auto-transcript.md) | `5.5.6` | 把 B 站单个视频、多 P 课程或整个收藏夹变成干净文稿 | [SKILL.md](skills/bilibili-transcript/SKILL.md) |
+| [抖音转录](docs/skills/douyin-auto-transcript.md) | `2.0.7` | 批量把抖音分享链接转成带时间戳的文字稿，支持中途续跑 | [SKILL.md](skills/douyin-auto-transcript/SKILL.md) |
+| [Telegram 归档](docs/skills/tg-transcript.md) | `1.0.3` | 按范围导出或整理 TG 群聊、频道消息与附件，方便长期回看 | [SKILL.md](skills/tg-transcript/SKILL.md) |
 
 #### B 站转录 · `bilibili-transcript`
 - **为什么需要它（裸干会踩什么坑）**：手工扒 B 站长课字幕极耗时间；普通下载工具一旦遇到“没官方字幕的视频”或“几百个视频的收藏夹中途断网”，要么直接报错卡死，要么下次全部重头下、白白重复转语音。
@@ -137,9 +137,9 @@
 
 | 技能与中文指南 | 版本 | 一句话解决什么问题 | 技能入口 |
 | :--- | :--- | :--- | :--- |
-| [知识库转录](docs/skills/knowledge-index.md) | `5.4.9` | 针对几十万字书籍、手册、课程笔记做带精确行号出处的本地问答 | [SKILL.md](知识库转录_v5.4.9/SKILL.md) |
-| [小说索引](docs/skills/novel-index.md) | `4.6.3` | 针对百万字长篇小说与连载追更，秒查伏笔、人物出场与原句 | [SKILL.md](小说索引_v4.6.3/SKILL.md) |
-| [知识转录索引](docs/skills/transcript-index.md) | `1.5.1` | 专接 B 站本地转录文件夹，只读建索引、出校对稿与语义检索 | [SKILL.md](知识转录索引_v1.5.1/SKILL.md) |
+| [知识库转录](docs/skills/knowledge-index.md) | `5.4.9` | 针对几十万字书籍、手册、课程笔记做带精确行号出处的本地问答 | [SKILL.md](skills/knowledge-index/SKILL.md) |
+| [小说索引](docs/skills/novel-index.md) | `4.6.3` | 针对百万字长篇小说与连载追更，秒查伏笔、人物出场与原句 | [SKILL.md](skills/novel-index/SKILL.md) |
+| [知识转录索引](docs/skills/transcript-index.md) | `1.5.1` | 专接 B 站本地转录文件夹，只读建索引、出校对稿与语义检索 | [SKILL.md](skills/knowledge-transcript-index/SKILL.md) |
 
 #### 知识库转录 · `knowledge-index`
 - **为什么需要它（裸干会踩什么坑）**：把一本 50 万字的专业书或几十份研报直接丢给普通 AI，它装不下全书，只能凭模糊碎片猜答案——经常把第三章和第十章张冠李戴，甚至自己编一句“书里说过的话”，你根本没法核对真假。
@@ -170,9 +170,9 @@
 
 | 技能与中文指南 | 版本 | 一句话解决什么问题 | 技能入口 |
 | :--- | :--- | :--- | :--- |
-| [去 AI 味](docs/skills/lieflat-less-ai-tone.md) | `2.0.3` | 去掉稿件里假大空的机械 AI 腔，同时绝不乱改事实与你的说话风格 | [SKILL.md](去AI味_v2.0.3/SKILL.md) |
-| [日系小说本地化](docs/skills/jp-novel-localization.md) | `4.5.7` | 把日式翻译腔初稿逐章精修成读着顺口的中文网文连载 | [SKILL.md](日系小说本地化_v4.5.7/SKILL.md) |
-| [小说转短剧](docs/skills/dramacraft.md) | `1.5.6` | 用 5 道专业工序把小说从大纲、人设、美术一路拆成可拍短剧剧本与分镜 | [SKILL.md](小说转短剧_v1.5.6/SKILL.md) |
+| [去 AI 味](docs/skills/lieflat-less-ai-tone.md) | `2.0.3` | 去掉稿件里假大空的机械 AI 腔，同时绝不乱改事实与你的说话风格 | [SKILL.md](skills/lieflat-less-ai-tone/SKILL.md) |
+| [日系小说本地化](docs/skills/jp-novel-localization.md) | `4.5.7` | 把日式翻译腔初稿逐章精修成读着顺口的中文网文连载 | [SKILL.md](skills/jp-novel-localization/SKILL.md) |
+| [小说转短剧](docs/skills/dramacraft.md) | `1.5.6` | 用 5 道专业工序把小说从大纲、人设、美术一路拆成可拍短剧剧本与分镜 | [SKILL.md](skills/dramacraft/SKILL.md) |
 
 #### 去 AI 味 · `lieflat-less-ai-tone`
 - **为什么需要它（裸干会踩什么坑）**：直接对普通 AI 说“帮我润色得像人写的”，它常常干两件坏事——要么换汤不换药，依然满篇“不仅如此、综上所述、赋能升华”；要么为了文采擅自编造数据、改掉你的立场、把你原本接地气的口语磨平。
@@ -203,9 +203,9 @@
 
 | 技能与中文指南 | 版本 | 一句话解决什么问题 | 技能入口 |
 | :--- | :--- | :--- | :--- |
-| [MiniMax H3 提示词](docs/skills/minimax-h3-craft.md) | `7.4.6` | 按型号能力编写并严格审计 H3 视频提示词，提交前拦住废片 | [SKILL.md](MiniMaxH3提示词_v7.4.6/SKILL.md) |
-| [资产提取](docs/skills/asset-extract.md) | `2.17.0-rc.8` | 跨章节提取人物外貌、服饰与场景固定档案，防换场变脸穿帮 | [SKILL.md](资产提取_v2.17.0-rc.8/SKILL.md) |
-| [成片合成](docs/skills/media-assembly.md) | `0.1.5` | 先核对分镜、配音与资产三本账，再离线演练并分阶段组装成片 | [SKILL.md](成片合成_v0.1.5/SKILL.md) |
+| [MiniMax H3 提示词](docs/skills/minimax-h3-craft.md) | `7.4.6` | 按型号能力编写并严格审计 H3 视频提示词，提交前拦住废片 | [SKILL.md](skills/minimax-h3-craft/SKILL.md) |
+| [资产提取](docs/skills/asset-extract.md) | `2.17.0-rc.8` | 跨章节提取人物外貌、服饰与场景固定档案，防换场变脸穿帮 | [SKILL.md](skills/asset-extract/SKILL.md) |
+| [成片合成](docs/skills/media-assembly.md) | `0.1.5` | 先核对分镜、配音与资产三本账，再离线演练并分阶段组装成片 | [SKILL.md](skills/media-assembly/SKILL.md) |
 
 #### MiniMax H3 提示词 · `minimax-h3-craft`
 - **为什么需要它（裸干会踩什么坑）**：AI 视频生成很贵，很多废片不是模型不行，而是提示词本身踩了雷——比如给不支持长镜头的模式写了 15 秒复杂运镜、台词字数超了口型极限、或者不同型号（H3 / H3-Max / H3-Max-Turbo）的能力混为一谈，结果反复抽卡白烧钱。
@@ -236,10 +236,10 @@
 
 | 技能与中文指南 | 版本 | 一句话解决什么问题 | 技能入口 |
 | :--- | :--- | :--- | :--- |
-| [柠檬思考](docs/skills/lemon-thinking.md) | `1.2.0` | 当 AI 写代码的“总包监理”，按真实文件证据严管从需求到验收全流程 | [SKILL.md](柠檬思考_v1.2.0/SKILL.md) |
-| [技能优化](docs/skills/skill-optimization.md) | `1.1.0` | 给越写越臃肿的代码库做“有证据、先审批、后复测”的安全瘦身 | [SKILL.md](技能优化_v1.1.0/SKILL.md) |
-| [全局记忆 UMH](docs/skills/universal-memory-hub.md) | `1.0.3` | 让一台电脑上的多个 AI 客户端共用同一份本地记忆，换工具不断线 | [SKILL.md](全局记忆UMH_v1.0.3/SKILL.md) |
-| [RTK 压缩器](docs/skills/rtk-token-reducer.md) | `92cc75f-r3` | 自动折叠命令行几千行刷屏日志省 Token，同时保留完整原文随时回查 | [SKILL.md](rtk-token-reducer_v92cc75f-r3/SKILL.md) |
+| [柠檬思考](docs/skills/lemon-thinking.md) | `1.2.0` | 当 AI 写代码的“总包监理”，按真实文件证据严管从需求到验收全流程 | [SKILL.md](skills/lemon-thinking/SKILL.md) |
+| [技能优化](docs/skills/skill-optimization.md) | `1.1.0` | 给越写越臃肿的代码库做“有证据、先审批、后复测”的安全瘦身 | [SKILL.md](skills/skill-optimization/SKILL.md) |
+| [全局记忆 UMH](docs/skills/universal-memory-hub.md) | `1.0.3` | 让一台电脑上的多个 AI 客户端共用同一份本地记忆，换工具不断线 | [SKILL.md](skills/universal-memory-hub/SKILL.md) |
+| [RTK 压缩器](docs/skills/rtk-token-reducer.md) | `92cc75f-r3` | 自动折叠命令行几千行刷屏日志省 Token，同时保留完整原文随时回查 | [SKILL.md](skills/rtk-token-reducer/SKILL.md) |
 
 #### 柠檬思考 · `lemon-thinking`
 - **为什么需要它（裸干会踩什么坑）**：让 AI 帮你做新功能或修 Bug 时，最容易遇到“你才说了一句，它没问清楚就一口气乱改 10 个文件”“跳过验证直接说修好了，结果一跑全报错”“聊到后面忘了前面定好的方案”。
@@ -265,16 +265,40 @@
 
 ## 快速上手
 
-### 1 · 下载完整目录
+### 方式一：一行命令按需安装（推荐，适配 40+ AI 客户端）
+
+使用开源生态统一的 [`npx skills`](https://github.com/vercel-labs/skills) 工具，挑你需要的单套技能直接安装或升级，无需整仓下载：
+
+```bash
+# 单独安装任意一套技能（示例：小说转短剧 / B站转录）
+npx skills add ningmengningmeng233-sys/my-agent-skills --skill dramacraft
+npx skills add ningmengningmeng233-sys/my-agent-skills --skill bilibili-transcript
+```
+
+### 方式二：Claude Code 插件市场安装
+
+仓库根目录已提供 `.claude-plugin/marketplace.json`，在 Claude Code 里执行两条命令即可安装：
+
+```bash
+/plugin marketplace add ningmengningmeng233-sys/my-agent-skills
+/plugin install dramacraft@my-agent-skills
+```
+
+### 方式三：下载完整目录或本地同步迁移
 
 点击 [下载最新 main 分支 ZIP](https://codeload.github.com/ningmengningmeng233-sys/my-agent-skills/zip/refs/heads/main) 解压，或直接克隆仓库：
 
 ```powershell
 git clone https://github.com/ningmengningmeng233-sys/my-agent-skills.git
 cd my-agent-skills
+
+# 若你电脑里装过旧版中文带版本号目录，可先安全预览清理与同步计划（不改磁盘）：
+python scripts/sync_local.py
+# 确认无误后执行同步（自动去除同名旧重复目录，保证每个技能名全局唯一）：
+python scripts/sync_local.py --apply
 ```
 
-> **重要提醒**：请始终复制所需技能的**完整文件夹**，不要只复制单个 `SKILL.md`；也无需一次安装全部 16 套依赖，用哪套再装哪套。
+> **重要提醒**：请始终复制 `skills/<技能名>/` 的**完整文件夹**，不要只复制单个 `SKILL.md`；也无需一次安装全部 16 套依赖，用哪套再装哪套。
 
 ### 2 · 单套小样本跑通
 

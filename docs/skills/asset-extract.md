@@ -2,7 +2,7 @@
 
 # 资产提取
 
-> 文本资产 · 公开能力受限 · **2.17.0-rc.8** · [原始技能入口](../../资产提取_v2.17.0-rc.8/SKILL.md)
+> 文本资产 · 公开能力受限 · **2.17.0-rc.8** · [原始技能入口](../../skills/asset-extract/SKILL.md)
 
 从小说中提取人物、场景、道具与服饰等资产事实，生成登记、关系、提示词和过程账本，帮助保持跨章节连续性。
 
@@ -18,7 +18,7 @@
 
 先阅读 CAPABILITIES.md。公开档排除 32 张受限风格/来源图，相关视觉生成与一致性验收不可用。按 QUICKSTART.md 配置文本模型与运行环境；Windows 使用配套 .bat 入口或准备 Bash。
 
-安装时完整复制 `资产提取_v2.17.0-rc.8/`，由宿主按入口的 `name` 识别。宿主加载与脚本依赖是两件事；先看[通用安装说明](../getting-started.md)，再按下方原始文档准备。
+安装时完整复制 `skills/asset-extract/`，由宿主按入口的 `name` 识别。宿主加载与脚本依赖是两件事；先看[通用安装说明](../getting-started.md)，再按下方原始文档准备。
 
 ## 使用流程
 
@@ -67,9 +67,9 @@ bash run_pipeline.sh --lib "<资产库>" --input "<小说.txt>" --genre 古风 -
 
 ## 原始说明与验收状态
 
-- [CAPABILITIES.md](../../资产提取_v2.17.0-rc.8/CAPABILITIES.md)
-- [QUICKSTART.md](../../资产提取_v2.17.0-rc.8/QUICKSTART.md)
-- [README.md](../../资产提取_v2.17.0-rc.8/README.md)
-- [INSTALL.md](../../资产提取_v2.17.0-rc.8/INSTALL.md)
+- [CAPABILITIES.md](../../skills/asset-extract/CAPABILITIES.md)
+- [QUICKSTART.md](../../skills/asset-extract/QUICKSTART.md)
+- [README.md](../../skills/asset-extract/README.md)
+- [INSTALL.md](../../skills/asset-extract/INSTALL.md)
 
 本页提供阅读导航，不改写包内契约或分发身份。完整工程与真实使用的区别见[验证范围](../verification.md)。遇到包内历史说明冲突时，以对应版本的实际入口、当前文件和检查器为依据，并保留冲突记录。

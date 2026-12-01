@@ -2,7 +2,7 @@
 
 # MiniMax H3 提示词
 
-> 视频提示词 · 规则审计 · **7.4.6** · [原始技能入口](../../MiniMaxH3提示词_v7.4.6/SKILL.md)
+> 视频提示词 · 规则审计 · **7.4.6** · [原始技能入口](../../skills/minimax-h3-craft/SKILL.md)
 
 把故事、分镜或参考图要求整理成 H3 视频提示词，并检查镜头、时长、台词、引用与模型能力是否对齐。适合准备生成任务、检查已有提示词。
 
@@ -18,7 +18,7 @@
 
 完整保留技能目录。审计脚本需要 Python；生成平台账号、模型权限和参考图由使用者准备。H3、H3-Max、H3-Max-Turbo 的能力不能互相替代，以包内 `config/model-capabilities.json` 为准。
 
-安装时完整复制 `MiniMaxH3提示词_v7.4.6/`，由宿主按入口的 `name` 识别。宿主加载与脚本依赖是两件事；先看[通用安装说明](../getting-started.md)，再按下方原始文档准备。
+安装时完整复制 `skills/minimax-h3-craft/`，由宿主按入口的 `name` 识别。宿主加载与脚本依赖是两件事；先看[通用安装说明](../getting-started.md)，再按下方原始文档准备。
 
 ## 使用流程
 
@@ -66,8 +66,8 @@ python scripts/audit_cli.py prompt.txt --mode auto --warn-policy report
 
 ## 原始说明与验收状态
 
-- [INSTALL.md](../../MiniMaxH3提示词_v7.4.6/INSTALL.md)
-- [AGENTS.md](../../MiniMaxH3提示词_v7.4.6/AGENTS.md)
-- [config/model-capabilities.json](../../MiniMaxH3提示词_v7.4.6/config/model-capabilities.json)
+- [INSTALL.md](../../skills/minimax-h3-craft/INSTALL.md)
+- [AGENTS.md](../../skills/minimax-h3-craft/AGENTS.md)
+- [config/model-capabilities.json](../../skills/minimax-h3-craft/config/model-capabilities.json)
 
 本页提供阅读导航，不改写包内契约或分发身份。完整工程与真实使用的区别见[验证范围](../verification.md)。遇到包内历史说明冲突时，以对应版本的实际入口、当前文件和检查器为依据，并保留冲突记录。

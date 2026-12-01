@@ -14,14 +14,14 @@
   "hash_algo": "sha256（文件原始字节）",
   "pairs": [
     {
-      "trunk": "知识库转录_v5.4.9",
+      "trunk": "skills/knowledge-index",
       "trunk_scripts": "scripts",
       "trunk_head": "9e98d198720ff07f79d9c6ad94cf3a32f097f790",
       "customization": "成人文学索引_v4.9.0",
       "customization_scripts": "scripts",
       "customization_head": "9e98d198720ff07f79d9c6ad94cf3a32f097f790",
       "declared_by": [
-        "知识库转录_v5.4.9/SKILL.md#knowledge-index-twin-kernel",
+        "skills/knowledge-index/SKILL.md#knowledge-index-twin-kernel",
         "成人文学索引_v4.9.0/SKILL.md#adult-index-twin-kernel"
       ],
       "same_named_files": 20,

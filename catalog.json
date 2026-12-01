@@ -1,5 +1,5 @@
 {
-  "cabinet_revision": "2026.11.24.1",
+  "cabinet_revision": "2026.12.01.1",
   "state": "LOCAL_CANDIDATE",
   "notes": [
     "邮箱按用户要求保留",
@@ -12,7 +12,7 @@
     {
       "id": "minimax-h3-craft",
       "version": "7.4.6",
-      "folder": "MiniMaxH3提示词_v7.4.6",
+      "folder": "skills/minimax-h3-craft",
       "source_version": "7.4.4",
       "state": "LOCAL_CANDIDATE",
       "profile": "portable",
@@ -21,7 +21,7 @@
     {
       "id": "rtk-token-reducer",
       "version": "92cc75f-r3",
-      "folder": "rtk-token-reducer_v92cc75f-r3",
+      "folder": "skills/rtk-token-reducer",
       "source_version": "92cc75f",
       "state": "LOCAL_CANDIDATE",
       "profile": "portable",
@@ -30,7 +30,7 @@
     {
       "id": "tg-transcript",
       "version": "1.0.3",
-      "folder": "tg转录_v1.0.3",
+      "folder": "skills/tg-transcript",
       "source_version": "1.0.0",
       "state": "LOCAL_CANDIDATE",
       "profile": "portable",
@@ -39,7 +39,7 @@
     {
       "id": "universal-memory-hub",
       "version": "1.0.3",
-      "folder": "全局记忆UMH_v1.0.3",
+      "folder": "skills/universal-memory-hub",
       "source_version": "1.0.0",
       "state": "LOCAL_CANDIDATE",
       "profile": "portable",
@@ -48,7 +48,7 @@
     {
       "id": "lieflat-less-ai-tone",
       "version": "2.0.3",
-      "folder": "去AI味_v2.0.3",
+      "folder": "skills/lieflat-less-ai-tone",
       "source_version": "2.0.0",
       "state": "LOCAL_CANDIDATE",
       "profile": "portable",
@@ -57,7 +57,7 @@
     {
       "id": "dramacraft",
       "version": "1.5.6",
-      "folder": "小说转短剧_v1.5.6",
+      "folder": "skills/dramacraft",
       "source_version": "1.5.3",
       "state": "LOCAL_CANDIDATE",
       "profile": "portable",
@@ -66,7 +66,7 @@
     {
       "id": "media-assembly",
       "version": "0.1.5",
-      "folder": "成片合成_v0.1.5",
+      "folder": "skills/media-assembly",
       "source_version": "0.1.2",
       "state": "LOCAL_CANDIDATE",
       "profile": "portable",
@@ -75,7 +75,7 @@
     {
       "id": "skill-optimization",
       "version": "1.1.0",
-      "folder": "技能优化_v1.1.0",
+      "folder": "skills/skill-optimization",
       "source_version": "1.0.0",
       "state": "LOCAL_CANDIDATE",
       "profile": "portable",
@@ -84,7 +84,7 @@
     {
       "id": "jp-novel-localization",
       "version": "4.5.7",
-      "folder": "日系小说本地化_v4.5.7",
+      "folder": "skills/jp-novel-localization",
       "source_version": "4.5.4",
       "state": "LOCAL_CANDIDATE",
       "profile": "portable",
@@ -93,7 +93,7 @@
     {
       "id": "lemon-thinking",
       "version": "1.2.0",
-      "folder": "柠檬思考_v1.2.0",
+      "folder": "skills/lemon-thinking",
       "source_version": "1.1.4",
       "state": "LOCAL_CANDIDATE",
       "profile": "portable",
@@ -102,7 +102,7 @@
     {
       "id": "knowledge-index",
       "version": "5.4.9",
-      "folder": "知识库转录_v5.4.9",
+      "folder": "skills/knowledge-index",
       "source_version": "5.4.6",
       "state": "LOCAL_CANDIDATE",
       "profile": "portable",
@@ -111,7 +111,7 @@
     {
       "id": "asset-extract",
       "version": "2.17.0-rc.8",
-      "folder": "资产提取_v2.17.0-rc.8",
+      "folder": "skills/asset-extract",
       "source_version": "2.17.0-rc.5",
       "state": "LOCAL_CANDIDATE",
       "profile": "shareable-text-and-offline",
@@ -120,7 +120,7 @@
     {
       "id": "douyin-auto-transcript",
       "version": "2.0.7",
-      "folder": "抖音转录_v2.0.7",
+      "folder": "skills/douyin-auto-transcript",
       "source_version": "2.0.5",
       "state": "LOCAL_CANDIDATE",
       "profile": "shareable-candidate",
@@ -129,7 +129,7 @@
     {
       "id": "novel-index",
       "version": "4.6.3",
-      "folder": "小说索引_v4.6.3",
+      "folder": "skills/novel-index",
       "source_version": "4.6.1",
       "state": "LOCAL_CANDIDATE",
       "profile": "shareable-candidate",
@@ -138,7 +138,7 @@
     {
       "id": "bilibili-auto-transcript",
       "version": "5.5.6",
-      "folder": "B站转录_v5.5.6",
+      "folder": "skills/bilibili-transcript",
       "source_version": "5.5.4",
       "state": "LOCAL_CANDIDATE",
       "profile": "shareable-candidate",
@@ -147,7 +147,7 @@
     {
       "id": "transcript-index",
       "version": "1.5.1",
-      "folder": "知识转录索引_v1.5.1",
+      "folder": "skills/knowledge-transcript-index",
       "source_version": "1.5.0",
       "state": "LOCAL_CANDIDATE",
       "profile": "shareable-candidate",

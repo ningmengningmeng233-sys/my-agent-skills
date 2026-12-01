@@ -54,11 +54,11 @@ except ImportError:  # pragma: no cover
 # SKILL.md 里含 pipeline-contract 声明块的才进门，目录改名/升版不再烂门。
 # 本清单只做三件事：文档化当前参与者、动态发现扫空时的回退、单测可解析的稳定常量。
 SKILL_FILES = [
-    "小说转短剧_v1.5.6/SKILL.md",
-    "资产提取_v2.17.0-rc.8/SKILL.md",
-    "MiniMaxH3提示词_v7.4.6/SKILL.md",
+    "skills/dramacraft/SKILL.md",
+    "skills/asset-extract/SKILL.md",
+    "skills/minimax-h3-craft/SKILL.md",
     # 两份索引库：只为双胞胎内核配对（twin_of）进门，不参与 JSON Schema 接缝
-    "知识库转录_v5.4.9/SKILL.md",
+    "skills/knowledge-index/SKILL.md",
     # 定制侧「成人文学索引」未随公开仓发布（仅存于作者本机），不在静态清单中
 ]
 
@@ -66,29 +66,35 @@ SKILL_FILES = [
 def discover_skill_files(root):
     """SC-02：动态发现参与对账的技能文件（相对工作区根，排序稳定）。
 
-    只认「包目录/SKILL.md 含 pipeline-contract:begin 声明块」这一条规则，
-    不认目录名——技能包升版改名后门照样能找到它。读不到目录/文件时跳过，
-    调用方扫空后回退到 SKILL_FILES 静态清单（错误信息里仍点名旧参与者）。
+    支持标准二级目录 ``skills/<name>/SKILL.md`` 与旧式平铺一层 ``<name>/SKILL.md``：
+    只认「SKILL.md 含 pipeline-contract:begin 声明块」这一条规则，不认目录名。
     """
     found = []
-    try:
-        names = sorted(os.listdir(root))
-    except OSError:
-        return []
-    for name in names:
-        if name.startswith("."):
-            continue
-        fp = os.path.join(root, name, "SKILL.md")
-        if not os.path.isfile(fp):
-            continue
+    scan_bases = []
+    skills_dir = os.path.join(root, "skills")
+    if os.path.isdir(skills_dir):
+        scan_bases.append(("skills", skills_dir))
+    scan_bases.append(("", root))
+    for prefix, base in scan_bases:
         try:
-            with open(fp, encoding="utf-8", errors="replace") as handle:
-                if "pipeline-contract:begin" not in handle.read():
-                    continue
+            names = sorted(os.listdir(base))
         except OSError:
             continue
-        found.append(name.replace("\\", "/") + "/SKILL.md")
-    return found
+        for name in names:
+            if name.startswith(".") or (not prefix and name == "skills"):
+                continue
+            fp = os.path.join(base, name, "SKILL.md")
+            if not os.path.isfile(fp):
+                continue
+            try:
+                with open(fp, encoding="utf-8", errors="replace") as handle:
+                    if "pipeline-contract:begin" not in handle.read():
+                        continue
+            except OSError:
+                continue
+            rel = f"{prefix}/{name}/SKILL.md" if prefix else f"{name}/SKILL.md"
+            found.append(rel.replace("\\", "/"))
+    return sorted(set(found))
 
 # H3 提示词写法规范源扫描集：唯一权威 = 官方骨架（不在本工作区，装在技能库里）。
 # 两份内化副本（novel-storyboard 的 references/h3-prompt.md、MiniMaxH3提示词 v7.4.2）
@@ -405,7 +411,7 @@ def _check_twin_kernel(root, contracts, registry_rel, drift):
     declared = {}
     for c in contracts:
         twin = str(c.get("twin_of") or "").strip().replace("\\", "/").strip("/")
-        own = str(c["_file"]).replace("\\", "/").split("/")[0]
+        own = os.path.dirname(str(c["_file"]).replace("\\", "/"))
         if not twin or twin == own:
             continue
         declared.setdefault(frozenset({own, twin}), []).append(c)
@@ -444,7 +450,7 @@ def _check_twin_kernel(root, contracts, registry_rel, drift):
             continue
         if entry is not None:  # 登记簿在位时，才核对各仓自报的 trunk/customization 角色
             for b in blocks:
-                own = str(b["_file"]).replace("\\", "/").split("/")[0]
+                own = os.path.dirname(str(b["_file"]).replace("\\", "/"))
                 role = str(b.get("twin_role") or "").strip()
                 expected = "trunk" if own == trunk else "customization"
                 if role and role != expected:

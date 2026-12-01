@@ -1,0 +1,218 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "my-agent-skills",
+  "description": "16 套工程化中文 AI Agent 技能柜（B站/抖音/TG 转录、溯源知识库与小说索引、去 AI 味/日系本地化/小说转短剧、H3 提示词/资产/成片、研发纪律与本地记忆）",
+  "owner": {
+    "name": "柠檬才不萌"
+  },
+  "plugins": [
+    {
+      "name": "minimax-h3-craft",
+      "description": "MiniMax H3制作 — 当用户要为 MiniMax Hailuo H3（海螺视频，含 H3-Max、H3-Max-Turbo）编写、路由或严格审计工业级视频提示词时使用本技能；点名 H3 平台并要求模式裁决（T2V/I2V/文生视频/图生视频/首尾帧/尾帧生视频/Ref2VA 多模态参考，别名 t2v、i2v、fl2v、first-last-",
+      "version": "7.4.6",
+      "author": {
+        "name": "柠檬才不萌"
+      },
+      "strict": false,
+      "source": "./skills/minimax-h3-craft",
+      "skills": [
+        "./skills/minimax-h3-craft"
+      ]
+    },
+    {
+      "name": "rtk-token-reducer",
+      "description": "RTK Token Reducer — 检查与操作 RTK Token Reducer 扩展：bash 输出进上下文前经 rtk 压缩、原文 spool 回溯、压缩统计与自学规则。当用户问「压缩了多少 token」「bash 输出被裁了吗」「取回被省略的原文」「关掉/启用 rtk 钩子」「把这条命令的压缩规则固化」时使用。",
+      "version": "92cc75f-r3",
+      "author": {
+        "name": "柠檬才不萌"
+      },
+      "strict": false,
+      "source": "./skills/rtk-token-reducer",
+      "skills": [
+        "./skills/rtk-token-reducer"
+      ]
+    },
+    {
+      "name": "tg-transcript",
+      "description": "tg转录 — 当用户要导出、归档、续跑或整理 Telegram 数据时使用：按用户选择分段导出聊天与附件（tdl）、归一化已有的 tdl 或 Telegram Desktop JSON 导出、在本地归档上做全文检索与阅读、生成脱敏后的可分享副本、做增量更新、保存与调用常用方案。也可用于回答「归档跑到哪了／为什么没跑完」。不适用：导出",
+      "version": "1.0.3",
+      "author": {
+        "name": "柠檬才不萌"
+      },
+      "strict": false,
+      "source": "./skills/tg-transcript",
+      "skills": [
+        "./skills/tg-transcript"
+      ]
+    },
+    {
+      "name": "universal-memory-hub",
+      "description": "全局记忆UMH — Use when 用户要安装、接入或管理 UMH 全局共享记忆，跨 Cherry、Qoder、ZCode、Codex、MiniMax、DSH 共享新记忆，或处理候选审核、跨端召回、备份恢复和撤销。Claude 原生兼容性未验证；普通创作任务不触发。",
+      "version": "1.0.3",
+      "author": {
+        "name": "柠檬才不萌"
+      },
+      "strict": false,
+      "source": "./skills/universal-memory-hub",
+      "skills": [
+        "./skills/universal-memory-hub"
+      ]
+    },
+    {
+      "name": "lieflat-less-ai-tone",
+      "description": "去 AI 味 — 当用户要求清理或审查现有中文及中文主导混排文本（含整本 AI 小说稿）中的 AI 味、GPT 腔、模型腔、机器人感或模板化表达时使用，「说人话」明确指向文风编辑时同样适用；「去 AI 味」「AI 味太重」「一股模型腔」「像机器人写的」「太模板化」这类原话，或显式点名本技能、要求 Audit/File/Embedded ",
+      "version": "2.0.3",
+      "author": {
+        "name": "柠檬才不萌"
+      },
+      "strict": false,
+      "source": "./skills/lieflat-less-ai-tone",
+      "skills": [
+        "./skills/lieflat-less-ai-tone"
+      ]
+    },
+    {
+      "name": "dramacraft",
+      "description": "小说转短剧 — 当用户说「小说转短剧」「小说转剧本」「写短剧剧本」「批量生成短剧集」「校验剧本质量门」「跑产线」「跑整条产线」「dramacraft-pipeline」「/dramacraft」时使用本技能（小说转短剧剧本引擎，单门面技能，交付物止于剧本文本与质量门报告）；「质量门不过」「回炉重试」「断点续跑」「缓存安检」「伏笔未回收",
+      "version": "1.5.6",
+      "author": {
+        "name": "柠檬才不萌"
+      },
+      "strict": false,
+      "source": "./skills/dramacraft",
+      "skills": [
+        "./skills/dramacraft"
+      ]
+    },
+    {
+      "name": "media-assembly",
+      "description": "成片合成 — 当用户手上已经是分镜/镜头组（storyboard.json 或逐镜清单），要「合成成片」「出片」「跑成片」「分镜转成片」「视频渲染」「TTS 配音对齐」「剪映草稿」「口型同步」「逐镜工单」「render_plan」「重跑失败镜头」「短剧最后一英里」时使用本技能：交付物是逐镜工单 render_plan.json 与成",
+      "version": "0.1.5",
+      "author": {
+        "name": "柠檬才不萌"
+      },
+      "strict": false,
+      "source": "./skills/media-assembly",
+      "skills": [
+        "./skills/media-assembly"
+      ]
+    },
+    {
+      "name": "skill-optimization",
+      "description": "技能优化 — 当用户明确要求代码瘦身或结构优化，或当前任务涉及跨模块修改、复杂调用链、影响面不明、大型重构、God Class 拆分、模块解耦、长期 AI 开发膨胀、大量重复 helper/wrapper/abstraction、大量新增文件/接口/依赖时使用。不适用：改文案、颜色或简单 UI；单个明确函数的小修复；小脚本、Demo",
+      "version": "1.1.0",
+      "author": {
+        "name": "柠檬才不萌"
+      },
+      "strict": false,
+      "source": "./skills/skill-optimization",
+      "skills": [
+        "./skills/skill-optimization"
+      ]
+    },
+    {
+      "name": "jp-novel-localization",
+      "description": "日系小说本地化 — 当用户要「日系小说本地化」「中国化改写」「去日系腔」「本地化审查」「继续改写某章节」「跑 rewrite/check/approve/merge 章节流水线」，需要把中文日系小说稿改写为地道中国网文并过确定性质量门，或遇到「台版腔」「日式翻译腔」「必替换残留」「passed 不能 merge」「盲审结论/确认来源 缺字",
+      "version": "4.5.7",
+      "author": {
+        "name": "柠檬才不萌"
+      },
+      "strict": false,
+      "source": "./skills/jp-novel-localization",
+      "skills": [
+        "./skills/jp-novel-localization"
+      ]
+    },
+    {
+      "name": "lemon-thinking",
+      "description": "柠檬思考 — 当用户说「柠檬思考」「/柠檬思考」「柠檬」「拷问」「Grilling」「grill me」「开始研发」「做个新功能」「重构」「superpowers」「总控」「研发全流程」，或研发侧出现症状「不知道现在处于哪个阶段」「设计文档/工单该不该有」「该不该问人类」「未经同意就开工」「跳过红绿直接修 bug」时，用本技能按工作",
+      "version": "1.2.0",
+      "author": {
+        "name": "柠檬才不萌"
+      },
+      "strict": false,
+      "source": "./skills/lemon-thinking",
+      "skills": [
+        "./skills/lemon-thinking"
+      ]
+    },
+    {
+      "name": "knowledge-index",
+      "description": "知识库转录 — 当用户要给长篇专著/资料建知识索引库、把独立文档集入库、查某句结论或原文出自哪份文件 哪一行、源文件更新后追更或重建索引、体检索引库与校准行号、整库或单篇两级删除、重命名、 迁移旧库，或要求回答必须带文件名+行号双引用时使用；出现「行号对不上」「出处查不到」 「BLOCKED / NEEDS_REVIEW 卡住」「章节",
+      "version": "5.4.9",
+      "author": {
+        "name": "柠檬才不萌"
+      },
+      "strict": false,
+      "source": "./skills/knowledge-index",
+      "skills": [
+        "./skills/knowledge-index"
+      ]
+    },
+    {
+      "name": "asset-extract",
+      "description": "素材提取器 — 当用户要「提取资产」「开始提取」「资产反推」「提取人物场景道具」「生成资产表」「资产登记表」「全局登记表」「生成国漫3D资产提示词」「设计服装」「服饰标准」「给角色穿搭」「资产迁移」时使用本技能，用于从小说/剧本反推人物、场景、道具、服装四类资产并产出可审核的国漫三维资产提示词与图片。 同样触发：用户反馈生成的提示词「",
+      "version": "2.17.0-rc.8",
+      "author": {
+        "name": "柠檬才不萌"
+      },
+      "strict": false,
+      "source": "./skills/asset-extract",
+      "skills": [
+        "./skills/asset-extract"
+      ]
+    },
+    {
+      "name": "douyin-auto-transcript",
+      "description": "抖音转录 — 当用户发来抖音分享文案、抖音口令纯文本、v.douyin.com 短链、www.douyin.com 作品链接或链接清单（TXT/Markdown/CSV），说要「视频转文字」「提取字幕」「要口播稿/逐字稿」，需要转录为「主文件 + 原始记录文件」双 TXT 与独立 SQLite 记录（含三段式 AI 摘要、画面文字与",
+      "version": "2.0.7",
+      "author": {
+        "name": "柠檬才不萌"
+      },
+      "strict": false,
+      "source": "./skills/douyin-auto-transcript",
+      "skills": [
+        "./skills/douyin-auto-transcript"
+      ]
+    },
+    {
+      "name": "novel-index",
+      "description": "小说索引 — 小说索引库：建库、追更、检索、基于索引创作、文风蒸馏、运维。 触发词：小说索引、索引库、建库、追更、某剧情在哪一章、某句原文在哪、体检索引库、用XX的笔法写、仿XX文风。 没有索引来源的通用续写/仿写/总结/短剧换皮请求不触发。\n",
+      "version": "4.6.3",
+      "author": {
+        "name": "柠檬才不萌"
+      },
+      "strict": false,
+      "source": "./skills/novel-index",
+      "skills": [
+        "./skills/novel-index"
+      ]
+    },
+    {
+      "name": "bilibili-transcript",
+      "description": "B站转录 — 当用户要转录B站视频、提取字幕或转文字时使用本技能：单链接（含 ?p=N 分P）、多P、收藏夹批量、断点续跑批次、补摘要、双TXT交付、校正转录文本、证据校正、归档补录、换机入库；用户报告 CC字幕为空、没有字幕、AI字幕不可用、退回 Whisper、HTTP Error 412、-352 风控限速、登录态失效批次暂停",
+      "version": "5.5.6",
+      "author": {
+        "name": "柠檬才不萌"
+      },
+      "strict": false,
+      "source": "./skills/bilibili-transcript",
+      "skills": [
+        "./skills/bilibili-transcript"
+      ]
+    },
+    {
+      "name": "knowledge-transcript-index",
+      "description": "知识转录索引 — 检索与维护用户 Obsidian 中已收录的 B站视频转录 TXT 库（别名“知识库索引v4”，旧称“知识库索引v3”）。 【检索】用户问“我的转录库里谁讲过/有没有/怎么讲的XX”，或要求基于库内视频总结、归纳、比较、提炼观点并附出处时，调用本技能，走本地向量+关键词双路召回。 【维护】用户说“更新转录索引”“给B站",
+      "version": "1.5.1",
+      "author": {
+        "name": "柠檬才不萌"
+      },
+      "strict": false,
+      "source": "./skills/knowledge-transcript-index",
+      "skills": [
+        "./skills/knowledge-transcript-index"
+      ]
+    }
+  ]
+}
