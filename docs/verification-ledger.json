@@ -12,16 +12,16 @@
       "last_real_verification": "2026-12-01（本机 Hook 规则与安全绕过实测）"
     },
     "tg-transcript": {
-      "core_branch_coverage": "待补测合入后更新",
-      "last_real_verification": "离线回归通过（真实账号导出需本机核验）"
+      "core_branch_coverage": "state 88% / sharing 89% / updating 89%（2026-12-01 实测）",
+      "last_real_verification": "离线 101 项回归全绿（真实账号导出需本机核验）"
     },
     "universal-memory-hub": {
-      "core_branch_coverage": "crypto 95% / fsutil 69% / coldverify 54%（补测中）",
+      "core_branch_coverage": "crypto 99%（变异漏检 16.7%）/ fsutil 92% / coldverify 91%",
       "last_real_verification": "2026-12-01（本机 init→start→status→stop 冒烟通过；Claude 原生 UNVERIFIED）"
     },
     "lieflat-less-ai-tone": {
-      "core_branch_coverage": "file_commit 56%（补测中）",
-      "last_real_verification": "离线提交门通过（真实长稿需小样本核验）"
+      "core_branch_coverage": "file_commit 82%（变异漏检 22.2%，2026-12-01 实测）",
+      "last_real_verification": "离线提交门 55 项通过（真实长稿需小样本核验）"
     },
     "dramacraft": {
       "core_branch_coverage": "剧本质量门与流水线离线套件通过",
@@ -64,8 +64,8 @@
       "last_real_verification": "离线与 FFmpeg CI 2026-12-01 绿灯（真实账号风控按本机核验）"
     },
     "transcript-index": {
-      "core_branch_coverage": "common 53% / 切条目 33% / 行号检查 12%（补测中）",
-      "last_real_verification": "离线回归通过（真实 Obsidian 目录需 --dry-run 核验）"
+      "core_branch_coverage": "common 87% / 切条目 88% / 行号检查 87%（2026-12-01 实测）",
+      "last_real_verification": "离线 59 项回归全绿（真实 Obsidian 目录需 --dry-run 核验）"
     }
   }
 }

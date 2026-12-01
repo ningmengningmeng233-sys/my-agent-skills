@@ -340,15 +340,15 @@ python scripts/cabinet_tools.py pack --id lemon-thinking
 | 日系小说本地化（`jp-novel-localization`） | `4.5.7` | 85 Py | 章节流水线与确定性质量门套件通过 | 离线质量门 2026-12-01 绿灯（长篇改写按单章核验） |
 | 知识库转录（`knowledge-index`） | `5.4.9` | 36 Py | 索引与行号追溯离线套件通过 | 2026-12-01（跨平台路径与共享核对账通过） |
 | 柠檬思考（`lemon-thinking`） | `1.2.0` | 7 Py | 阶段判定协议与脚本单测通过 | 2026-12-01（仓库研发协议自检通过） |
-| 去 AI 味（`lieflat-less-ai-tone`） | `2.0.3` | 33 Py | file_commit 56%（补测中） | 离线提交门通过（真实长稿需小样本核验） |
+| 去 AI 味（`lieflat-less-ai-tone`） | `2.0.3` | 54 Py | file_commit 82%（变异漏检 22.2%，2026-12-01 实测） | 离线提交门 55 项通过（真实长稿需小样本核验） |
 | 成片合成（`media-assembly`） | `0.1.5` | 86 Py | 离线契约与编排套件通过（F 线真出片施工中） | 待 F 线 3 镜头实片与人工播放验收 |
 | MiniMax H3制作（`minimax-h3-craft`） | `7.4.6` | 614 Py | 离线规则套件覆盖（未单测分支率） | 待实片验收（离线 614 项静态规则 2026-12-01 绿灯） |
 | 小说索引（`novel-index`） | `4.6.3` | 77 Py | 章节切分、追更与共享核对账通过 | 2026-12-01（离线与双胞胎契约门禁通过） |
 | RTK Token Reducer（`rtk-token-reducer`） | `92cc75f-r3` | 19 Py | 离线单测覆盖（含 CVE 隔离守卫） | 2026-12-01（本机 Hook 规则与安全绕过实测） |
 | 技能优化（`skill-optimization`） | `1.1.0` | 3 Py | 规则文档型技能（结构契约单测通过） | 2026-12-01（结构契约与保护条款核验） |
-| tg转录（`tg-transcript`） | `1.0.3` | 42 Py | 待补测合入后更新 | 离线回归通过（真实账号导出需本机核验） |
-| 知识转录索引（`knowledge-transcript-index`） | `1.5.1` | 29 Py | common 53% / 切条目 33% / 行号检查 12%（补测中） | 离线回归通过（真实 Obsidian 目录需 --dry-run 核验） |
-| 全局记忆UMH（`universal-memory-hub`） | `1.0.3` | 21 Py + 6 Node | crypto 95% / fsutil 69% / coldverify 54%（补测中） | 2026-12-01（本机 init→start→status→stop 冒烟通过；Claude 原生 UNVERIFIED） |
+| tg转录（`tg-transcript`） | `1.0.3` | 101 Py | state 88% / sharing 89% / updating 89%（2026-12-01 实测） | 离线 101 项回归全绿（真实账号导出需本机核验） |
+| 知识转录索引（`knowledge-transcript-index`） | `1.5.1` | 59 Py | common 87% / 切条目 88% / 行号检查 87%（2026-12-01 实测） | 离线 59 项回归全绿（真实 Obsidian 目录需 --dry-run 核验） |
+| 全局记忆UMH（`universal-memory-hub`） | `1.0.3` | 52 Py + 6 Node | crypto 99%（变异漏检 16.7%）/ fsutil 92% / coldverify 91% | 2026-12-01（本机 init→start→status→stop 冒烟通过；Claude 原生 UNVERIFIED） |
 
 > 注：上表由 `python scripts/metrics.py --sync-readme` 结合 `docs/verification-ledger.json` 自动生成，测试数统计被 Git 追踪的真实测试函数，绝不把未实测的外部业务场景计为通过。
 <!-- AUTO-METRICS:END -->

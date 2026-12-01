@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-01T12:48:19.777555+00:00",
-  "git_tracked_files": 2699,
-  "repo_bytes_tracked": 35783825,
+  "generated_at": "2026-12-01T13:25:03.993612+00:00",
+  "git_tracked_files": 2700,
+  "repo_bytes_tracked": 35904820,
   "totals": {
     "description_chars": 2578,
     "py_lines": 249853,
-    "test_functions": 4515,
+    "test_functions": 4656,
     "js_test_cases": 6
   },
   "products": [
@@ -138,12 +138,12 @@
       "description_chars": 151,
       "py_files": 27,
       "py_lines": 17189,
-      "test_functions": 33,
+      "test_functions": 54,
       "js_test_cases": 0,
-      "package_bytes": 1235824,
+      "package_bytes": 1245573,
       "git_tracked_files": 57,
-      "core_branch_coverage": "file_commit 56%（补测中）",
-      "last_real_verification": "离线提交门通过（真实长稿需小样本核验）"
+      "core_branch_coverage": "file_commit 82%（变异漏检 22.2%，2026-12-01 实测）",
+      "last_real_verification": "离线提交门 55 项通过（真实长稿需小样本核验）"
     },
     {
       "id": "media-assembly",
@@ -240,12 +240,12 @@
       "description_chars": 155,
       "py_files": 11,
       "py_lines": 12701,
-      "test_functions": 42,
+      "test_functions": 101,
       "js_test_cases": 0,
-      "package_bytes": 857220,
+      "package_bytes": 918073,
       "git_tracked_files": 25,
-      "core_branch_coverage": "待补测合入后更新",
-      "last_real_verification": "离线回归通过（真实账号导出需本机核验）"
+      "core_branch_coverage": "state 88% / sharing 89% / updating 89%（2026-12-01 实测）",
+      "last_real_verification": "离线 101 项回归全绿（真实账号导出需本机核验）"
     },
     {
       "id": "transcript-index",
@@ -257,12 +257,12 @@
       "description_chars": 177,
       "py_files": 10,
       "py_lines": 2134,
-      "test_functions": 29,
+      "test_functions": 59,
       "js_test_cases": 0,
-      "package_bytes": 154280,
+      "package_bytes": 172357,
       "git_tracked_files": 38,
-      "core_branch_coverage": "common 53% / 切条目 33% / 行号检查 12%（补测中）",
-      "last_real_verification": "离线回归通过（真实 Obsidian 目录需 --dry-run 核验）"
+      "core_branch_coverage": "common 87% / 切条目 88% / 行号检查 87%（2026-12-01 实测）",
+      "last_real_verification": "离线 59 项回归全绿（真实 Obsidian 目录需 --dry-run 核验）"
     },
     {
       "id": "universal-memory-hub",
@@ -274,11 +274,11 @@
       "description_chars": 148,
       "py_files": 175,
       "py_lines": 111328,
-      "test_functions": 21,
+      "test_functions": 52,
       "js_test_cases": 6,
-      "package_bytes": 19003607,
+      "package_bytes": 19023802,
       "git_tracked_files": 616,
-      "core_branch_coverage": "crypto 95% / fsutil 69% / coldverify 54%（补测中）",
+      "core_branch_coverage": "crypto 99%（变异漏检 16.7%）/ fsutil 92% / coldverify 91%",
       "last_real_verification": "2026-12-01（本机 init→start→status→stop 冒烟通过；Claude 原生 UNVERIFIED）"
     }
   ]
